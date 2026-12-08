@@ -1068,7 +1068,7 @@
         { "id": "ib-1796744078263-cyu1n", "date": "2023-11-16", "weight": 61, "smm": 31.1, "bfm": 6.2, "pbf": 10.2, "bmi": 21.1, "bmr": 1553, "score": 78 },
         { "id": "ib-1796744196888-f5k1f", "date": "2023-11-09", "weight": 61.8, "smm": 31.8, "bfm": 5.7, "pbf": 9.3, "bmi": 21.4, "bmr": 1581, "score": 80 }
       ],
-      "settings": { "autoStartTimer": true, "defaultRestSeconds": 90, "theme": "light", "timerEndAt": 0, "timerPausedSec": 0, "geminiApiKey": "" }
+      "settings": { "autoStartTimer": true, "defaultRestSeconds": 90, "theme": "light", "timerEndAt": 0, "timerPausedSec": 0, "geminiApiKey": "", "defaultSeededV2": true }
     };
     const DEFAULT_ROUTINES = DEFAULT_BACKUP_DATA.routines;
 
@@ -1232,9 +1232,8 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
-          const isOldDefault = Array.isArray(p.routines) && p.routines.length === 3 &&
-            ['인클라인 체스트 프레스', '체스트 서포티드 로우', '숄더 프레스 머신'].every((n, i) => p.routines[i].exercises?.[0]?.name === n);
-          if (isOldDefault && (!Array.isArray(p.history) || !p.history.length)) {
+          const hasNoRecords = (!Array.isArray(p.history) || !p.history.length) && (!Array.isArray(p.inbody) || !p.inbody.length);
+          if (!p.settings?.defaultSeededV2 && hasNoRecords) {
             applyDefaultBackupState();
             return;
           }
@@ -1252,7 +1251,8 @@
             theme: p.settings?.theme || 'light',
             timerEndAt: Number(p.settings?.timerEndAt) || 0,
             timerPausedSec: Number(p.settings?.timerPausedSec) || 0,
-            geminiApiKey: p.settings?.geminiApiKey || ''
+            geminiApiKey: p.settings?.geminiApiKey || '',
+            defaultSeededV2: p.settings?.defaultSeededV2 ?? true
           };
           if (p.activeSession?.exercises?.length) {
             appState.activeSession = p.activeSession;
