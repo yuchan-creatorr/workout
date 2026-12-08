@@ -227,15 +227,12 @@
 
       <!-- TAB 5: 히스토리 -->
       <section id="view-history" class="hidden space-y-4">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-lg font-extrabold tx">운동 기록 히스토리</h2>
-              <span id="historyCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md ctrl c-sky border-0">총 0회</span>
-            </div>
-            <p class="text-xs tx4 mt-0.5">수행 순서와 총 운동시간, 날짜별 기록을 확인합니다.</p>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-extrabold tx">운동 기록 히스토리</h2>
+            <span id="historyCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md ctrl c-sky border-0">총 0회</span>
           </div>
-          <button type="button" id="deleteAllHistoryTopBtn" onclick="confirmDeleteAllHistory()" class="hidden min-h-[34px] px-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 active:scale-95 c-rose border border-rose-500/30 text-[11px] font-extrabold shrink-0 transition">전체 삭제</button>
+          <p class="text-xs tx4 mt-0.5">수행 순서와 총 운동시간, 날짜별 기록을 확인합니다.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-1.5 surf p-1 rounded-xl">
@@ -243,8 +240,7 @@
           <button type="button" onclick="switchHistorySubTab('calendar')" id="history-subtab-calendar" class="min-h-[40px] rounded-lg border text-xs transition-all btn-off">달력 보기</button>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" onclick="openNoteImportModal()" class="min-h-[38px] px-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 active:scale-95 c-sky border border-sky-500/35 text-[11px] font-extrabold transition">노트 붙여넣기</button>
+        <div class="grid grid-cols-2 gap-1.5">
           <button type="button" onclick="exportHistoryCSV()" class="min-h-[38px] px-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 c-em border border-emerald-500/35 text-[11px] font-extrabold transition">CSV 내보내기</button>
           <label class="min-h-[38px] px-2 rounded-xl active:scale-95 border text-[11px] font-extrabold flex items-center justify-center cursor-pointer transition btn-off">
             <span>CSV 불러오기</span>
@@ -291,9 +287,14 @@
         <div class="card rounded-2xl p-4 space-y-2.5">
           <div class="mb-1">
             <h3 class="text-sm font-extrabold tx">데이터 백업 / 불러오기</h3>
-            <p class="text-xs tx4">기기 변경이나 브라우저 캐시 삭제에 대비해 파일로 보관하세요.</p>
+            <p class="text-xs tx4">기기 변경이나 브라우저 데이터 삭제에 대비해 파일로 보관하세요.</p>
           </div>
-          <button type="button" onclick="openNoteImportModal()" class="w-full min-h-[46px] rounded-xl bg-amber-500/15 hover:bg-amber-500/25 c-amb2 border border-amber-500/40 font-extrabold text-sm transition">📝 갤럭시 노트 텍스트 일괄 가져오기</button>
+          <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3 space-y-1.5 text-[11px] leading-relaxed">
+            <p class="font-extrabold c-amb2">⚠️ 데이터 보관 및 삭제 주의 안내</p>
+            <p class="tx3">• 홈 화면에 추가해 앱처럼 사용하더라도 모든 기록(운동·루틴·인바디)은 <strong>앱을 설치한 인터넷 브라우저(Chrome · Safari)의 내부 저장소</strong>에 저장됩니다.</p>
+            <p class="tx3">• 단순 <strong>‘캐시된 이미지 및 파일’</strong>만 삭제할 때는 기록이 유지되지만, 브라우저 설정에서 <strong class="c-rose">‘쿠키 및 사이트 데이터’를 삭제</strong>하거나 <strong class="c-rose">홈 화면의 앱을 삭제</strong>하면 저장 공간이 초기화되어 모든 데이터가 함께 지워집니다.</p>
+            <p class="tx3">• 별도 외부 서버에 저장되지 않으므로 브라우저 정리나 기기 교체 전에는 반드시 아래 <strong>[💾 JSON 백업 내보내기]</strong>로 백업 파일을 받아 두세요.</p>
+          </div>
           <button type="button" onclick="exportHistoryCSV()" class="w-full min-h-[46px] rounded-xl btn-em font-extrabold text-sm transition shadow-sm">📊 히스토리 CSV 내보내기 (엑셀용)</button>
           <label class="w-full min-h-[46px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 c-em2 border border-emerald-500/40 font-extrabold text-sm flex items-center justify-center cursor-pointer transition">
             <span>📥 히스토리 CSV 불러오기 (엑셀용)</span>
@@ -404,38 +405,20 @@
     </div>
   </div>
 
-  <!-- 갤럭시 노트 가져오기 모달 -->
-  <div id="noteImportModal" onclick="if(event.target===this) toggleModal('noteImportModal',false)" class="hidden fixed inset-0 z-50 modal-bg backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-[440px] max-h-[88dvh] overflow-y-auto card rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-2 border-b bd pb-3">
-        <div><span class="text-[10px] font-extrabold c-sky uppercase tracking-wider">Smart Note Parser</span><h3 class="text-base font-black tx mt-0.5">갤럭시 노트 기록 일괄 등록</h3></div>
-        <button type="button" onclick="toggleModal('noteImportModal',false)" class="min-h-[36px] min-w-[36px] rounded-xl ctrl font-bold text-sm">✕</button>
-      </div>
-      <p class="text-xs tx3 leading-relaxed">날짜(<span class="c-em font-bold">12/5</span>), 웨이트(<span class="c-em font-bold">40*10 4셋</span>), 유산소(<span class="c-sky font-bold">런닝머신 12km/h 30분</span>), 메모까지 자동 분류됩니다.</p>
-      <textarea id="noteImportTextarea" rows="7" oninput="previewNoteImport()" placeholder="예시:&#10;12/5&#10;벤치 스미스머신 40*10 4셋 -> 숨 참았는데도 머리 안아픔.&#10;런닝머신 12km/h 30분&#10;&#10;12/6&#10;랫풀다운 60*8/ 60*7 4셋&#10;스텝밀 레벨 8 25분"
-        class="w-full p-3 rounded-xl inset text-base sm:text-xs tx2 leading-relaxed focus:outline-none focus:border-emerald-500 select-text"></textarea>
-      <div id="noteImportPreviewBox" class="inset rounded-xl p-3 space-y-2 text-xs"></div>
-      <div class="flex gap-2 pt-1">
-        <button type="button" onclick="toggleModal('noteImportModal',false)" class="min-h-[44px] px-4 rounded-xl ctrl text-xs font-bold">취소</button>
-        <button type="button" id="confirmNoteImportBtn" onclick="confirmNoteImport()" disabled class="flex-1 min-h-[44px] rounded-xl btn-em disabled:opacity-40 font-extrabold text-xs transition shadow-md">히스토리에 일괄 추가</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 인바디 판독 확인 및 입력 모달 -->
+  <!-- 인바디 판독 확인 및 입력/수정 모달 -->
   <div id="inbodyReviewModal" onclick="if(event.target===this) toggleModal('inbodyReviewModal',false)" class="hidden fixed inset-0 z-50 modal-bg backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-[440px] max-h-[88dvh] overflow-y-auto card rounded-2xl p-5 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-2 border-b bd pb-3">
         <div>
           <span id="inbodyModalBadge" class="text-[10px] font-extrabold c-em uppercase tracking-wider">InBody 체성분 기록</span>
-          <h3 class="text-base font-black tx mt-0.5">판독 수치 확인 및 저장</h3>
+          <h3 id="inbodyModalTitle" class="text-base font-black tx mt-0.5">판독 수치 확인 및 저장</h3>
         </div>
         <button type="button" onclick="toggleModal('inbodyReviewModal',false)" class="min-h-[36px] min-w-[36px] rounded-xl ctrl font-bold text-sm">✕</button>
       </div>
       <div id="inbodyReviewBody" class="space-y-3"></div>
       <div class="flex gap-2 pt-1">
         <button type="button" onclick="toggleModal('inbodyReviewModal',false)" class="min-h-[44px] px-4 rounded-xl ctrl text-xs font-bold">취소</button>
-        <button type="button" onclick="saveReviewedInbody()" class="flex-1 min-h-[44px] rounded-xl btn-em font-extrabold text-xs transition shadow-md">인바디 기록 저장</button>
+        <button type="button" id="inbodyReviewSubmitBtn" onclick="saveReviewedInbody()" class="flex-1 min-h-[44px] rounded-xl btn-em font-extrabold text-xs transition shadow-md">인바디 기록 저장</button>
       </div>
     </div>
   </div>
@@ -443,7 +426,7 @@
   <script>
     /* ================= 1. 상수 및 기본 데이터 ================= */
     const STORAGE_KEY = 'workout_tracker_state_v1';
-    const MUSCLE_GROUPS = ['가슴', '삼두', '등', '이두', '어깨', '하체', '유산소', '기타'];
+    const MUSCLE_GROUPS = ['가슴', '삼두', '등', '이두', '어깨', '하체', '복근', '유산소', '기타'];
     const CARDIO_UNITS = ['km/h', '레벨', '경사%', 'W', 'RPM'];
     const DAYS_KR = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -456,6 +439,7 @@
 
     const MUSCLE_RULES = [
       ['유산소', /(런닝|러닝|트레드밀|스텝밀|천국의계단|사이클|자전거|바이크|스피닝|로잉머신|에르고|일립티컬|줄넘기|조깅|인터벌|유산소|걷기)/],
+      ['복근', /(크런치|레그레이즈|플랭크|ab롤아웃|에이비롤아웃|행잉레그레이즈|복근|복부|싯업|윗몸일으키기|케이블크런치|러시안트위스트|사이드밴드)/],
       ['어깨', /(리버스플라이|리어델트|페이스풀|숄더|레터럴|사레레|레이즈|슈러그|밀리터리|밀리테리|오버헤드프레스|업라이트|어깨|삼각근)/],
       ['삼두', /(푸시다운|푸쉬다운|트라이셉|오버헤드익스텐션|케이블오버헤드|스컬크러셔|라잉트라이|딥스|클로즈그립|킥백)/],
       ['이두', /(프리처|프리쳐|인클라인컬|덤벨컬|바벨컬|해머컬|케이블컬|이두|바이셉|암컬|컨센트레이션)/],
@@ -482,6 +466,7 @@
       ['biceps-peak','이두(장두·단두)','이두','이두의 봉우리(장두)와 두께(단두·상완근)를 균형 있게 보완합니다.',[['인클라인 덤벨 컬','팔꿈치를 몸통 뒤로 고정해 장두의 깊은 스트레칭 유도','10~12회 × 3세트'],['프리처 컬 (머신/EZ바)','반동을 원천 차단해 하단 신장 구간 및 단두 집중','10~12회 × 3세트'],['케이블 해머 컬 (로프)','상완근과 완요골근을 발달시켜 팔 옆면 두께 보강','12~15회 × 3세트']]],
       ['quads','하체 전면(사두)','하체','무릎 굴곡 각도를 크게 가져가 대퇴사두근의 근비대를 끌어올립니다.',[['핵 스쿼트 (발 위치 하단)','허리 부담 없이 대퇴사두근 최대 굴곡 및 고중량 적용','8~10회 × 4세트'],['레그 익스텐션','대퇴직근을 포함한 사두근 4갈래의 완전한 단축성 수축','12~15회 × 4세트'],['불가리안 스플릿 스쿼트','편측 하체 안정성과 사두·둔근의 깊은 신장 자극','10회(각 다리) × 3세트']]],
       ['hamstrings','하체 후면(햄/둔근)','하체','무릎 굴곡 기능과 고관절 신전 기능을 모두 포함해 후면 사슬을 완성합니다.',[['루마니안 데드리프트','고관절 힌지 움직임으로 햄스트링 기시부까지 강한 신장 부하','8~10회 × 4세트'],['시티드 레그 컬','고관절이 굴곡된 상태에서 햄스트링 수축 효율 극대화','10~12회 × 4세트'],['라잉 레그 컬','골반을 패드에 밀착해 햄스트링 하부까지 고립 자극','12~15회 × 3세트']]],
+      ['abs-core','복근 · 코어','복근','선명한 복직근 세퍼레이션과 중량 운동 시 코어 지지력을 강화합니다.',[['케이블 크런치','중량 조절을 통해 복직근에 점진적 과부하 자극 적용','12~15회 × 4세트'],['행잉 레그 레이즈','골반을 말아 올리며 하복부까지 깊은 수축 유도','10~15회 × 3세트'],['AB 롤아웃 (ab슬라이드)','코어 전반의 항신전 근력과 복직근 자극 극대화','10~12회 × 3세트']]],
       ['cardio-conditioning','유산소 · 체지방','유산소','심폐 지구력 향상과 체지방 감량을 위해 강도와 시간을 체계적으로 기록합니다.',[['런닝머신 (인클라인 걷기)','경사 10~12%, 속도 5.5~6.5km/h로 관절 부담 없이 지방 연소','30분 × 1구간'],['스텝밀 (천국의 계단)','레벨 7~9 강도로 둔근·하체 근지구력과 심폐 능력 동시 강화','25분 × 1구간'],['사이클 인터벌','고강도 페달링과 회복 구간을 교차해 짧은 시간에 대사량 극대화','20분 × 1구간']]]
     ].map(([id, label, muscleGroup, summary, exs]) => ({
       id, label, muscleGroup, summary, exercises: exs.map(([name, focus, reps]) => ({ name, focus, reps }))
@@ -500,7 +485,7 @@
       inlineNameEdit: null, lastCompletedSetRef: null,
       pickerCb: null, histSub: 'list',
       calY: new Date().getFullYear(), calM: new Date().getMonth(), calDate: '',
-      inbodyMetric: 'all', inbodyDraft: null,
+      inbodyMetric: 'all', inbodyDraft: null, inbodyEditId: null,
       statsMuscle: 'ALL', statsExercise: '', statsChartMode: 'maxWeight',
       timer: { sec: 90, endAt: 0, running: false, id: null }
     };
@@ -789,7 +774,7 @@
       toggleModal('musclePickerBackdrop', true);
 
       const pop = $('musclePickerPopover'), bounds = $('appShell').getBoundingClientRect();
-      const pw = pop.offsetWidth || 196, ph = pop.offsetHeight || 160, tr = ev?.currentTarget?.getBoundingClientRect();
+      const pw = pop.offsetWidth || 196, ph = pop.offsetHeight || 200, tr = ev?.currentTarget?.getBoundingClientRect();
       let left = (window.innerWidth - pw) / 2, top = (window.innerHeight - ph) / 2;
       if (tr) {
         if (tr.right + 6 + pw <= bounds.right - 8) { left = tr.right + 6; top = Math.max(12, Math.min(tr.top - 8, window.innerHeight - ph - 12)); }
@@ -902,12 +887,12 @@
 
     function renderCards() {
       const exs = appState.activeSession.exercises || [];
-      const allExp = exs.length > 0 && exs.every(e => ui.expAct[e.id]);
+      const anyExp = exs.some(e => ui.expAct[e.id]);
       $('activeExerciseListControls').innerHTML = `
         <div class="flex items-center gap-1.5"><span class="text-xs font-extrabold tx4">오늘 운동 종목 (${exs.length}개)</span>${infoBtnHtml}</div>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="openAddTempExerciseModal()" class="min-h-[32px] px-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-extrabold c-em active:scale-95 whitespace-nowrap">+ 임시 종목 추가</button>
-          ${exs.length ? `<button type="button" onclick="toggleAllActive(${!allExp})" class="min-h-[32px] px-2.5 rounded-lg border text-[11px] active:scale-95 whitespace-nowrap btn-off">${allExp ? '전체 접기 ▴' : '전체 펼치기 ▾'}</button>` : ''}
+          ${anyExp ? `<button type="button" onclick="toggleAllActive(false)" class="min-h-[32px] px-2.5 rounded-lg border text-[11px] active:scale-95 whitespace-nowrap btn-off">전체 접기 ▴</button>` : ''}
         </div>`;
 
       if (!exs.length) {
@@ -1288,7 +1273,7 @@
     }
 
     function renderWeakPoints() {
-      const wk = getWeeklySets(), low = ['가슴', '등', '어깨', '하체', '삼두', '이두'].filter(g => (wk[g] || 0) < 8);
+      const wk = getWeeklySets(), low = ['가슴', '등', '어깨', '하체', '삼두', '이두', '복근'].filter(g => (wk[g] || 0) < 8);
       $('weakPointVolumeInsight').innerHTML = low.length
         ? `<div class="flex items-start gap-2"><span class="c-amb font-black">💡 주간 볼륨 감지:</span><p class="tx3 leading-relaxed">최근 7일 기준 <strong class="c-amb2">${esc(low.join(', '))}</strong> 부위가 최소 유효 볼륨(MEV 8세트) 미만입니다.</p></div>`
         : `<div class="c-em font-bold">✓ 모든 주요 부위가 주간 최소 유효 볼륨(8세트) 이상을 충족하고 있습니다.</div>`;
@@ -1310,25 +1295,50 @@
             <button type="button" onclick="openAddRecModal('${escJs(ex.name)}','${escJs(cur.muscleGroup)}')" class="min-h-[42px] px-3 rounded-xl bg-emerald-500/15 c-em border border-emerald-500/35 text-xs font-extrabold shrink-0 active:scale-95">+ 루틴 추가</button>
           </div>`).join('')}`;
     }
+
     function openAddRecModal(name, grp) {
       const def = appState.routines.find(r => (r.exercises || []).some(e => (e.muscleGroup || inferMuscle(e.name)) === grp)) || appState.routines[0];
       showModal({ title: `'${name}' 루틴 추가`, message: `추천 종목을 어느 분할 루틴에 편입할까요? (${grp} 부위)`, showRoutine: true, defRoutineId: def?.id || '', buttons: [{ text: '취소' }, { text: '루틴에 추가', cls: 'btn-em font-extrabold', onClick: (_, __, rid) => { const t = appState.routines.find(r => r.id === rid) || appState.routines[0]; if (!t) return; t.exercises.push({ id: uid('ex'), name, muscleGroup: grp }); if (appState.activeSession.routineId === t.id) initSession(t.id); saveState(); renderWorkout(); showToast(`'${t.name}'에 추가되었습니다!`); } }] });
     }
 
-    /* ================= 7. 인바디 결과지 사진 분석 & 체성분 추이 ================= */
+    /* ================= 7. 인바디 사진 판독 · 체형 분석 · 추이 그래프 ================= */
     function classifyBodyType(weight, smm, pbf) {
-      if (!weight || !smm || !pbf) return { type: '체성분 밸런스 분석', badge: 'bg-sky-500/15 c-sky border-sky-500/30', advice: '체중·골격근량·체지방률을 모두 기록하면 체형 유형과 맞춤 피드백을 제공합니다.' };
-      const smmRatio = (smm / weight) * 100;
-      if (smmRatio >= 47 && pbf <= 16) return { type: 'D자형 (강인형 · 근비대 우수)', badge: 'bg-emerald-500/15 c-em border-emerald-500/35', advice: `체중 대비 골격근 비율이 ${smmRatio.toFixed(1)}%로 매우 우수합니다. 점진적 과부하와 충분한 단백질 섭취로 근매스를 계속 확장하세요.` };
-      if (pbf >= 22 && smmRatio < 43) return { type: 'C자형 (체지방 관리 필요)', badge: 'bg-amber-500/15 c-amb2 border-amber-500/35', advice: '근력 운동 볼륨(MAV 12~18세트)을 유지하면서 주 2~3회 25~30분 유산소 및 식단 칼로리 적자를 병행하는 것을 권장합니다.' };
-      if (weight < 60 && pbf < 14) return { type: '저체중 슬림형 (벌크업 권장)', badge: 'bg-sky-500/15 c-sky border-sky-500/35', advice: '체지방이 낮고 마른 체형입니다. 유지 칼로리 대비 +300kcal 잉여 섭취와 다관절 복합 운동 위주로 체중과 근육량을 함께 늘리세요.' };
-      return { type: 'I자형 (표준 균형형)', badge: 'bg-teal-500/15 c-teal border-teal-500/35', advice: `체중·골격근·체지방이 균형 잡힌 표준 상태입니다. 주당 부위별 12~18세트 훈련으로 골격근량을 끌어올리면 이상적인 D자형으로 발전합니다.` };
+      const w = Number(weight) || 0, s = Number(smm) || 0, p = Number(pbf) || 0;
+      const smmRatio = w > 0 ? (s / w) * 100 : 0;
+      if (smmRatio >= 47 && p <= 16) {
+        return {
+          type: '강인한 D자형 (근육형 우수)',
+          badge: 'bg-emerald-500/20 c-em2 border-emerald-500/40',
+          advice: '체중 대비 골격근 비율이 매우 높고 체지방률이 안정적으로 관리되고 있습니다. 점진적 과부하와 충분한 단백질 섭취로 근매스를 유지·확장하세요.'
+        };
+      }
+      if (p >= 24 && smmRatio < 43) {
+        return {
+          type: 'C자형 (체지방 감량 우선)',
+          badge: 'bg-amber-500/20 c-amb2 border-amber-500/40',
+          advice: '체중 대비 골격근량보다 체지방 비중이 높은 상태입니다. 주 3~4회 근력 운동과 함께 일일 섭취 칼로리를 300~400kcal 낮추고 유산소를 병행해 보세요.'
+        };
+      }
+      if (p < 14 && smmRatio < 45) {
+        return {
+          type: '슬림 I자형 (린매스업 권장)',
+          badge: 'bg-sky-500/20 c-sky2 border-sky-500/40',
+          advice: '체지방이 적은 마른 체형입니다. 다관절 복합 운동 중심의 근비대 훈련(MAV 12~18세트)과 잉여 칼로리·고단백 식단으로 골격근량을 늘려보세요.'
+        };
+      }
+      return {
+        type: '균형 I자형 (표준 · 체성분 개선기)',
+        badge: 'bg-teal-500/20 c-teal border-teal-500/40',
+        advice: '체중·골격근·체지방이 표준 균형을 이루고 있습니다. 주요 복합 리프팅 중량을 꾸준히 늘리면 D자형(근육형) 체형으로 도약할 수 있습니다.'
+      };
     }
 
-    function openInbodyReviewModal(records, sourceLabel) {
+    function openInbodyReviewModal(records, sourceLabel, isEdit = false) {
       ui.inbodyDraft = records;
       $('inbodyModalBadge').textContent = sourceLabel;
-      const isMulti = records.length > 1;
+      $('inbodyModalTitle').textContent = isEdit ? '측정 수치 수정' : '판독 수치 확인 및 저장';
+      $('inbodyReviewSubmitBtn').textContent = isEdit ? '수정 내용 저장' : '인바디 기록 저장';
+      const isMulti = !isEdit && records.length > 1;
       const first = records[records.length - 1];
       $('inbodyReviewBody').innerHTML = `
         ${isMulti ? `<div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-xs c-em2 font-bold">✨ 결과지 하단의 신체변화 그래프 포함 총 <strong>${records.length}회차</strong> 기록이 인식되었습니다! 최신 회차 수치를 확인 후 저장하세요.</div>` : ''}
@@ -1375,6 +1385,7 @@
     }
 
     function openManualInbodyModal() {
+      ui.inbodyEditId = null;
       const latest = appState.inbody[0] || {};
       openInbodyReviewModal([{
         date: todayStr(),
@@ -1385,7 +1396,14 @@
         bmi: latest.bmi || '',
         bmr: latest.bmr || '',
         score: latest.score || ''
-      }], '수동 체성분 입력');
+      }], '수동 체성분 입력', false);
+    }
+
+    function openEditInbodyModal(id) {
+      const target = (appState.inbody || []).find(x => x.id === id);
+      if (!target) return;
+      ui.inbodyEditId = id;
+      openInbodyReviewModal([clone(target)], '인바디 측정 기록 수정', true);
     }
 
     function saveReviewedInbody() {
@@ -1395,9 +1413,9 @@
       if (isNaN(weight) || isNaN(smm) || isNaN(pbf)) {
         return showToast('체중, 골격근량, 체지방률은 필수 입력 항목입니다.', 'error');
       }
-      const latestEntry = {
-        id: uid('ib'),
-        date: $('ib-date')?.value || todayStr(),
+      const nextDate = $('ib-date')?.value || todayStr();
+      const updatedFields = {
+        date: nextDate,
         weight,
         smm,
         bfm: parseFloat($('ib-bfm')?.value) || Math.round(weight * (pbf / 100) * 10) / 10,
@@ -1406,6 +1424,21 @@
         bmr: parseInt($('ib-bmr')?.value, 10) || 0,
         score: parseInt($('ib-score')?.value, 10) || 0
       };
+
+      if (ui.inbodyEditId) {
+        const editId = ui.inbodyEditId;
+        ui.inbodyEditId = null;
+        appState.inbody = appState.inbody
+          .map(item => item.id === editId ? { ...item, ...updatedFields } : item)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        saveState();
+        toggleModal('inbodyReviewModal', false);
+        renderInbody();
+        showToast('인바디 기록이 수정되었습니다!');
+        return;
+      }
+
+      const latestEntry = { id: uid('ib'), ...updatedFields };
       const older = Array.isArray(ui.inbodyDraft) && ui.inbodyDraft.length > 1
         ? ui.inbodyDraft.slice(0, -1).map(r => ({ id: uid('ib'), ...r }))
         : [];
@@ -1466,7 +1499,8 @@
           if (m) {
             const arr = JSON.parse(m[0]);
             if (Array.isArray(arr) && arr.length) {
-              openInbodyReviewModal(arr, 'Gemini Vision AI 정밀 판독 결과');
+              ui.inbodyEditId = null;
+              openInbodyReviewModal(arr, 'Gemini Vision AI 정밀 판독 결과', false);
               return;
             }
           }
@@ -1483,7 +1517,8 @@
         }
         const result = await window.Tesseract.recognize(dataUrl, 'eng');
         const parsed = parseInbodyOcrText(result?.data?.text || '');
-        openInbodyReviewModal(parsed, '결과지 OCR 자동 판독 (수치 확인)');
+        ui.inbodyEditId = null;
+        openInbodyReviewModal(parsed, '결과지 OCR 자동 판독 (수치 확인)', false);
       } catch (err) {
         console.error(err);
         showToast('자동 판독에 실패하여 직접 입력 창을 열었습니다.', 'info');
@@ -1648,7 +1683,10 @@
                 </div>
                 <p class="text-xs tx3">체중 <strong>${item.weight}kg</strong> · 골격근 <strong class="c-em">${item.smm}kg</strong> · 체지방률 <strong class="c-amb2">${item.pbf}%</strong>${item.bmr > 0 ? ` · 기초대사 ${item.bmr}kcal` : ''}</p>
               </div>
-              <button type="button" onclick="deleteInbodyItem('${escJs(item.id)}')" class="min-h-[34px] px-2.5 rounded-lg inset tx4 hover:text-rose-500 text-[11px] font-bold shrink-0">삭제</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openEditInbodyModal('${escJs(item.id)}')" class="min-h-[34px] px-2.5 rounded-lg bg-sky-500/15 c-sky border border-sky-500/30 text-[11px] font-extrabold active:scale-95">수정</button>
+                <button type="button" onclick="deleteInbodyItem('${escJs(item.id)}')" class="min-h-[34px] px-2.5 rounded-lg inset tx4 hover:text-rose-500 text-[11px] font-bold">삭제</button>
+              </div>
             </div>`).join('')}
         </div>`;
     }
@@ -1839,40 +1877,63 @@
 
     function renderHistory() {
       $('historyCountBadge').textContent = `총 ${appState.history.length}회`;
-      $('deleteAllHistoryTopBtn').classList.toggle('hidden', !appState.history.length);
       if (ui.histSub === 'calendar') renderCalendar();
       renderStats();
       if (!appState.history.length) {
-        $('historyListContainer').innerHTML = `<div class="card border-dashed rounded-2xl p-8 text-center space-y-2"><p class="text-sm font-bold tx3">아직 저장된 운동 기록이 없습니다</p><p class="text-xs tx4">[오늘 운동] 탭에서 완료 저장하거나 상단의 [노트 붙여넣기] · [CSV 불러오기]를 사용해 보세요.</p></div>`;
+        $('historyListContainer').innerHTML = `<div class="card border-dashed rounded-2xl p-8 text-center space-y-2"><p class="text-sm font-bold tx3">아직 저장된 운동 기록이 없습니다</p><p class="text-xs tx4">[오늘 운동] 탭에서 완료 저장하거나 상단의 [CSV 불러오기]를 사용해 보세요.</p></div>`;
         return;
       }
       const anyExp = appState.history.some(h => ui.expHist[h.id]);
-      const bar = appState.history.length >= 2 ? `<div class="flex justify-end"><button type="button" onclick="appState.history.forEach(h=>ui.expHist[h.id]=${!anyExp});renderHistory()" class="text-[11px] font-bold tx4 hover:text-emerald-500 px-2 py-1">${anyExp ? '전체 접기 ▴' : '전체 펼치기 ▾'}</button></div>` : '';
+      const bar = anyExp
+        ? `<div class="flex justify-end"><button type="button" onclick="appState.history.forEach(h=>delete ui.expHist[h.id]);renderHistory()" class="min-h-[32px] px-2.5 rounded-lg border text-[11px] btn-off active:scale-95">전체 접기 ▴</button></div>`
+        : '';
       $('historyListContainer').innerHTML = bar + appState.history.map(buildHistoryCard).join('');
     }
 
     const clearSubEdits = id => [ui.editEx, ui.editMemo].forEach(m => Object.keys(m).forEach(k => k.startsWith(`${id}::`) && delete m[k]));
     function toggleHistExpand(id) {
-      if (Object.keys(ui.editEx).some(k => k.startsWith(`${id}::`)) || Object.keys(ui.editMemo).some(k => k.startsWith(`${id}::`))) return;
-      ui.expHist[id] = !ui.expHist[id]; renderHistory();
+      if (ui.editDateHist[id] || Object.keys(ui.editEx).some(k => k.startsWith(`${id}::`)) || Object.keys(ui.editMemo).some(k => k.startsWith(`${id}::`))) return;
+      ui.expHist[id] = !ui.expHist[id];
+      renderHistory();
     }
     function toggleHistExEdit(id, ei) {
       const k = `${id}::${ei}`;
-      if (ui.editEx[k]) { delete ui.editEx[k]; saveState(); renderWorkout(); showToast('운동 기록이 수정되었습니다.'); }
-      else { delete ui.editMemo[k]; ui.editEx[k] = ui.expHist[id] = true; }
+      if (ui.editEx[k]) {
+        delete ui.editEx[k];
+        saveState();
+        renderWorkout();
+        showToast('운동 기록이 수정되었습니다.');
+      } else {
+        delete ui.editMemo[k];
+        ui.editEx[k] = ui.expHist[id] = true;
+      }
       renderHistory();
     }
     function openHistMemo(id, ei) {
-      const k = `${id}::${ei}`; delete ui.editEx[k]; ui.editMemo[k] = ui.expHist[id] = true; renderHistory();
-      setTimeout(() => { const inp = $(`memo-only-${id}-${ei}`); inp?.focus(); inp?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+      const k = `${id}::${ei}`;
+      delete ui.editEx[k];
+      ui.editMemo[k] = ui.expHist[id] = true;
+      renderHistory();
+      setTimeout(() => {
+        const inp = $(`memo-only-${id}-${ei}`);
+        inp?.focus();
+        inp?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
     }
     function saveHistMemoOnly(id, ei) {
-      const ex = appState.history.find(h => h.id === id)?.exercises[ei], inp = $(`memo-only-${id}-${ei}`);
-      if (ex && inp) { ex.memo = inp.value.trim(); saveState(); }
-      delete ui.editMemo[`${id}::${ei}`]; renderHistory(); showToast('메모가 저장되었습니다.');
+      const ex = appState.history.find(h => h.id === id)?.exercises[ei];
+      const inp = $(`memo-only-${id}-${ei}`);
+      if (ex && inp) {
+        ex.memo = inp.value.trim();
+        saveState();
+      }
+      delete ui.editMemo[`${id}::${ei}`];
+      renderHistory();
+      showToast('메모가 저장되었습니다.');
     }
     function updateHistEx(id, ei, key, val) {
-      const entry = appState.history.find(h => h.id === id), ex = entry?.exercises[ei]; if (!ex) return;
+      const entry = appState.history.find(h => h.id === id), ex = entry?.exercises[ei];
+      if (!ex) return;
       if (key === 'name' && val.trim()) ex.name = val.trim();
       else if (key === 'memo') ex.memo = val.trim();
       else if (key === 'unit') { ex.sets.forEach(s => s.intensityUnit = val); renderHistory(); }
@@ -1880,26 +1941,69 @@
       saveState();
     }
     function addHistorySet(id, ei) {
-      const entry = appState.history.find(h => h.id === id), ex = entry?.exercises[ei]; if (!ex) return;
+      const entry = appState.history.find(h => h.id === id), ex = entry?.exercises[ei];
+      if (!ex) return;
       const last = ex.sets[ex.sets.length - 1];
-      ex.sets.push(isCardio(ex) ? (last ? { intensity: last.intensity ?? 10, intensityUnit: last.intensityUnit || 'km/h', duration: last.duration ?? 30 } : cardioSpec(ex.name)) : { weight: last ? last.weight : 20, reps: last ? last.reps : 10 });
-      recalcHistorySets(entry); saveState(); renderHistory();
+      ex.sets.push(isCardio(ex)
+        ? (last ? { intensity: last.intensity ?? 10, intensityUnit: last.intensityUnit || 'km/h', duration: last.duration ?? 30 } : cardioSpec(ex.name))
+        : { weight: last ? last.weight : 20, reps: last ? last.reps : 10 });
+      recalcHistorySets(entry);
+      saveState();
+      renderHistory();
     }
     function removeHistorySet(id, ei, si) {
-      const entry = appState.history.find(h => h.id === id), ex = entry?.exercises[ei]; if (!ex) return;
+      const entry = appState.history.find(h => h.id === id), ex = entry?.exercises[ei];
+      if (!ex) return;
       if (ex.sets.length <= 1) return showToast(isCardio(ex) ? '최소 1구간은 유지되어야 합니다.' : '최소 1세트는 유지되어야 합니다.', 'info');
-      ex.sets.splice(si, 1); recalcHistorySets(entry); saveState(); renderHistory();
+      ex.sets.splice(si, 1);
+      recalcHistorySets(entry);
+      saveState();
+      renderHistory();
     }
     function confirmDeleteHist(id) {
-      showModal({ title: '운동 기록 삭제', message: '이 날짜의 운동 기록을 삭제할까요?', buttons: [{ text: '취소' }, { text: '삭제', cls: 'bg-rose-500 text-white font-extrabold', onClick: () => { appState.history = appState.history.filter(h => h.id !== id); delete ui.expHist[id]; delete ui.editDateHist[id]; clearSubEdits(id); saveState(); renderWorkout(); renderHistory(); showToast('기록이 삭제되었습니다.', 'info'); } }] });
+      showModal({
+        title: '운동 기록 삭제',
+        message: '이 날짜의 운동 기록을 삭제할까요?',
+        buttons: [
+          { text: '취소' },
+          { text: '삭제', cls: 'bg-rose-500 text-white font-extrabold', onClick: () => {
+            appState.history = appState.history.filter(h => h.id !== id);
+            delete ui.expHist[id];
+            delete ui.editDateHist[id];
+            clearSubEdits(id);
+            saveState();
+            renderWorkout();
+            renderHistory();
+            showToast('기록이 삭제되었습니다.', 'info');
+          }}
+        ]
+      });
     }
     function confirmDeleteAllHistory() {
       if (!appState.history.length) return showToast('삭제할 운동 기록이 없습니다.', 'info');
-      showModal({ title: '히스토리 전체 삭제', message: `저장된 모든 운동 기록(${appState.history.length}건)을 완전히 삭제할까요?\n삭제 후에는 복구할 수 없으므로 필요 시 먼저 백업해 주세요.`, buttons: [{ text: '취소' }, { text: '전체 삭제', cls: 'bg-rose-500 text-white font-extrabold', onClick: () => { appState.history = []; ui.expHist = {}; ui.editDateHist = {}; ui.editEx = {}; ui.editMemo = {}; saveState(); renderWorkout(); renderHistory(); showToast('모든 운동 기록이 삭제되었습니다.', 'info'); } }] });
+      showModal({
+        title: '히스토리 전체 삭제',
+        message: `저장된 모든 운동 기록(${appState.history.length}건)을 완전히 삭제할까요?\n삭제 후에는 복구할 수 없으므로 필요 시 먼저 백업해 주세요.`,
+        buttons: [
+          { text: '취소' },
+          { text: '전체 삭제', cls: 'bg-rose-500 text-white font-extrabold', onClick: () => {
+            appState.history = [];
+            ui.expHist = {};
+            ui.editDateHist = {};
+            ui.editEx = {};
+            ui.editMemo = {};
+            saveState();
+            renderWorkout();
+            renderHistory();
+            showToast('모든 운동 기록이 삭제되었습니다.', 'info');
+          }}
+        ]
+      });
     }
 
     function renderCalendar() {
-      const map = {}; appState.history.forEach(h => h.date && (map[h.date] = 1));
+      const map = {};
+      appState.history.forEach(h => h.date && (map[h.date] = 1));
       const first = new Date(ui.calY, ui.calM, 1).getDay(), days = new Date(ui.calY, ui.calM + 1, 0).getDate(), tod = todayStr();
       let cells = '<div class="h-11"></div>'.repeat(first);
       for (let d = 1; d <= days; d++) {
@@ -1917,78 +2021,71 @@
         <div class="grid grid-cols-7 gap-1">${cells}</div>`;
       const recs = appState.history.filter(h => h.date === ui.calDate);
       recs.forEach(r => ui.expHist[r.id] = true);
-      $('calendarSelectedDayContainer').innerHTML = recs.length ? recs.map(buildHistoryCard).join('') : `<div class="card border-dashed rounded-2xl p-6 text-center space-y-1"><p class="text-xs font-extrabold tx3">${esc(fmtDate(ui.calDate))}</p><p class="text-xs tx4">이 날짜에는 기록된 운동이 없습니다.</p></div>`;
+      $('calendarSelectedDayContainer').innerHTML = recs.length
+        ? recs.map(buildHistoryCard).join('')
+        : `<div class="card border-dashed rounded-2xl p-6 text-center space-y-1"><p class="text-xs font-extrabold tx3">${esc(fmtDate(ui.calDate))}</p><p class="text-xs tx4">이 날짜에는 기록된 운동이 없습니다.</p></div>`;
     }
     function moveCalMonth(d) { ui.calM += d; if (ui.calM < 0) { ui.calM = 11; ui.calY--; } else if (ui.calM > 11) { ui.calM = 0; ui.calY++; } renderCalendar(); }
     function jumpCalToday() { const n = new Date(); ui.calY = n.getFullYear(); ui.calM = n.getMonth(); ui.calDate = todayStr(); renderCalendar(); }
 
-    /* ================= 8-2. 운동 성장 · 볼륨 통계 탭 ================= */
-    function calcEpley1RM(weight, reps) {
-      const w = Number(weight) || 0, r = Number(reps) || 0;
-      if (w <= 0 || r <= 0) return 0;
-      return r === 1 ? w : Math.round(w * (1 + r / 30) * 10) / 10;
-    }
-
-    const statInfoBtn = (topic, label) =>
-      `<button type="button" onclick="event.stopPropagation();showStatsHelp('${topic}')" aria-label="${esc(label)} 설명" title="${esc(label)} 설명" class="w-4 h-4 rounded-full ctrl text-[10px] font-black inline-flex items-center justify-center active:scale-90 shrink-0 leading-none">i</button>`;
-
-    function showStatsHelp(topic) {
-      const guides = {
-        e1rm: {
-          title: '최고 추정 1RM이란?',
-          message: '• 정의: 한 번에 정확한 자세로 들어 올릴 수 있는 이론상 최대 무게(1 Repetition Maximum)입니다. 부상 위험이 있는 실제 1회 최대 시도를 하지 않고도 근력 성장을 객관적으로 비교할 수 있습니다.\n\n• 적용 공식 (Epley 공식):\n  추정 1RM = 중량 × (1 + 반복 횟수 ÷ 30)\n\n• 예시: 60kg으로 10회를 수행했다면 60 × (1 + 10 ÷ 30) = 80kg으로 계산됩니다. 무게를 늘리지 못했더라도 반복 횟수가 늘어나면 추정 1RM이 상승합니다.'
+    /* ================= 9. 통계 탭 (부위별·종목별 추이 + 볼륨·균형 분석) ================= */
+    function showStatHelp(topic) {
+      const docs = {
+        oneRm: {
+          title: '최고 추정 1RM (1회 최대 중량)이란?',
+          message: "• 1RM(One-Repetition Maximum)은 올바른 자세로 딱 1회 들어 올릴 수 있는 최대 무게를 뜻합니다.\n• 고중량 1회 테스트는 부상 위험이 크므로, 본 앱에서는 스포츠 과학에서 가장 널리 쓰이는 Epley(에플리) 공식을 사용해 안전하게 추정합니다.\n\n[계산 공식]\n추정 1RM = 중량(kg) × (1 + 반복 횟수 ÷ 30)\n• 예시: 60kg을 10회 성공 시 → 60 × (1 + 10÷30) = 80.0kg\n\n무게가 같더라도 반복 횟수가 늘어나면 추정 1RM이 상승하므로 근력 성장을 정확히 추적할 수 있습니다."
         },
         chartMetrics: {
-          title: '그래프 지표 안내 (1RM · 총 볼륨)',
-          message: '• 최고 중량 (kg): 해당 날짜에 수행한 세트 중 가장 무거운 무게입니다.\n\n• 추정 1RM (kg): Epley 공식 [중량 × (1 + 횟수 ÷ 30)]으로 환산한 1회 최대 반복 추정치로, 순수 근력(스트렝스) 성장을 보여줍니다.\n\n• 총 볼륨 (kg): 해당 종목의 모든 세트에 대해 [중량 × 반복 횟수]를 합산한 총 작업량으로, 근비대(근육 크기) 자극량을 나타냅니다.'
+          title: '그래프 지표 안내 (최고 중량 · 추정 1RM · 총 볼륨)',
+          message: "• 최고 중량(kg): 해당 날짜에 수행한 세트 중 가장 무거웠던 무게입니다.\n• 추정 1RM(kg): Epley 공식 [중량 × (1 + 횟수 ÷ 30)]으로 환산한 1회 최대 근력 추정치입니다.\n• 총 볼륨(kg): 해당 종목의 모든 세트를 합산한 총 작업량 [∑(중량 × 횟수)]입니다. 근비대 성장을 확인하는 핵심 지표입니다."
         },
-        order: {
-          title: '순서별 평균 중량이란?',
-          message: '• 정의: 해당 운동을 루틴 초반(1~2번째)에 수행했을 때와 후반(3번째 이후)에 수행했을 때의 평균 최고 중량을 비교한 값입니다.\n\n• 활용법: 선행 운동으로 인한 피로도가 중량에 미치는 영향을 파악해, 우선 키우고 싶은 약점 부위 종목을 초반에 배치하는 전략을 세울 수 있습니다.'
+        orderCompare: {
+          title: '수행 순서별 평균 중량 비교란?',
+          message: "• 같은 종목이라도 루틴 초반(1~2번째)에 에너지가 가득할 때 수행하는지, 후반(3번째 이후)에 피로가 쌓인 상태에서 수행하는지에 따라 다룰 수 있는 중량이 달라집니다.\n• 히스토리에 저장된 수행 순서를 바탕으로 초반 수행 시와 후반 수행 시의 평균 최고 중량을 자동 비교합니다."
         },
-        balance: {
-          title: '상체 밀기 vs 당기기 균형이란?',
-          message: '• 정의: 최근 28일간 상체 전면(밀기: 가슴·어깨·삼두)과 상체 후면(당기기: 등·이두)에 수행한 총 세트 수의 비율입니다.\n\n• 권장 비율: 밀기 운동 비중이 지나치게 높으면 라운드 숄더나 어깨 통증 위험이 커지므로, 50:50에 가까운 균형을 유지하는 것이 이상적입니다.'
+        weeklyVol: {
+          title: '부위별 주간 평균 볼륨 (MAV 기준)',
+          message: "• 최근 4주(28일) 동안 각 근육 부위별로 주당 평균 몇 세트를 수행했는지 보여줍니다.\n• 스포츠 생리학 기준 주당 12~18세트(MAV 구간)가 근비대에 가장 이상적인 볼륨이며, 8세트 미만이면 자극이 부족할 수 있습니다."
         },
-        mav: {
-          title: '주간 평균 볼륨 & MAV 기준이란?',
-          message: '• 정의: 최근 4주간 각 부위별로 1주일에 평균 몇 세트를 수행했는지 보여줍니다.\n\n• MAV (최대 적응 볼륨): 스포츠 생리학 모델 기준 근성장이 가장 활발하게 일어나는 주당 12~18세트 구간을 의미합니다.'
+        pushPull: {
+          title: '상체 밀기 vs 당기기 볼륨 밸런스',
+          message: "• 밀기(Push: 가슴·어깨·삼두)와 당기기(Pull: 등·이두)의 세트 비율을 비교합니다.\n• 밀기 운동 비중이 지나치게 높으면 라운드 숄더나 어깨 충돌 위험이 커지므로, 당기기 비율을 45~55% 수준으로 유지하는 것이 좋습니다."
         }
       };
-      const g = guides[topic];
-      if (!g) return;
-      showModal({ title: g.title, message: g.message, buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }] });
+      const d = docs[topic];
+      if (d) showModal({ title: d.title, message: d.message, buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }] });
     }
 
-    function buildExerciseTrendSvg(pts, mode, isCardio) {
-      const W = 380, H = 158, padL = 32, padR = 20, padT = 22, padB = 26;
+    function buildExerciseTrendSvg(points, mode, isCardioEx, cardioUnit) {
+      const W = 380, H = 160, padL = 34, padR = 18, padT = 24, padB = 26;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const n = pts.length;
-      const color = (mode === 'e1rm' || mode === 'duration') ? '#0284c7' : mode === 'volume' ? '#f59e0b' : '#10b981';
-
-      const vals = pts.map(p => Number(p[mode]) || 0);
+      const n = points.length;
+      const color = isCardioEx ? '#0284c7' : mode === 'maxWeight' ? '#10b981' : mode === 'est1RM' ? '#0284c7' : '#f59e0b';
+      const vals = points.map(p => Number(p.val) || 0);
       const minV = Math.min(...vals), maxV = Math.max(...vals);
-      const span = Math.max(mode === 'volume' ? 50 : 2.5, maxV - minV);
+      const span = Math.max(mode === 'volume' ? 20 : 2, maxV - minV);
       const yMin = Math.max(0, minV - span * 0.25), yMax = maxV + span * 0.25;
+      const stepLabel = Math.max(1, Math.ceil(n / 6));
 
-      const coords = pts.map((p, i) => {
-        const v = Number(p[mode]) || 0;
+      const coords = points.map((p, i) => {
         const x = n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
-        const y = padT + plotH - ((v - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
-        const label = mode === 'volume' && v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${v}`;
-        return { x, y, label, date: p.date };
+        const y = padT + plotH - ((p.val - yMin) / Math.max(0.1, yMax - yMin)) * plotH;
+        return { x, y, val: p.val, date: p.date };
       });
 
-      const stepLabel = Math.max(1, Math.ceil(n / 6));
-      const path = coords.length >= 2
+      const areaPath = coords.length >= 2
+        ? `<path d="M ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} ${coords.map(c => `L ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ')} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z" fill="${color}" fill-opacity="0.10" />`
+        : '';
+      const linePath = coords.length >= 2
         ? `<path d="${coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`
         : '';
 
-      const dots = coords.map((c, i) => {
+      const dotsHtml = coords.map((c, i) => {
         const show = n <= 8 || i === 0 || i === n - 1 || i % stepLabel === 0;
+        const dispVal = mode === 'volume' ? Math.round(c.val) : (Math.round(c.val * 10) / 10);
         return `
           <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.8" fill="${color}" />
-          ${show ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${color}">${esc(c.label)}</text>` : ''}`;
+          ${show ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${color}">${dispVal}</text>` : ''}`;
       }).join('');
 
       const xLabels = coords.map((c, i) => {
@@ -2002,8 +2099,9 @@
           <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#cbd5e1" stroke-opacity="0.3" stroke-dasharray="3 3" stroke-width="1" />
           <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="#cbd5e1" stroke-opacity="0.3" stroke-dasharray="3 3" stroke-width="1" />
           <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-opacity="0.55" stroke-width="1" />
-          ${path}
-          ${dots}
+          ${areaPath}
+          ${linePath}
+          ${dotsHtml}
           ${xLabels}
         </svg>`;
     }
@@ -2011,292 +2109,264 @@
     function renderStats() {
       const box = $('workoutStatsContainer');
       if (!box) return;
-
-      const histAsc = [...(appState.history || [])].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
-      if (!histAsc.length) {
+      const hist = [...(appState.history || [])].sort((a, b) => a.date.localeCompare(b.date));
+      if (!hist.length) {
         box.innerHTML = `
-          <div class="card border-dashed rounded-2xl p-8 text-center space-y-2.5">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 c-em flex items-center justify-center mx-auto text-xl font-black">📈</div>
-            <p class="text-sm font-extrabold tx">아직 분석할 운동 기록이 없습니다</p>
-            <p class="text-xs tx4 leading-relaxed">[오늘 운동] 완료 저장 또는 [히스토리]의 노트·CSV 가져오기로 기록이 쌓이면 부위별 무게 추이, 추정 1RM, 밀기/당기기 밸런스, 순서별 수행력 통계가 자동 표시됩니다.</p>
+          <div class="card border-dashed rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-extrabold tx">분석할 운동 기록이 없습니다</p>
+            <p class="text-xs tx4">[오늘 운동] 탭에서 운동을 완료 저장하면 부위별 무게 추이와 볼륨 통계가 자동으로 생성됩니다.</p>
           </div>`;
         return;
       }
 
-      const exMap = new Map();
-      const muscleExNames = new Map();
-      let durationSum = 0, durationCnt = 0;
+      // 1. 최근 4주 요약 KPI (누적 총 볼륨 제외)
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const d28 = new Date(today);
+      d28.setDate(today.getDate() - 27);
+      const recent28 = hist.filter(h => {
+        const p = (h.date || '').split('-').map(Number);
+        if (p.length !== 3) return false;
+        const dt = new Date(p[0], p[1] - 1, p[2]);
+        return dt >= d28 && dt <= today;
+      });
+      const weeklyFreq = (recent28.length / 4).toFixed(1);
+      const durList = recent28.map(h => Number(h.durationMinutes) || 0).filter(m => m > 0);
+      const avgDur = durList.length ? Math.round(durList.reduce((a, b) => a + b, 0) / durList.length) : 0;
 
-      histAsc.forEach(entry => {
-        if (entry.durationMinutes > 0) { durationSum += Number(entry.durationMinutes); durationCnt++; }
-        (entry.exercises || []).forEach((ex, ei) => {
+      // 2. 부위별 종목 맵 구축
+      const muscleChips = ['ALL', '가슴', '등', '어깨', '하체', '삼두', '이두', '복근', '유산소'];
+      const exMap = new Map();
+      hist.forEach(entry => {
+        (entry.exercises || []).forEach((ex, orderIdx) => {
+          const g = ex.muscleGroup || inferMuscle(ex.name);
+          if (ui.statsMuscle !== 'ALL' && g !== ui.statsMuscle) return;
           const name = String(ex.name || '').trim();
           if (!name) return;
-          const g = ex.muscleGroup || inferMuscle(name);
-          const cardio = g === '유산소';
-          const sets = ex.sets || [];
-          if (!sets.length) return;
-
-          if (!muscleExNames.has(g)) muscleExNames.set(g, new Set());
-          muscleExNames.get(g).add(name);
-
-          let maxWeight = 0, e1rm = 0, volume = 0, intensity = 0, duration = 0, unit = 'km/h';
-          if (cardio) {
-            intensity = Math.max(...sets.map(s => Number(s.intensity ?? s.weight ?? 0) || 0));
-            duration = cardioMins(sets);
-            unit = sets[0]?.intensityUnit || 'km/h';
-          } else {
-            sets.forEach(s => {
-              const w = Number(s.weight) || 0, r = Number(s.reps) || 0;
-              if (w > maxWeight) maxWeight = w;
-              const est = calcEpley1RM(w, r);
-              if (est > e1rm) e1rm = est;
-              volume += w * r;
-            });
-            volume = Math.round(volume);
-          }
-
-          if (!exMap.has(name)) exMap.set(name, { name, muscleGroup: g, isCardio: cardio, points: [] });
-          const rec = exMap.get(name);
-          rec.muscleGroup = g;
-          rec.isCardio = cardio;
-          rec.points.push({ date: entry.date, order: ei + 1, sets, maxWeight, e1rm, volume, intensity, duration, unit });
+          if (!exMap.has(name)) exMap.set(name, { name, muscleGroup: g, records: [] });
+          exMap.get(name).records.push({ date: entry.date, order: orderIdx + 1, sets: ex.sets || [] });
         });
       });
 
-      const availableMuscles = ['ALL', ...MUSCLE_GROUPS.filter(g => muscleExNames.has(g))];
-      if (!availableMuscles.includes(ui.statsMuscle)) ui.statsMuscle = 'ALL';
-
-      const filteredExercises = [...exMap.values()]
-        .filter(item => ui.statsMuscle === 'ALL' || item.muscleGroup === ui.statsMuscle)
-        .sort((a, b) => b.points.length - a.points.length);
-
-      if (!filteredExercises.some(e => e.name === ui.statsExercise)) {
-        ui.statsExercise = filteredExercises[0]?.name || '';
+      const exList = [...exMap.values()].sort((a, b) => b.records.length - a.records.length);
+      if (!exList.some(e => e.name === ui.statsExercise)) {
+        ui.statsExercise = exList[0]?.name || '';
       }
-      const selEx = filteredExercises.find(e => e.name === ui.statsExercise) || filteredExercises[0];
+      const curEx = exList.find(e => e.name === ui.statsExercise) || null;
 
-      const now = new Date();
-      const todayD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const d28Ago = new Date(todayD); d28Ago.setDate(todayD.getDate() - 27);
-
-      const sets28 = {};
-      let sessions28 = 0;
-      histAsc.forEach(e => {
-        const p = (e.date || '').split('-').map(Number); if (p.length !== 3) return;
-        const dt = new Date(p[0], p[1] - 1, p[2]);
-        if (dt >= d28Ago && dt <= todayD) {
-          sessions28++;
-          (e.exercises || []).forEach(ex => {
-            const g = ex.muscleGroup || inferMuscle(ex.name);
-            if (g !== '유산소') sets28[g] = (sets28[g] || 0) + (ex.sets?.length || 0);
+      let trendCardHtml = '';
+      if (!curEx) {
+        trendCardHtml = `<div class="inset rounded-xl p-5 text-center text-xs tx4">선택한 부위에 기록된 운동 종목이 없습니다.</div>`;
+      } else {
+        const isCardioEx = curEx.muscleGroup === '유산소';
+        const cardioUnit = isCardioEx ? (curEx.records[curEx.records.length - 1]?.sets?.[0]?.intensityUnit || 'km/h') : 'kg';
+        const dailyMap = new Map();
+        curEx.records.forEach(rec => {
+          let maxW = 0, max1RM = 0, vol = 0, maxInt = 0, sumDur = 0;
+          rec.sets.forEach(s => {
+            if (isCardioEx) {
+              maxInt = Math.max(maxInt, Number(s.intensity ?? 0) || 0);
+              sumDur += Number(s.duration ?? 0) || 0;
+            } else {
+              const w = Number(s.weight) || 0, r = Number(s.reps) || 0;
+              maxW = Math.max(maxW, w);
+              const est = r <= 1 ? w : w * (1 + r / 30);
+              max1RM = Math.max(max1RM, est);
+              vol += w * r;
+            }
           });
-        }
-      });
+          const prevDay = dailyMap.get(rec.date);
+          if (!prevDay) {
+            dailyMap.set(rec.date, { date: rec.date, maxWeight: maxW, est1RM: max1RM, volume: vol, maxInt, sumDur, order: rec.order });
+          } else {
+            prevDay.maxWeight = Math.max(prevDay.maxWeight, maxW);
+            prevDay.est1RM = Math.max(prevDay.est1RM, max1RM);
+            prevDay.volume += vol;
+            prevDay.maxInt = Math.max(prevDay.maxInt, maxInt);
+            prevDay.sumDur += sumDur;
+          }
+        });
 
-      const pushSets = (sets28['가슴'] || 0) + (sets28['어깨'] || 0) + (sets28['삼두'] || 0);
-      const pullSets = (sets28['등'] || 0) + (sets28['이두'] || 0);
-      const pushPullTot = pushSets + pullSets;
-      const pushPct = pushPullTot > 0 ? Math.round((pushSets / pushPullTot) * 100) : 50;
-      const pullPct = 100 - pushPct;
+        const series = [...dailyMap.values()].sort((a, b) => a.date.localeCompare(b.date));
+        const activeMode = isCardioEx ? (ui.statsChartMode === 'volume' ? 'sumDur' : 'maxInt') : ui.statsChartMode;
+        const chartPts = series.map(d => ({
+          date: d.date,
+          val: isCardioEx
+            ? (activeMode === 'sumDur' ? d.sumDur : d.maxInt)
+            : (activeMode === 'est1RM' ? d.est1RM : activeMode === 'volume' ? d.volume : d.maxWeight)
+        }));
 
-      const avgWeeklyFreq = (sessions28 / 4).toFixed(1);
-      const avgDuration = durationCnt > 0 ? Math.round(durationSum / durationCnt) : 0;
+        const vals = chartPts.map(p => p.val);
+        const prVal = vals.length ? Math.max(...vals) : 0;
+        const firstVal = vals[0] ?? 0, lastVal = vals[vals.length - 1] ?? 0;
+        const diffVal = Math.round((lastVal - firstVal) * 10) / 10;
+        const unitStr = isCardioEx ? (activeMode === 'sumDur' ? '분' : cardioUnit) : 'kg';
+        const prDisp = activeMode === 'volume' ? `${Math.round(prVal).toLocaleString()}kg` : `${Math.round(prVal * 10) / 10}${unitStr}`;
 
-      const dayOfWeek = (todayD.getDay() + 6) % 7;
-      const thisMonday = new Date(todayD); thisMonday.setDate(todayD.getDate() - dayOfWeek);
-      const weeklyBars = Array.from({ length: 8 }, (_, idx) => {
-        const wStart = new Date(thisMonday); wStart.setDate(thisMonday.getDate() - (7 - idx) * 7);
-        const wEnd = new Date(wStart); wEnd.setDate(wStart.getDate() + 6);
-        const cnt = histAsc.filter(e => {
-          const p = (e.date || '').split('-').map(Number); if (p.length !== 3) return false;
-          const dt = new Date(p[0], p[1] - 1, p[2]);
-          return dt >= wStart && dt <= wEnd;
-        }).length;
-        return { label: `${wStart.getMonth() + 1}/${wStart.getDate()}`, count: cnt };
-      });
-      const maxWkCnt = Math.max(5, ...weeklyBars.map(w => w.count));
+        // 수행 순서별 평균 최고 중량 비교 (초반 1~2번 vs 후반 3번 이후)
+        const earlyRecs = curEx.records.filter(r => r.order <= 2);
+        const lateRecs = curEx.records.filter(r => r.order >= 3);
+        const avgPeak = arr => {
+          if (!arr.length) return 0;
+          const peaks = arr.map(r => Math.max(...r.sets.map(s => Number(isCardioEx ? s.intensity : s.weight) || 0)));
+          return Math.round((peaks.reduce((a, b) => a + b, 0) / peaks.length) * 10) / 10;
+        };
+        const earlyAvg = avgPeak(earlyRecs), lateAvg = avgPeak(lateRecs);
 
-      let exerciseTrendHtml = '';
-      if (selEx) {
-        const pts = selEx.points;
-        const firstP = pts[0], lastP = pts[pts.length - 1];
-        const isC = selEx.isCardio;
+        const modeTabs = isCardioEx
+          ? [['maxWeight', '최고 강도'], ['volume', '운동 시간(분)']]
+          : [['maxWeight', '최고 중량'], ['est1RM', '추정 1RM'], ['volume', '총 볼륨']];
 
-        if (isC && !['intensity', 'duration'].includes(ui.statsChartMode)) ui.statsChartMode = 'intensity';
-        if (!isC && !['maxWeight', 'e1rm', 'volume'].includes(ui.statsChartMode)) ui.statsChartMode = 'maxWeight';
-
-        const prWeight = isC ? Math.max(...pts.map(p => p.intensity)) : Math.max(...pts.map(p => p.maxWeight));
-        const prE1rm = isC ? Math.max(...pts.map(p => p.duration)) : Math.max(...pts.map(p => p.e1rm));
-        const deltaW = isC
-          ? Math.round((lastP.intensity - firstP.intensity) * 10) / 10
-          : Math.round((lastP.maxWeight - firstP.maxWeight) * 10) / 10;
-        const deltaSign = deltaW > 0 ? `+${deltaW}` : `${deltaW}`;
-        const deltaCls = deltaW > 0 ? 'c-em' : deltaW < 0 ? 'c-rose' : 'tx4';
-
-        const earlyPts = pts.filter(p => p.order <= 2);
-        const latePts = pts.filter(p => p.order >= 3);
-        let orderInsightHtml = '';
-        if (!isC && earlyPts.length >= 1 && latePts.length >= 1) {
-          const avgEarly = Math.round((earlyPts.reduce((s, p) => s + p.maxWeight, 0) / earlyPts.length) * 10) / 10;
-          const avgLate = Math.round((latePts.reduce((s, p) => s + p.maxWeight, 0) / latePts.length) * 10) / 10;
-          const diffPct = avgEarly > 0 ? Math.round(((avgLate - avgEarly) / avgEarly) * 100) : 0;
-          orderInsightHtml = `
-            <div class="inset rounded-xl p-2.5 flex items-center justify-between gap-2 text-[11px]">
-              <span class="font-bold tx3 inline-flex items-center gap-1">🔀 순서별 평균 중량 ${statInfoBtn('order', '순서별 평균 중량')}</span>
-              <span class="font-extrabold tx2">초반(1~2번) <strong class="c-em">${avgEarly}kg</strong> vs 후반(3번~) <strong class="c-sky">${avgLate}kg</strong> ${diffPct !== 0 ? `<span class="${diffPct < 0 ? 'c-amb2' : 'c-em'}">(${diffPct > 0 ? '+' : ''}${diffPct}%)</span>` : ''}</span>
-            </div>`;
-        } else {
-          const avgOrd = (pts.reduce((s, p) => s + p.order, 0) / pts.length).toFixed(1);
-          orderInsightHtml = `
-            <div class="inset rounded-xl p-2.5 flex items-center justify-between gap-2 text-[11px]">
-              <span class="font-bold tx3 inline-flex items-center gap-1">🔀 평균 수행 순서 ${statInfoBtn('order', '순서별 평균 중량')}</span>
-              <span class="font-extrabold c-sky">평균 ${avgOrd}번째 종목으로 수행 (${pts.length}회 누적)</span>
-            </div>`;
-        }
-
-        const modeTabs = isC
-          ? [['intensity', `최고 강도 (${lastP.unit})`], ['duration', '운동 시간 (분)']]
-          : [['maxWeight', '최고 중량 (kg)'], ['e1rm', '추정 1RM (kg)'], ['volume', '총 볼륨 (kg)']];
-
-        exerciseTrendHtml = `
-          <div class="card rounded-2xl p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/15 c-em border border-emerald-500/30">${esc(selEx.muscleGroup)}</span>
-                  <span class="text-[11px] font-bold tx4">총 ${pts.length}회 수행</span>
-                </div>
-                <h3 class="text-base font-black tx mt-1 truncate">${esc(selEx.name)}</h3>
+        trendCardHtml = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1">
+                ${modeTabs.map(([k, lbl]) => `<button type="button" onclick="ui.statsChartMode='${k}';renderStats()" class="min-h-[30px] px-2.5 rounded-lg border text-[11px] ${ui.statsChartMode === k ? 'btn-on' : 'btn-off'}">${lbl}</button>`).join('')}
+                <button type="button" onclick="showStatHelp('chartMetrics')" aria-label="지표 설명" class="w-5 h-5 rounded-full ctrl text-[10px] font-black flex items-center justify-center active:scale-90 ml-0.5">i</button>
               </div>
-              <div class="text-right shrink-0">
-                <span class="text-[10px] font-bold tx4 block">첫 기록 대비</span>
-                <span class="text-sm font-black ${deltaCls}">${pts.length >= 2 ? `${deltaSign}${isC ? lastP.unit : 'kg'}` : '기준 기록'}</span>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-emerald-500/15 c-em border border-emerald-500/30">PR ${esc(prDisp)}</span>
+                ${!isCardioEx && ui.statsChartMode === 'est1RM' ? `<button type="button" onclick="showStatHelp('oneRm')" aria-label="1RM 공식 안내" class="w-5 h-5 rounded-full ctrl text-[10px] font-black flex items-center justify-center active:scale-90">i</button>` : ''}
               </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2">
-              <div class="inset rounded-xl p-2.5">
-                <p class="text-[10px] font-bold tx4">${isC ? '역대 최고 강도' : '역대 최고 (PR)'}</p>
-                <p class="text-sm font-black c-em mt-0.5">${prWeight}<span class="text-[10px] font-bold tx4">${isC ? lastP.unit : 'kg'}</span></p>
-              </div>
-              <div class="inset rounded-xl p-2.5">
-                <div class="flex items-center gap-1">
-                  <p class="text-[10px] font-bold tx4">${isC ? '최장 시간' : '최고 추정 1RM'}</p>
-                  ${isC ? '' : statInfoBtn('e1rm', '추정 1RM')}
-                </div>
-                <p class="text-sm font-black c-sky mt-0.5">${prE1rm}<span class="text-[10px] font-bold tx4">${isC ? '분' : 'kg'}</span></p>
-              </div>
-              <div class="inset rounded-xl p-2.5">
-                <p class="text-[10px] font-bold tx4">최근 수행</p>
-                <p class="text-sm font-black tx mt-0.5">${isC ? `${lastP.intensity}${lastP.unit}` : `${lastP.maxWeight}kg`}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex gap-1 overflow-x-auto no-scrollbar">
-                ${modeTabs.map(([k, lbl]) => `<button type="button" onclick="ui.statsChartMode='${k}';renderStats()" class="min-h-[32px] px-2.5 rounded-lg border text-[11px] whitespace-nowrap ${ui.statsChartMode === k ? 'btn-on' : 'btn-off'}">${lbl}</button>`).join('')}
-              </div>
-              ${isC ? '' : statInfoBtn('chartMetrics', '차트 지표')}
             </div>
 
             <div class="inset rounded-xl p-2.5">
-              ${buildExerciseTrendSvg(pts, ui.statsChartMode, isC)}
+              ${buildExerciseTrendSvg(chartPts, activeMode, isCardioEx, cardioUnit)}
             </div>
 
-            ${orderInsightHtml}
-
-            <div class="space-y-1.5 pt-1 border-t bd">
-              <p class="text-[10px] font-extrabold tx4">최근 날짜별 상세 수행 추이</p>
-              ${[...pts].reverse().slice(0, 5).map(p => {
-                const setSummary = p.sets.map(s => isC ? fmtCardio(s) : `${s.weight}×${s.reps}`).join(', ');
-                return `
-                  <div class="inset rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1.5">
-                        <span class="font-extrabold tx2">${esc(p.date.slice(2).replace(/-/g, '.'))}</span>
-                        <span class="text-[10px] font-bold px-1.5 py-0.2 rounded surf tx4">${p.order}번째</span>
-                      </div>
-                      <p class="text-[10px] tx4 truncate mt-0.5">${esc(setSummary)}</p>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <span class="font-black c-em block">${isC ? `${p.intensity}${p.unit}` : `${p.maxWeight}kg`}</span>
-                      <span class="text-[10px] tx4">${isC ? `${p.duration}분` : `1RM ${p.e1rm}kg`}</span>
-                    </div>
-                  </div>`;
-              }).join('')}
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="inset rounded-xl p-2.5">
+                <span class="text-[10px] font-bold tx4 block">첫 기록 대비 변화 (${series.length}회 측정)</span>
+                <span class="text-sm font-black ${diffVal > 0 ? 'c-em' : diffVal < 0 ? 'c-rose' : 'tx2'} mt-0.5 block">
+                  ${series.length < 2 ? '데이터 2회 이상 시 표시' : `${diffVal > 0 ? '+' : ''}${diffVal}${unitStr}`}
+                </span>
+              </div>
+              <div class="inset rounded-xl p-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold tx4">순서별 평균 ${isCardioEx ? '강도' : '중량'}</span>
+                  <button type="button" onclick="showStatHelp('orderCompare')" aria-label="순서 비교 설명" class="w-4 h-4 rounded-full ctrl text-[9px] font-black flex items-center justify-center">i</button>
+                </div>
+                <p class="text-[11px] font-extrabold tx2 mt-1">
+                  ${earlyRecs.length && lateRecs.length
+                    ? `초반 <span class="c-em">${earlyAvg}${cardioUnit}</span> vs 후반 <span class="c-sky">${lateAvg}${cardioUnit}</span>`
+                    : earlyRecs.length ? `초반(1~2번) 평균 ${earlyAvg}${cardioUnit}` : `후반(3번~) 평균 ${lateAvg}${cardioUnit}`}
+                </p>
+              </div>
             </div>
           </div>`;
       }
 
-      const mainMuscles = ['가슴', '등', '어깨', '하체', '삼두', '이두'];
+      // 3. 최근 4주 부위별 주간 평균 볼륨 & 상체 밀기/당기기 밸런스
+      const mainGroups = ['가슴', '등', '어깨', '하체', '삼두', '이두', '복근'];
+      const avgVolMap = {};
+      mainGroups.forEach(g => avgVolMap[g] = 0);
+      let pushSets = 0, pullSets = 0;
+
+      recent28.forEach(entry => {
+        (entry.exercises || []).forEach(ex => {
+          const g = ex.muscleGroup || inferMuscle(ex.name);
+          const cnt = ex.sets?.length || 0;
+          if (avgVolMap[g] !== undefined) avgVolMap[g] += cnt;
+          if (['가슴', '어깨', '삼두'].includes(g)) pushSets += cnt;
+          if (['등', '이두'].includes(g)) pullSets += cnt;
+        });
+      });
+      mainGroups.forEach(g => avgVolMap[g] = Math.round((avgVolMap[g] / 4) * 10) / 10);
+
+      const ppTotal = pushSets + pullSets;
+      const pushPct = ppTotal ? Math.round((pushSets / ppTotal) * 100) : 50;
+      const pullPct = ppTotal ? 100 - pushPct : 50;
+
+      // 4. 최근 8주 주간 운동 일관성 막대 차트
+      const weeks8 = [];
+      const dayOfWeek = today.getDay();
+      const thisMon = new Date(today);
+      thisMon.setDate(today.getDate() - ((dayOfWeek + 6) % 7));
+      for (let w = 7; w >= 0; w--) {
+        const ws = new Date(thisMon);
+        ws.setDate(thisMon.getDate() - w * 7);
+        const we = new Date(ws);
+        we.setDate(ws.getDate() + 6);
+        const cnt = hist.filter(h => {
+          const p = (h.date || '').split('-').map(Number);
+          if (p.length !== 3) return false;
+          const dt = new Date(p[0], p[1] - 1, p[2]);
+          return dt >= ws && dt <= we;
+        }).length;
+        weeks8.push({ label: `${ws.getMonth() + 1}/${ws.getDate()}`, cnt });
+      }
+      const maxWkCnt = Math.max(5, ...weeks8.map(w => w.cnt));
+
       box.innerHTML = `
         <div class="grid grid-cols-2 gap-2.5">
           <div class="hero-card rounded-2xl p-3.5">
-            <p class="text-[10px] font-bold tx4">최근 4주 빈도</p>
-            <p class="text-base font-black c-em mt-0.5">주 ${avgWeeklyFreq}<span class="text-[11px] font-bold tx4">회</span></p>
-            <p class="text-[10px] tx4 mt-0.5">28일간 총 ${sessions28}회</p>
+            <p class="text-[11px] font-bold tx4">최근 4주 주간 빈도</p>
+            <p class="text-xl font-black c-em mt-1">주 ${weeklyFreq}<span class="text-xs font-bold tx4 ml-0.5">회</span></p>
+            <p class="text-[10px] tx4 mt-1">최근 28일 총 ${recent28.length}회 운동</p>
           </div>
           <div class="hero-card rounded-2xl p-3.5">
-            <p class="text-[10px] font-bold tx4">평균 운동시간</p>
-            <p class="text-base font-black c-sky mt-0.5">${avgDuration > 0 ? fmtWorkoutDuration(avgDuration) : '-'}</p>
-            <p class="text-[10px] tx4 mt-0.5">${durationCnt > 0 ? `${durationCnt}회 측정 평균` : '자동 측정 대기'}</p>
+            <p class="text-[11px] font-bold tx4">평균 총 운동시간</p>
+            <p class="text-xl font-black c-sky mt-1">${avgDur > 0 ? esc(fmtWorkoutDuration(avgDur)) : '-'}</p>
+            <p class="text-[10px] tx4 mt-1">${durList.length ? `시간 기록된 ${durList.length}회 평균` : '운동 완료 저장 시 자동 산출'}</p>
           </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between px-0.5">
-            <span class="text-xs font-extrabold tx3">부위별 · 종목별 무게 추이</span>
-            <span class="text-[10px] font-bold tx4">부위 선택 → 종목 선택</span>
-          </div>
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            ${availableMuscles.map(g => {
-              const on = ui.statsMuscle === g;
-              const cnt = g === 'ALL' ? exMap.size : (muscleExNames.get(g)?.size || 0);
-              return `<button type="button" onclick="ui.statsMuscle='${escJs(g)}';renderStats()" class="min-h-[34px] px-3 rounded-xl border text-xs whitespace-nowrap transition active:scale-95 ${on ? 'btn-on' : 'btn-off'}">${g === 'ALL' ? `전체 (${cnt})` : `${esc(g)} (${cnt})`}</button>`;
-            }).join('')}
-          </div>
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            ${filteredExercises.map(ex => {
-              const on = selEx && ex.name === selEx.name;
-              return `<button type="button" onclick="ui.statsExercise='${escJs(ex.name)}';renderStats()" class="min-h-[34px] px-2.5 rounded-xl border text-[11px] whitespace-nowrap transition active:scale-95 ${on ? 'bg-sky-500 text-slate-950 border-sky-400 font-extrabold' : 'inset tx2 font-bold'}">${esc(ex.name)} (${ex.points.length})</button>`;
-            }).join('')}
-          </div>
-          ${exerciseTrendHtml}
         </div>
 
         <div class="card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold tx">부위별 · 종목별 무게 추이</h3>
+            <span class="text-[11px] font-bold tx4">총 ${exList.length}종목</span>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${muscleChips.map(m => `<button type="button" onclick="ui.statsMuscle='${m}';renderStats()" class="min-h-[32px] px-2.5 rounded-lg border text-[11px] whitespace-nowrap ${ui.statsMuscle === m ? 'btn-on' : 'btn-off'}">${m === 'ALL' ? '전체 부위' : m}</button>`).join('')}
+          </div>
+
+          ${exList.length ? `
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              ${exList.map(e => `<button type="button" onclick="ui.statsExercise='${escJs(e.name)}';renderStats()" class="min-h-[34px] px-3 rounded-xl border text-xs whitespace-nowrap ${ui.statsExercise === e.name ? 'bg-sky-500 text-slate-950 border-sky-400 font-extrabold' : 'inset tx2 border-transparent font-bold'}">${esc(e.name)} <span class="opacity-70 text-[10px]">(${e.records.length})</span></button>`).join('')}
+            </div>` : ''}
+
+          ${trendCardHtml}
+        </div>
+
+        <div class="card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5">
               <h3 class="text-sm font-extrabold tx">부위별 주간 평균 볼륨 (최근 4주)</h3>
-              ${statInfoBtn('mav', 'MAV 주간 볼륨')}
+              <button type="button" onclick="showStatHelp('weeklyVol')" aria-label="주간 평균 볼륨 안내" class="w-5 h-5 rounded-full ctrl text-[10px] font-black flex items-center justify-center">i</button>
             </div>
-            <span class="text-[10px] font-extrabold c-em shrink-0">MAV 12~18세트</span>
+            <span class="text-[10px] font-bold c-em">MAV 12~18세트</span>
           </div>
           <div class="space-y-2">
-            ${mainMuscles.map(g => {
-              const avgS = Math.round(((sets28[g] || 0) / 4) * 10) / 10;
-              const st = getVolumeStatus(avgS);
+            ${mainGroups.map(g => {
+              const v = avgVolMap[g];
+              const st = getVolumeStatus(Math.round(v));
               return `
                 <div class="flex items-center gap-2">
                   <span class="w-9 text-[11px] font-extrabold tx2 shrink-0">${g}</span>
-                  <div class="flex-1 h-2 surf rounded-full overflow-hidden"><div class="h-full ${st.bar}" style="width:${Math.min(100, Math.round((avgS / 18) * 100))}%"></div></div>
-                  <span class="text-[11px] font-black tx w-12 text-right shrink-0">${avgS}세트</span>
+                  <div class="flex-1 h-2 surf rounded-full overflow-hidden"><div class="h-full ${st.bar}" style="width:${Math.min(100, Math.round((v / 18) * 100))}%"></div></div>
+                  <span class="text-[11px] font-black tx w-14 text-right shrink-0">주 ${v}세트</span>
                   <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border shrink-0 ${st.badge}">${st.code}</span>
                 </div>`;
             }).join('')}
           </div>
+        </div>
 
-          <div class="pt-2.5 border-t bd space-y-1.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-extrabold tx3 inline-flex items-center gap-1">상체 밀기 vs 당기기 균형 ${statInfoBtn('balance', '밀기 vs 당기기 균형')}</span>
-              <span class="font-black tx2"><span class="c-sky">밀기 ${pushPct}%</span> : <span class="c-em">당기기 ${pullPct}%</span></span>
+        <div class="card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h3 class="text-sm font-extrabold tx">상체 밀기 vs 당기기 밸런스</h3>
+              <button type="button" onclick="showStatHelp('pushPull')" aria-label="밀기 당기기 균형 안내" class="w-5 h-5 rounded-full ctrl text-[10px] font-black flex items-center justify-center">i</button>
             </div>
-            <div class="w-full h-2.5 rounded-full overflow-hidden flex surf">
-              <div class="h-full bg-sky-500 transition-all" style="width:${pushPct}%"></div>
-              <div class="h-full bg-emerald-500 transition-all" style="width:${pullPct}%"></div>
-            </div>
-            <p class="text-[10px] tx4">밀기(가슴·어깨·삼두 ${pushSets}세트)와 당기기(등·이두 ${pullSets}세트) 비율이 50:50에 가까울수록 체형 불균형과 어깨 부상을 예방할 수 있습니다.</p>
+            <span class="text-[11px] font-bold tx4">최근 4주 세트 기준</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span class="c-sky">밀기 (가슴·어깨·삼두) ${pushSets}세트 (${pushPct}%)</span>
+            <span class="c-em">당기기 (등·이두) ${pullSets}세트 (${pullPct}%)</span>
+          </div>
+          <div class="w-full h-3 surf rounded-full overflow-hidden flex">
+            <div class="h-full bg-sky-400 transition-all" style="width:${pushPct}%"></div>
+            <div class="h-full bg-emerald-500 transition-all" style="width:${pullPct}%"></div>
           </div>
         </div>
 
@@ -2305,14 +2375,15 @@
             <h3 class="text-sm font-extrabold tx">최근 8주 주간 운동 일관성</h3>
             <span class="text-[11px] font-bold tx4">주당 운동 횟수</span>
           </div>
-          <div class="grid grid-cols-8 gap-1.5 items-end h-24 pt-4 px-1 inset rounded-xl p-2.5">
-            ${weeklyBars.map((w, idx) => {
-              const hPct = w.count > 0 ? Math.max(18, Math.round((w.count / maxWkCnt) * 100)) : 6;
-              const isThisWk = idx === 7;
+          <div class="grid grid-cols-8 gap-1.5 items-end h-24 pt-3 px-1">
+            ${weeks8.map(w => {
+              const pct = Math.round((w.cnt / maxWkCnt) * 100);
               return `
-                <div class="flex flex-col items-center justify-end h-full gap-1">
-                  <span class="text-[10px] font-black ${w.count > 0 ? (isThisWk ? 'c-em' : 'tx2') : 'tx5'}">${w.count}</span>
-                  <div class="w-full rounded-t-md transition-all ${w.count > 0 ? (isThisWk ? 'bg-emerald-500' : 'bg-sky-500/80') : 'ctrl'}" style="height:${hPct}%"></div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="text-[10px] font-black ${w.cnt > 0 ? 'c-em' : 'tx5'}">${w.cnt}</span>
+                  <div class="w-full flex-1 flex items-end justify-center">
+                    <div class="w-full rounded-t-md ${w.cnt >= 3 ? 'bg-emerald-500' : w.cnt > 0 ? 'bg-sky-400' : 'ctrl'} transition-all" style="height:${Math.max(8, pct)}%"></div>
+                  </div>
                   <span class="text-[9px] font-bold tx4">${esc(w.label)}</span>
                 </div>`;
             }).join('')}
@@ -2320,60 +2391,7 @@
         </div>`;
     }
 
-    /* ================= 9. 갤럭시 노트 파서, CSV & JSON 백업 ================= */
-    function parseGalaxyNoteText(raw) {
-      const entries = [], nowY = new Date().getFullYear();
-      let cur = null, lastEx = null, pending = [];
-      const ensure = () => cur || (cur = { id: uid('hist'), date: todayStr(), routineId: 'custom', routineName: '', muscleSets: {}, exercises: [] }, entries.push(cur), cur);
-      const dateRe = /^(?:(\d{4})[./-])?(\d{1,2})[./-](\d{1,2})\s*$/;
-      const exRe = /^(.+?)\s+(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+)(?:\s*\/\s*(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+))?\s+(\d+)\s*셋(?:\s*(.*))?$/;
-      const cardioRe = /^(.+?)\s+(?:(레벨|경사)\s*)?(\d+(?:\.\d+)?)\s*(km\/h|레벨|경사%|%|w|W|rpm|RPM)?\s+(\d+)\s*분(?:\s*(.*))?$/;
-
-      String(raw || '').split(/\r?\n/).forEach(r => {
-        const line = r.trim(); if (!line) return;
-        let m = line.match(dateRe);
-        if (m) { cur = { id: uid('hist'), date: `${m[1] ? +m[1] : nowY}-${String(+m[2]).padStart(2,'0')}-${String(+m[3]).padStart(2,'0')}`, routineId: 'custom', routineName: '', muscleSets: {}, exercises: [] }; entries.push(cur); lastEx = null; pending = []; return; }
-
-        if ((m = line.match(exRe))) {
-          ensure();
-          const name = m[1].trim(), w1 = +m[2], r1 = +m[3], has2 = m[4] !== undefined, w2 = has2 ? +m[4] : w1, r2 = has2 ? +m[5] : r1, cnt = Math.max(1, +m[6] || 3);
-          const g = inferMuscle(name), memo = [...pending, (m[7] || '').replace(/^[-–—>]+\s*/, '').trim()].filter(Boolean).join(' / '); pending = [];
-          const sets = Array.from({ length: cnt }, (_, i) => { const w = i === 0 || !has2 ? w1 : w2, rp = i === 0 || !has2 ? r1 : r2; return g === '유산소' ? { intensity: w, intensityUnit: cardioSpec(name).intensityUnit, duration: rp } : { weight: w, reps: rp }; });
-          cur.exercises.push(lastEx = { name, muscleGroup: g, sets, memo }); return;
-        }
-        if ((m = line.match(cardioRe))) {
-          ensure();
-          const name = m[1].trim(), pre = (m[2] || '').trim(), suf = (m[4] || '').trim();
-          const unit = pre === '레벨' || suf === '레벨' ? '레벨' : pre === '경사' || suf === '경사%' || suf === '%' ? '경사%' : /km\/h/i.test(suf) ? 'km/h' : /^w$/i.test(suf) ? 'W' : /^rpm$/i.test(suf) ? 'RPM' : cardioSpec(name).intensityUnit;
-          const memo = [...pending, (m[6] || '').replace(/^[-–—>]+\s*/, '').trim()].filter(Boolean).join(' / '); pending = [];
-          cur.exercises.push(lastEx = { name, muscleGroup: '유산소', sets: [{ intensity: +m[3], intensityUnit: unit, duration: +m[5] }], memo }); return;
-        }
-        const note = line.replace(/^[-–—>]+\s*/, '').trim();
-        if (note) lastEx ? (lastEx.memo = lastEx.memo ? `${lastEx.memo} / ${note}` : note) : pending.push(note);
-      });
-
-      return entries.filter(e => e.exercises.length).map(e => { recalcHistorySets(e); return Object.assign(e, matchRoutine(e.exercises)); });
-    }
-
-    function openNoteImportModal() { $('noteImportTextarea').value = ''; $('noteImportPreviewBox').innerHTML = `<p class="tx4 text-center py-2">노트 텍스트를 붙여넣으면 인식된 기록이 여기에 미리 표시됩니다.</p>`; $('confirmNoteImportBtn').disabled = true; toggleModal('noteImportModal', true); }
-    function previewNoteImport() {
-      const parsed = parseGalaxyNoteText($('noteImportTextarea').value), btn = $('confirmNoteImportBtn');
-      btn.disabled = !parsed.length;
-      if (!parsed.length) { $('noteImportPreviewBox').innerHTML = `<p class="tx4 text-center py-2">인식된 운동 기록이 없습니다. '12/5', '벤치프레스 40*10 4셋' 또는 '런닝머신 12km/h 30분' 형식을 확인해 주세요.</p>`; return; }
-      btn.textContent = `${parsed.length}일치 기록 히스토리에 일괄 추가`;
-      $('noteImportPreviewBox').innerHTML = parsed.map(e => `
-        <div class="border-b bd last:border-b-0 pb-2 last:pb-0 space-y-1">
-          <div class="flex justify-between"><span class="font-extrabold c-em">${esc(fmtDate(e.date))}</span><span class="text-[11px] font-bold c-sky">${esc(e.routineName)}</span></div>
-          ${e.exercises.map(ex => `<div class="text-[11px] tx3">• <strong>${esc(ex.name)}</strong> (${esc(ex.muscleGroup)}) — ${ex.sets.map(s => ex.muscleGroup === '유산소' ? fmtCardio(s) : `${s.weight}kg×${s.reps}`).join(', ')}${ex.memo ? `<span class="c-amb2 block pl-3">📝 ${esc(ex.memo)}</span>` : ''}</div>`).join('')}
-        </div>`).join('');
-    }
-    function confirmNoteImport() {
-      const parsed = parseGalaxyNoteText($('noteImportTextarea').value); if (!parsed.length) return;
-      appState.history = [...parsed, ...appState.history].sort((a, b) => b.date.localeCompare(a.date));
-      saveState(); toggleModal('noteImportModal', false); renderWorkout(); renderHistory();
-      showToast(`${parsed.length}일치 노트 기록이 히스토리에 추가되었습니다!`);
-    }
-
+    /* ================= 10. CSV & JSON 백업 ================= */
     function exportHistoryCSV() {
       if (!appState.history.length) return showToast('내보낼 운동 기록이 없습니다.', 'info');
       const rows = [['날짜','요일','분할 루틴','총 운동시간(분)','운동 부위','운동 종목','세트','중량(kg)','횟수(회)','메모'].map(escCsv).join(',')];
@@ -2403,7 +2421,15 @@
     }
 
     function confirmImportModal(title, message, onMerge, onOverwrite) {
-      showModal({ title, message, buttons: [{ text: '취소' }, { text: '기존 기록에 병합', cls: 'bg-sky-500 text-slate-950 font-extrabold', onClick: onMerge }, { text: '전체 덮어쓰기', cls: 'btn-em font-extrabold', onClick: onOverwrite }] });
+      showModal({
+        title,
+        message,
+        buttons: [
+          { text: '취소' },
+          { text: '기존 기록에 병합', cls: 'bg-sky-500 text-slate-950 font-extrabold', onClick: onMerge },
+          { text: '전체 덮어쓰기', cls: 'btn-em font-extrabold', onClick: onOverwrite }
+        ]
+      });
     }
 
     function handleCsvFileSelect(ev) {
@@ -2419,11 +2445,11 @@
           const map = new Map();
           rows.slice(1).forEach(r => {
             const dt = (r[dI] || '').trim(), name = (r[eI] || '').trim(); if (!dt || !name) return;
-            const rt = rI >= 0 ? (r[rI] || '').trim() : '', dur = durI >= 0 ? (parseInt(r[durI], 10) || 0) : 0, mg = mI >= 0 ? (r[mI] || '').trim() : inferMuscle(name);
+            const rt = rI >= 0 ? (r[rI] || '').trim() : '', dur = durI >= 0 ? parseInt(r[durI], 10) || 0 : 0;
+            const mg = mI >= 0 ? (r[mI] || '').trim() : inferMuscle(name);
             const ws = wI >= 0 ? (r[wI] || '').trim() : '', rs = rpI >= 0 ? (r[rpI] || '').trim() : '', memo = mmI >= 0 ? (r[mmI] || '').trim() : '';
             const c = mg === '유산소' || /(km\/h|레벨|경사%|w|rpm)$/i.test(ws) || /분$/.test(rs);
-            const k = `${dt}__${rt}`, ses = map.get(k) || (map.set(k, { id: uid('hist'), date: dt, routineId: 'custom', routineName: rt, durationMinutes: dur, muscleSets: {}, exercises: [] }), map.get(k));
-            if (dur > 0 && !ses.durationMinutes) ses.durationMinutes = dur;
+            const k = `${dt}__${rt}`, ses = map.get(k) || (map.set(k, { id: uid('hist'), date: dt, routineId: 'custom', routineName: rt, ...(dur > 0 ? { durationMinutes: dur } : {}), muscleSets: {}, exercises: [] }), map.get(k));
             let ex = ses.exercises.find(x => x.name === name);
             if (!ex) ses.exercises.push(ex = { name, muscleGroup: c ? '유산소' : (mg || inferMuscle(name)), sets: [], memo });
             else if (memo && !ex.memo) ex.memo = memo;
@@ -2448,10 +2474,29 @@
       fr.onload = e => {
         try {
           const p = JSON.parse(e.target.result);
-          if (!p || (!Array.isArray(p.routines) && !Array.isArray(p.history))) return showToast('올바른 WORKOUT 백업 파일이 아닙니다.', 'error');
-          confirmImportModal('JSON 백업 복원 방식 선택', '백업 파일의 루틴 및 운동 기록을 어떻게 적용할까요?',
-            () => { const ids = new Set(appState.history.map(h => h.id)), inc = (p.history || []).filter(h => !ids.has(h.id)); appState.history = [...inc, ...appState.history].sort((a, b) => b.date.localeCompare(a.date)); saveState(); renderWorkout(); renderHistory(); showToast(`${inc.length}건의 기록이 병합되었습니다.`); },
-            () => { if (p.routines?.length) appState.routines = p.routines; appState.history = Array.isArray(p.history) ? p.history : []; if (Array.isArray(p.inbody)) appState.inbody = p.inbody; if (p.settings) Object.assign(appState.settings, p.settings); initSession(appState.routines[0].id); saveState(); syncSettingsUI(); renderWorkout(); renderRoutines(); renderInbody(); renderHistory(); showToast('백업 파일로 전체 복원되었습니다.'); });
+          if (!p || (!Array.isArray(p.routines) && !Array.isArray(p.history) && !Array.isArray(p.inbody))) return showToast('올바른 WORKOUT 백업 파일이 아닙니다.', 'error');
+          confirmImportModal('JSON 백업 복원 방식 선택', '백업 파일의 루틴, 운동 기록 및 인바디 기록을 어떻게 적용할까요?',
+            () => {
+              const ids = new Set(appState.history.map(h => h.id));
+              const inc = (p.history || []).filter(h => !ids.has(h.id));
+              appState.history = [...inc, ...appState.history].sort((a, b) => b.date.localeCompare(a.date));
+              if (Array.isArray(p.inbody)) {
+                const ibIds = new Set(appState.inbody.map(x => x.id));
+                const incIb = p.inbody.filter(x => !ibIds.has(x.id));
+                appState.inbody = [...incIb, ...appState.inbody].sort((a, b) => b.date.localeCompare(a.date));
+              }
+              saveState(); renderWorkout(); renderInbody(); renderHistory();
+              showToast(`${inc.length}건의 기록이 병합되었습니다.`);
+            },
+            () => {
+              if (p.routines?.length) appState.routines = p.routines;
+              appState.history = Array.isArray(p.history) ? p.history : [];
+              appState.inbody = Array.isArray(p.inbody) ? p.inbody : [];
+              if (p.settings) Object.assign(appState.settings, p.settings);
+              initSession(appState.routines[0].id);
+              saveState(); syncSettingsUI(); renderWorkout(); renderRoutines(); renderInbody(); renderHistory();
+              showToast('백업 파일로 전체 복원되었습니다.');
+            });
         } catch (err) { console.error(err); showToast('JSON 파일을 읽을 수 없습니다.', 'error'); }
         finally { ev.target.value = ''; }
       };
@@ -2459,12 +2504,13 @@
     }
 
     function saveGeminiApiKey() {
-      appState.settings.geminiApiKey = ($('geminiApiKeyInput')?.value || '').trim();
+      const val = ($('geminiApiKeyInput')?.value || '').trim();
+      appState.settings.geminiApiKey = val;
       saveState();
-      showToast(appState.settings.geminiApiKey ? 'Gemini API 키가 저장되었습니다.' : 'API 키가 해제되었습니다.', 'info');
+      showToast(val ? 'Gemini API 키가 저장되었습니다.' : 'API 키가 초기화되었습니다.', 'info');
     }
 
-    /* ================= 10. 타임스탬프 기반 휴식 타이머 & 알림 ================= */
+    /* ================= 11. 타임스탬프 기반 휴식 타이머 & 알림 ================= */
     const fmtMMSS = sec => `${String(Math.floor(Math.max(0, sec) / 60)).padStart(2,'0')}:${String(Math.max(0, sec) % 60).padStart(2,'0')}`;
     function updateTimerUI() {
       const d = $('timerDisplay'), b = $('timerStartPauseBtn'), run = ui.timer.running;
@@ -2513,20 +2559,30 @@
     }
     function startTimer(sec, existingEndAt = 0) {
       clearInterval(ui.timer.id);
-      if (!existingEndAt && ui.lastCompletedSetRef && Date.now() - (ui.lastCompletedSetRef.completedAt || 0) < 20000) {
+      const durSec = existingEndAt > Date.now() ? Math.max(1, Math.ceil((existingEndAt - Date.now()) / 1000)) : sec;
+      ui.timer.endAt = existingEndAt > Date.now() ? existingEndAt : (Date.now() + sec * 1000);
+      ui.timer.sec = durSec;
+      ui.timer.running = true;
+      if (ui.lastCompletedSetRef && !existingEndAt) {
         ui.lastCompletedSetRef.restAfterSec = sec;
       }
-      ui.timer.endAt = existingEndAt > Date.now() ? existingEndAt : (Date.now() + sec * 1000);
-      ui.timer.sec = Math.max(1, Math.ceil((ui.timer.endAt - Date.now()) / 1000));
-      ui.timer.running = true;
       persistTimerState();
       updateTimerUI();
       ui.timer.id = setInterval(() => syncRunningTimer(true), 250);
+    }
+    function recordActualRestIfStopped() {
+      if (ui.lastCompletedSetRef && ui.lastCompletedSetRef.completedAt) {
+        const actualSec = Math.max(0, Math.round((Date.now() - ui.lastCompletedSetRef.completedAt) / 1000));
+        if (actualSec < (ui.lastCompletedSetRef.restAfterSec || 0)) {
+          ui.lastCompletedSetRef.restAfterSec = actualSec;
+        }
+      }
     }
     function toggleTimer() {
       if (ui.timer.running) {
         syncRunningTimer(false);
         if (ui.timer.running) {
+          recordActualRestIfStopped();
           clearInterval(ui.timer.id); ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0;
           persistTimerState(); updateTimerUI();
         }
@@ -2535,6 +2591,7 @@
       }
     }
     function resetTimer() {
+      if (ui.timer.running) recordActualRestIfStopped();
       clearInterval(ui.timer.id); ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0;
       ui.timer.sec = appState.settings.defaultRestSeconds || 90;
       persistTimerState(); updateTimerUI();
@@ -2577,9 +2634,9 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRunningTimer(true); });
     window.addEventListener('focus', () => syncRunningTimer(true));
 
-    /* ================= 11. 네비게이션 및 초기화 ================= */
+    /* ================= 12. 네비게이션 및 초기화 ================= */
     function switchTab(tab) {
-      ['workout', 'routines', 'inbody', 'stats', 'history', 'settings'].forEach(v => $(`view-${v}`).classList.toggle('hidden', v !== tab));
+      ['workout', 'routines', 'inbody', 'stats', 'history', 'settings'].forEach(v => $(`view-${v}`)?.classList.toggle('hidden', v !== tab));
       ['workout', 'routines', 'inbody', 'stats', 'history'].forEach(t => setChoice($(`tab-btn-${t}`), t === tab));
       const sb = $('header-settings-btn');
       sb.className = `min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center transition active:scale-95 ${tab === 'settings' ? 'btn-em border border-emerald-400' : 'surf tx3 hover:text-emerald-500'}`;
