@@ -36,9 +36,21 @@
       appearance: none;
     }
     @supports (-webkit-touch-callout: none) {
-      input, textarea, select {
+      input:not([type="number"]), textarea, select {
         font-size: 16px !important;
       }
+      input[type="number"]:focus {
+        font-size: 16px !important;
+      }
+    }
+    .stepper-btn {
+      width: clamp(24px, 6.8vw, 28px);
+      min-width: clamp(24px, 6.8vw, 28px);
+      height: 36px;
+      min-height: 36px;
+    }
+    .stepper-input {
+      font-size: clamp(14px, 3.9vw, 15px);
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -306,7 +318,7 @@
     </header>
 
     <!-- 메인 콘텐츠 영역 -->
-    <main class="flex-1 px-4 pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] overflow-y-auto">
+    <main class="flex-1 px-3 sm:px-4 pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] overflow-y-auto">
 
       <!-- ==================== TAB 1: 오늘 운동 ==================== -->
       <section id="view-workout" class="space-y-4">
@@ -1967,14 +1979,15 @@
             const unitLabel = set.intensityUnit || currentCardioUnit || 'km/h';
             const intensityVal = set.intensity ?? 10;
             const durationVal = set.duration ?? 30;
+            const unitRightPad = unitLabel.length >= 3 ? 'pr-6' : 'pr-4';
             return `
-              <div class="rounded-xl border px-2 py-1.5 transition-colors flex items-center gap-1 ${rowBg}">
-                <span class="text-[10px] font-black w-7 text-center shrink-0 ${set.completed ? 'text-emerald-400' : 'text-sky-400'}">${setIdx + 1}구간</span>
+              <div class="rounded-xl border px-1.5 sm:px-2 py-1.5 transition-colors flex items-center gap-1 ${rowBg}">
+                <span class="text-[10px] font-black w-6 text-center shrink-0 ${set.completed ? 'text-emerald-400' : 'text-sky-400'}">${setIdx + 1}구간</span>
 
                 <!-- 운동강도 스테퍼 (-1 / 중앙 숫자 + 우측 단위 / +1) -->
                 <div class="flex-1 flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5 min-w-0">
                   <button type="button" onclick="stepCardioField(${exIdx}, ${setIdx}, 'intensity', -1)"
-                    class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
+                    class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
                     -1
                   </button>
                   <label class="relative flex-1 flex items-center justify-center min-h-[36px] cursor-text min-w-0">
@@ -1983,11 +1996,11 @@
                       onfocus="this.select()"
                       onchange="updateCardioFieldDirect(${exIdx}, ${setIdx}, 'intensity', this.value)"
                       aria-label="운동강도 ${escapeHtml(unitLabel)}"
-                      class="w-full bg-transparent text-center text-sm font-black text-white pr-7 pl-1 focus:outline-none focus:text-emerald-400" />
-                    <span class="pointer-events-none absolute right-1.5 text-[10px] font-bold text-slate-500">${escapeHtml(unitLabel)}</span>
+                      class="stepper-input w-full bg-transparent text-center font-black text-white pl-0.5 ${unitRightPad} focus:outline-none focus:text-emerald-400" />
+                    <span class="pointer-events-none absolute right-1 text-[10px] font-bold text-slate-500">${escapeHtml(unitLabel)}</span>
                   </label>
                   <button type="button" onclick="stepCardioField(${exIdx}, ${setIdx}, 'intensity', 1)"
-                    class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-400 font-black text-xs flex items-center justify-center transition shrink-0">
+                    class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-400 font-black text-xs flex items-center justify-center transition shrink-0">
                     +1
                   </button>
                 </div>
@@ -1995,7 +2008,7 @@
                 <!-- 운동시간(분) 스테퍼 (-5 / 중앙 숫자 + 우측 분 / +5) -->
                 <div class="flex-1 flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5 min-w-0">
                   <button type="button" onclick="stepCardioField(${exIdx}, ${setIdx}, 'duration', -5)"
-                    class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
+                    class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
                     -5
                   </button>
                   <label class="relative flex-1 flex items-center justify-center min-h-[36px] cursor-text min-w-0">
@@ -2004,11 +2017,11 @@
                       onfocus="this.select()"
                       onchange="updateCardioFieldDirect(${exIdx}, ${setIdx}, 'duration', this.value)"
                       aria-label="운동시간 분"
-                      class="w-full bg-transparent text-center text-sm font-black text-white px-4 focus:outline-none focus:text-sky-400" />
-                    <span class="pointer-events-none absolute right-1.5 text-[10px] font-bold text-slate-500">분</span>
+                      class="stepper-input w-full bg-transparent text-center font-black text-white pl-0.5 pr-3.5 focus:outline-none focus:text-sky-400" />
+                    <span class="pointer-events-none absolute right-1 text-[10px] font-bold text-slate-500">분</span>
                   </label>
                   <button type="button" onclick="stepCardioField(${exIdx}, ${setIdx}, 'duration', 5)"
-                    class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-400 font-black text-xs flex items-center justify-center transition shrink-0">
+                    class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-400 font-black text-xs flex items-center justify-center transition shrink-0">
                     +5
                   </button>
                 </div>
@@ -2016,7 +2029,7 @@
                 <!-- 완료 체크 버튼 -->
                 <button type="button" onclick="toggleSetCompleted(${exIdx}, ${setIdx})"
                   aria-label="유산소 구간 완료 체크"
-                  class="min-h-[38px] min-w-[38px] rounded-lg border-2 flex items-center justify-center transition active:scale-90 shrink-0 ${checkBtnClass}">
+                  class="min-h-[36px] min-w-[34px] sm:min-w-[38px] rounded-lg border-2 flex items-center justify-center transition active:scale-90 shrink-0 ${checkBtnClass}">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
@@ -2025,7 +2038,7 @@
                 <!-- 구간 삭제 버튼 -->
                 <button type="button" onclick="removeSetFromActiveExercise(${exIdx}, ${setIdx})"
                   aria-label="구간 삭제"
-                  class="min-h-[38px] min-w-[24px] text-slate-500 hover:text-rose-400 text-xs font-bold flex items-center justify-center transition shrink-0">
+                  class="min-h-[36px] min-w-[20px] sm:min-w-[24px] text-slate-500 hover:text-rose-400 text-xs font-bold flex items-center justify-center transition shrink-0">
                   ✕
                 </button>
               </div>
@@ -2033,13 +2046,13 @@
           }
 
           return `
-            <div class="rounded-xl border px-2 py-1.5 transition-colors flex items-center gap-1 ${rowBg}">
-              <span class="text-[11px] font-black w-7 text-center shrink-0 ${set.completed ? 'text-emerald-400' : 'text-slate-400'}">${setIdx + 1}S</span>
+            <div class="rounded-xl border px-1.5 sm:px-2 py-1.5 transition-colors flex items-center gap-1 ${rowBg}">
+              <span class="text-[10px] sm:text-[11px] font-black w-5 sm:w-6 text-center shrink-0 ${set.completed ? 'text-emerald-400' : 'text-slate-400'}">${setIdx + 1}S</span>
 
               <!-- 중량 스테퍼 (-1 / 중앙 숫자 + 우측 단위 kg / +1) -->
               <div class="flex-1 flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5 min-w-0">
                 <button type="button" onclick="stepSetField(${exIdx}, ${setIdx}, 'weight', -1)"
-                  class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
+                  class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
                   -1
                 </button>
                 <label class="relative flex-1 flex items-center justify-center min-h-[36px] cursor-text min-w-0">
@@ -2048,11 +2061,11 @@
                     onfocus="this.select()"
                     onchange="updateSetFieldDirect(${exIdx}, ${setIdx}, 'weight', this.value)"
                     aria-label="중량 kg"
-                    class="w-full bg-transparent text-center text-sm font-black text-white px-4 focus:outline-none focus:text-emerald-400" />
-                  <span class="pointer-events-none absolute right-1.5 text-[10px] font-bold text-slate-500">kg</span>
+                    class="stepper-input w-full bg-transparent text-center font-black text-white pl-0.5 pr-3.5 focus:outline-none focus:text-emerald-400" />
+                  <span class="pointer-events-none absolute right-1 text-[10px] font-bold text-slate-500">kg</span>
                 </label>
                 <button type="button" onclick="stepSetField(${exIdx}, ${setIdx}, 'weight', 1)"
-                  class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-400 font-black text-xs flex items-center justify-center transition shrink-0">
+                  class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-400 font-black text-xs flex items-center justify-center transition shrink-0">
                   +1
                 </button>
               </div>
@@ -2060,7 +2073,7 @@
               <!-- 횟수 스테퍼 (-1 / 중앙 숫자 + 우측 단위 회 / +1) -->
               <div class="flex-1 flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5 min-w-0">
                 <button type="button" onclick="stepSetField(${exIdx}, ${setIdx}, 'reps', -1)"
-                  class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
+                  class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-black text-xs flex items-center justify-center transition shrink-0">
                   -1
                 </button>
                 <label class="relative flex-1 flex items-center justify-center min-h-[36px] cursor-text min-w-0">
@@ -2069,11 +2082,11 @@
                     onfocus="this.select()"
                     onchange="updateSetFieldDirect(${exIdx}, ${setIdx}, 'reps', this.value)"
                     aria-label="횟수 회"
-                    class="w-full bg-transparent text-center text-sm font-black text-white px-4 focus:outline-none focus:text-sky-400" />
-                  <span class="pointer-events-none absolute right-1.5 text-[10px] font-bold text-slate-500">회</span>
+                    class="stepper-input w-full bg-transparent text-center font-black text-white pl-0.5 pr-3.5 focus:outline-none focus:text-sky-400" />
+                  <span class="pointer-events-none absolute right-1 text-[10px] font-bold text-slate-500">회</span>
                 </label>
                 <button type="button" onclick="stepSetField(${exIdx}, ${setIdx}, 'reps', 1)"
-                  class="min-h-[36px] min-w-[28px] rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-400 font-black text-xs flex items-center justify-center transition shrink-0">
+                  class="stepper-btn rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-400 font-black text-xs flex items-center justify-center transition shrink-0">
                   +1
                 </button>
               </div>
@@ -2081,7 +2094,7 @@
               <!-- 완료 체크 버튼 -->
               <button type="button" onclick="toggleSetCompleted(${exIdx}, ${setIdx})"
                 aria-label="세트 완료 체크"
-                class="min-h-[38px] min-w-[38px] rounded-lg border-2 flex items-center justify-center transition active:scale-90 shrink-0 ${checkBtnClass}">
+                class="min-h-[36px] min-w-[34px] sm:min-w-[38px] rounded-lg border-2 flex items-center justify-center transition active:scale-90 shrink-0 ${checkBtnClass}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
@@ -2090,7 +2103,7 @@
               <!-- 세트 삭제 버튼 -->
               <button type="button" onclick="removeSetFromActiveExercise(${exIdx}, ${setIdx})"
                 aria-label="세트 삭제"
-                class="min-h-[38px] min-w-[24px] text-slate-500 hover:text-rose-400 text-xs font-bold flex items-center justify-center transition shrink-0">
+                class="min-h-[36px] min-w-[20px] sm:min-w-[24px] text-slate-500 hover:text-rose-400 text-xs font-bold flex items-center justify-center transition shrink-0">
                 ✕
               </button>
             </div>
@@ -2105,7 +2118,7 @@
         ` : '';
 
         return `
-          <div class="bg-slate-900 border border-slate-700/90 rounded-2xl p-3.5 shadow-md space-y-2.5">
+          <div class="bg-slate-900 border border-slate-700/90 rounded-2xl p-3 sm:p-3.5 shadow-md space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div onclick="toggleActiveExerciseExpand('${escapeJsInline(ex.id)}')" class="min-w-0 flex-1 cursor-pointer">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -2223,15 +2236,6 @@
       const set = ex?.sets[setIdx];
       if (!set) return;
       set.completed = !set.completed;
-
-      if (set.completed && ex.sets.length > 0 && ex.sets.every(s => s.completed)) {
-        delete expandedActiveExerciseIds[ex.id];
-        const nextEx = exercises.slice(exIdx + 1).find(item => item.sets.some(s => !s.completed))
-          || exercises.find(item => item.sets.some(s => !s.completed));
-        if (nextEx) {
-          expandedActiveExerciseIds[nextEx.id] = true;
-        }
-      }
 
       saveState();
       updateWorkoutSummaryUI();
