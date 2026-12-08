@@ -459,15 +459,15 @@
 
     const MUSCLE_RULES = [
       ['유산소', /(런닝|러닝|트레드밀|스텝밀|천국의계단|사이클|자전거|바이크|스피닝|로잉머신|에르고|일립티컬|줄넘기|조깅|인터벌|유산소|걷기)/],
-      ['복근', /(크런치|레그레이즈|플랭크|ab롤아웃|에이비롤아웃|행잉레그레이즈|복근|복부|싯업|윗몸일으키기|케이블크런치|러시안트위스트|사이드밴드)/],
-      ['어깨', /(리버스플라이|리어델트|후면삼각|후면어깨|페이스풀|벤트오버레터럴|벤트오버레이즈|리버스펙덱|숄더|레터럴|사레레|레이즈|슈러그|밀리터리|밀리테리|오버헤드프레스|업라이트|어깨|삼각근)/],
-      ['삼두', /(푸시다운|푸쉬다운|트라이셉|오버헤드익스텐션|케이블오버헤드|스컬크러셔|라잉트라이|딥스|클로즈그립|킥백)/],
+      ['복근', /(데드버그|버드독|크런치|레그레이즈|플랭크|ab롤아웃|에이비롤아웃|행잉레그레이즈|복근|복부|싯업|윗몸일으키기|케이블크런치|러시안트위스트|사이드밴드)/],
+      ['삼두', /(푸시다운|푸쉬다운|트라이셉|오버헤드익스텐션|케이블오버헤드|스컬크러셔|라잉트라이|라잉익스텐션|삼두익스텐션|딥스|클로즈그립|킥백)/],
       ['이두', /(프리처|프리쳐|인클라인컬|덤벨컬|바벨컬|해머컬|케이블컬|이두|바이셉|암컬|컨센트레이션)/],
-      ['가슴', /(체스트|벤치|펙덱|플라이|크로스오버|가슴|인클라인덤벨프레스|인클라인스미스|디클라인|푸시업|푸쉬업)/],
-      ['등', /(랫풀|암풀다운|풀다운|로우|풀업|친업|데드리프트|백익스텐션|광배|등|승모)/],
+      ['등', /(y레이즈|와이레이즈|슈러그|랫풀|암풀다운|풀다운|로우|풀업|친업|데드리프트|백익스텐션|광배|등|승모)/],
+      ['어깨', /(리버스펙덱플라이|리버스펙덱|리버스플라이|리어델트|후면삼각|후면어깨|페이스풀|벤트오버레터럴레이즈|벤트오버레터럴|벤트오버레이즈|숄더|레터럴|사레레|레이즈|밀리터리|밀리테리|오버헤드프레스|업라이트|어깨|삼각근)/],
+      ['가슴', /(체스트|벤치|펙덱|플라이|크로스오버|가슴|인클라인덤벨프레스|인클라인스미스|인클라인머신|인클라인벤치|인클라인프레스|디클라인|푸시업|푸쉬업)/],
       ['하체', /(핵슬라이드|핵스쿼트|스쿼트|레그|런지|스플릿|루마니안|스티프|힙쓰러스트|카프|하체|대퇴|햄스트링|둔근)/]
     ];
-    const REAR_DELT_RE = /(리버스플라이|리어델트|후면|페이스풀|벤트오버레터럴|벤트오버레이즈|리버스펙덱|y레이즈|와이레이즈)/;
+    const REAR_DELT_RE = /(리버스펙덱플라이|리버스펙덱|리버스플라이|리어델트|후면삼각|후면어깨|페이스풀|벤트오버레터럴레이즈|벤트오버레터럴|벤트오버레이즈)/;
     const isRearDeltExercise = name => REAR_DELT_RE.test(String(name || '').toLowerCase().replace(/\s+/g, ''));
 
     const DEFAULT_BACKUP_DATA = {
@@ -481,7 +481,7 @@
             { "id": "ex-1-2", "name": "펙덱 플라이", "muscleGroup": "가슴" },
             { "id": "ex-1-4", "name": "케이블 푸시다운", "muscleGroup": "삼두" },
             { "id": "ex-1-5", "name": "케이블 오버헤드 익스텐션", "muscleGroup": "삼두" },
-            { "id": "ex-1-6", "name": "케이블 사레레", "muscleGroup": "어깨" }
+            { "id": "ex-1-6", "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨" }
           ]
         },
         {
@@ -491,17 +491,17 @@
             { "id": "ex-2-1", "name": "와이드 체스트 서포티드 로우", "muscleGroup": "등" },
             { "id": "ex-2-2", "name": "랫풀다운", "muscleGroup": "등" },
             { "id": "ex-2-3", "name": "암풀다운", "muscleGroup": "등" },
-            { "id": "ex-2-5", "name": "인클라인 컬", "muscleGroup": "이두" },
-            { "id": "ex-2-6", "name": "Y레이즈", "muscleGroup": "어깨" }
+            { "id": "ex-2-5", "name": "인클라인컬", "muscleGroup": "이두" },
+            { "id": "ex-2-6", "name": "Y레이즈", "muscleGroup": "등" }
           ]
         },
         {
           "id": "day-3",
           "name": "Day 3 (어깨 / 하체)",
           "exercises": [
-            { "id": "ex-3-1", "name": "밀리테리 프레스", "muscleGroup": "어깨" },
-            { "id": "ex-3-2", "name": "케이블 사레레", "muscleGroup": "어깨" },
-            { "id": "ex-3-3", "name": "리버스 플라이", "muscleGroup": "어깨" },
+            { "id": "ex-3-1", "name": "밀리터리 프레스", "muscleGroup": "어깨" },
+            { "id": "ex-3-2", "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨" },
+            { "id": "ex-3-3", "name": "리버스 펙덱 플라이", "muscleGroup": "어깨" },
             { "id": "ex-3-4", "name": "레그프레스", "muscleGroup": "하체" },
             { "id": "ex-3-5", "name": "레그컬", "muscleGroup": "하체" },
             { "id": "ex-3-6", "name": "페이스풀", "muscleGroup": "어깨" }
@@ -530,137 +530,137 @@
         {
           "id": "hist-1796740766200-8lswx", "date": "2026-12-08", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 11, "하체": 10 },
           "exercises": [
-            { "name": "밀리테리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 9 }, { "weight": 30, "reps": 8 }, { "weight": 20, "reps": 6 }], "memo": "" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "" },
-            { "name": "리버스 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 12 }], "memo": "" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 9 }, { "weight": 30, "reps": 8 }, { "weight": 20, "reps": 6 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "" },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 12 }], "memo": "" },
             { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }], "memo": "" },
-            { "name": "시티드 레그컬", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" },
-            { "name": "시티드 레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 52.5, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }], "memo": "" }
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" },
+            { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 52.5, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766200-n4g9k", "date": "2026-12-07", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 7, "가슴": 4, "기타": 7, "이두": 3 },
+          "id": "hist-1796740766200-n4g9k", "date": "2026-12-07", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 14, "이두": 7 },
           "exercises": [
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 60, "reps": 8 }, { "weight": 60, "reps": 7 }, { "weight": 60, "reps": 7 }, { "weight": 60, "reps": 7 }], "memo": "좀 빡세게 하니깐 또 뒷머리 같은부위 살짝 아픔.최대로 빡세게하묜 다시 또 아플것같음." },
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
-            { "name": "와이드 체스트 서포티드 로우", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "손잡이4, 체스트1, 의자 1 / 등은 약지, 새끼에 힘 집중" },
-            { "name": "프리쳐컬", "muscleGroup": "기타", "sets": [{ "weight": 28, "reps": 11 }, { "weight": 21, "reps": 11 }, { "weight": 21, "reps": 11 }, { "weight": 21, "reps": 11 }], "memo": "머신을 나중에 해야 어깨까지 쓰는 인클라인컬에서 더 많은 에너지로 운동할수있음. or 더 성장시키고 싶은 걸 먼저하는게 좋다. / 인클라인컬은 어깨에서 시작되는 장두, 단두가 늘어나 이두근 성장에 유리하고, 프리처컬은 상완근이 늘어나 상완근 성장에 유리." },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
+            { "name": "와이드 체스트 서포티드 로우", "muscleGroup": "등", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "손잡이4, 체스트1, 의자 1 / 등은 약지, 새끼에 힘 집중" },
+            { "name": "프리쳐컬", "muscleGroup": "이두", "sets": [{ "weight": 28, "reps": 11 }, { "weight": 21, "reps": 11 }, { "weight": 21, "reps": 11 }, { "weight": 21, "reps": 11 }], "memo": "머신을 나중에 해야 어깨까지 쓰는 인클라인컬에서 더 많은 에너지로 운동할수있음. or 더 성장시키고 싶은 걸 먼저하는게 좋다. / 인클라인컬은 어깨에서 시작되는 장두, 단두가 늘어나 이두근 성장에 유리하고, 프리처컬은 상완근이 늘어나 상완근 성장에 유리." },
             { "name": "인클라인컬", "muscleGroup": "이두", "sets": [{ "weight": 6, "reps": 9 }, { "weight": 6, "reps": 9 }, { "weight": 6, "reps": 9 }], "memo": "" },
-            { "name": "Y레이즈", "muscleGroup": "기타", "sets": [{ "weight": 3, "reps": 10 }, { "weight": 3, "reps": 10 }, { "weight": 3, "reps": 10 }], "memo": "" }
+            { "name": "Y레이즈", "muscleGroup": "등", "sets": [{ "weight": 3, "reps": 10 }, { "weight": 3, "reps": 10 }, { "weight": 3, "reps": 10 }], "memo": "" }
           ]
         },
         {
           "id": "hist-1796740766200-r2896", "date": "2026-12-05", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 10, "삼두": 6, "어깨": 1 },
           "exercises": [
             { "name": "벤치 스미스머신", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "숨 참았는데도 머리 안아픔." },
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "왼팔 90도 회전했을때 쭉피면 저리다." },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "왼팔 90도 회전했을때 쭉피면 저리다." },
             { "name": "인클라인 덤벨 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 18, "reps": 8 }, { "weight": 18, "reps": 8 }, { "weight": 18, "reps": 8 }], "memo": "삼두는 90도 이상으로 안 굽히면 안아픔." },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }], "memo": "" },
             { "name": "케이블 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }], "memo": "이거 아래로 두는게 이완에 유리.(근육의 길이를 늘리고, 늘어난 구간을 강조함)" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }], "memo": "0셋" }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }], "memo": "0셋" }
           ]
         },
         {
-          "id": "hist-1796740766200-t7sd0", "date": "2026-12-03", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "기타": 7, "어깨": 6, "가슴": 4, "하체": 5 },
+          "id": "hist-1796740766200-t7sd0", "date": "2026-12-03", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 14, "하체": 8 },
           "exercises": [
-            { "name": "밀리테리 프레스", "muscleGroup": "기타", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "" },
-            { "name": "리버스 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
-            { "name": "프레스", "muscleGroup": "기타", "sets": [{ "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }], "memo": "" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "" },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }], "memo": "" },
             { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
-            { "name": "레그컬 (엎드리는거)", "muscleGroup": "하체", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
             { "name": "페이스풀", "muscleGroup": "어깨", "sets": [{ "weight": 15, "reps": 10 }, { "weight": 15, "reps": 10 }, { "weight": 15, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766200-uw6lj", "date": "2026-12-02", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "가슴": 2, "등": 7, "기타": 4, "이두": 3, "어깨": 1 },
+          "id": "hist-1796740766200-uw6lj", "date": "2026-12-02", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 10, "이두": 7 },
           "exercises": [
-            { "name": "와이드 체스트 서포티드 로우", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 40, "reps": 9 }], "memo": "손잡이4, 체스트1, 의자 1" },
+            { "name": "와이드 체스트 서포티드 로우", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 40, "reps": 9 }], "memo": "손잡이4, 체스트1, 의자 1" },
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 60, "reps": 8 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }], "memo": "" },
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "등은 약지, 새끼에 힘 집중" },
-            { "name": "프리쳐컬", "muscleGroup": "기타", "sets": [{ "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }], "memo": "1주간 무게 낮춰서 15회 진행 / 머신을 나중에 해야 어깨까지 쓰는 인클라인컬에서 더 많은 에너지로 운동할수있음. or 더 성장시키고 싶은 걸 먼저하는게 좋다. / 인클라인컬은 어깨에서 시작되는 장두,단두가 늘어나 이두근 성장에 유리하고, 프ㅇ리처컬은 상완근이 늘어나 상완근 성장에 유리." },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "등은 약지, 새끼에 힘 집중" },
+            { "name": "프리쳐컬", "muscleGroup": "이두", "sets": [{ "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }], "memo": "1주간 무게 낮춰서 15회 진행 / 머신을 나중에 해야 어깨까지 쓰는 인클라인컬에서 더 많은 에너지로 운동할수있음. or 더 성장시키고 싶은 걸 먼저하는게 좋다. / 인클라인컬은 어깨에서 시작되는 장두,단두가 늘어나 이두근 성장에 유리하고, 프ㅇ리처컬은 상완근이 늘어나 상완근 성장에 유리." },
             { "name": "인클라인컬", "muscleGroup": "이두", "sets": [{ "weight": 8, "reps": 10 }, { "weight": 8, "reps": 10 }, { "weight": 8, "reps": 10 }], "memo": "" },
-            { "name": "Y레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "0셋" }
+            { "name": "Y레이즈", "muscleGroup": "등", "sets": [{ "weight": 0, "reps": 10 }], "memo": "0셋" }
           ]
         },
         {
           "id": "hist-1796740766200-5h5qu", "date": "2026-12-01", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 11, "삼두": 6, "어깨": 3 },
           "exercises": [
             { "name": "벤치 스미스머신", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "머리 안아픔. 살짝 아플것같기도 한데 일단 숨 잘쉬는거 연습" },
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
             { "name": "인클라인 덤벨 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 16, "reps": 8 }, { "weight": 16, "reps": 8 }, { "weight": 16, "reps": 8 }, { "weight": 16, "reps": 8 }], "memo": "삼두는 90도 이상으로 안굽히면 안아픔." },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 20, "reps": 10 }, { "weight": 20, "reps": 10 }, { "weight": 20, "reps": 10 }], "memo": "" },
             { "name": "케이블 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 20, "reps": 10 }, { "weight": 20, "reps": 10 }, { "weight": 20, "reps": 10 }], "memo": "이거 아래로 두는게 이완에 유리.(근육의 길이를 늘리고, 늘어난 구간을 강조함)" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "몸을 앞으로 기울이고 가슴 죽이는게 측면에 자극이 더 들어가는듯. 가슴 들수록 전면으로 들어가고 아픔." }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "몸을 앞으로 기울이고 가슴 죽이는게 측면에 자극이 더 들어가는듯. 가슴 들수록 전면으로 들어가고 아픔." }
           ]
         },
         {
           "id": "hist-1796740766200-1uf95", "date": "2026-11-24", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 2 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 60, "reps": 4 }], "memo": "한번하고 머리아파서 체스트 프레스 깔작대다가 집옴. / 나의 문제-> 준비운동, 스트레칭이 없다./ 단백질 위주의 식사만 하고있다. 전해질, 비타민 부족." },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 60, "reps": 4 }], "memo": "한번하고 머리아파서 체스트 프레스 깔작대다가 집옴. / 나의 문제-> 준비운동, 스트레칭이 없다./ 단백질 위주의 식사만 하고있다. 전해질, 비타민 부족." },
             { "name": "체스트 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "깔작대다가 집옴" }
           ]
         },
         {
-          "id": "hist-1796740766200-nsv4o", "date": "2026-11-23", "routineId": "custom", "routineName": "기타", "muscleSets": { "기타": 3 },
+          "id": "hist-1796740766200-nsv4o", "date": "2026-11-23", "routineId": "custom", "routineName": "Day 4(복근)", "muscleSets": { "복근": 3 },
           "exercises": [
-            { "name": "데드버그", "muscleGroup": "기타", "sets": [{ "weight": 0, "reps": 10 }], "memo": "휴식일->복근 / 0세트" },
-            { "name": "사이드 플랭크", "muscleGroup": "기타", "sets": [{ "weight": 0, "reps": 10 }], "memo": "30초 0세트" },
-            { "name": "버드독", "muscleGroup": "기타", "sets": [{ "weight": 0, "reps": 10 }], "memo": "0세트" }
+            { "name": "데드버그", "muscleGroup": "복근", "sets": [{ "weight": 0, "reps": 10 }], "memo": "휴식일->복근 / 0세트" },
+            { "name": "사이드 플랭크", "muscleGroup": "복근", "sets": [{ "weight": 0, "reps": 10 }], "memo": "30초 0세트" },
+            { "name": "버드독", "muscleGroup": "복근", "sets": [{ "weight": 0, "reps": 10 }], "memo": "0세트" }
           ]
         },
         {
-          "id": "hist-1796740766201-07idg", "date": "2026-11-22", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "기타": 4, "어깨": 4, "가슴": 4, "하체": 9 },
+          "id": "hist-1796740766201-07idg", "date": "2026-11-22", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 11, "하체": 9, "등": 1 },
           "exercises": [
-            { "name": "밀리테리 프레스", "muscleGroup": "기타", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "오른쪽어깨 전면이 아픔.-> 팔 앞으로 잘 뻗으면 안아픔" },
-            { "name": "리버스 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "오른쪽어깨 전면이 아픔.-> 팔 앞으로 잘 뻗으면 안아픔" },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
             { "name": "핵 슬라이드", "muscleGroup": "하체", "sets": [{ "weight": 120, "reps": 10 }, { "weight": 120, "reps": 10 }, { "weight": 120, "reps": 10 }, { "weight": 120, "reps": 10 }], "memo": "4세트 이후 뒷목아픔." },
             { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 70, "reps": 10 }, { "weight": 70, "reps": 10 }, { "weight": 70, "reps": 10 }, { "weight": 70, "reps": 10 }], "memo": "" },
-            { "name": "레그컬 (엎드리는거)", "muscleGroup": "하체", "sets": [{ "weight": 25, "reps": 12 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 50, "reps": 10 }], "memo": "" }
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 25, "reps": 12 }], "memo": "" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766201-gkyqi", "date": "2026-11-21", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "가슴": 2, "등": 8, "기타": 4, "어깨": 4, "이두": 3 },
+          "id": "hist-1796740766201-gkyqi", "date": "2026-11-21", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 14, "이두": 7 },
           "exercises": [
-            { "name": "와이드 체스트 서포티드 로우", "muscleGroup": "가슴", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 40, "reps": 9 }], "memo": "손잡이4, 체스트1, 의자 1" },
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 7 }, { "weight": 35, "reps": 7 }], "memo": "이번엔 안올리고 4세트다 12번할수있게." },
+            { "name": "와이드 체스트 서포티드 로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 40, "reps": 9 }], "memo": "손잡이4, 체스트1, 의자 1" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 7 }, { "weight": 35, "reps": 7 }], "memo": "이번엔 안올리고 4세트다 12번할수있게." },
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 60, "reps": 10 }, { "weight": 55, "reps": 9 }, { "weight": 55, "reps": 7 }, { "weight": 50, "reps": 7 }], "memo": "어거지로 10번함 / 등은 약지, 새끼에 힘 집중" },
-            { "name": "프리쳐컬", "muscleGroup": "기타", "sets": [{ "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }], "memo": "1주간 무게 낮춰서 15회 진행 / 머신을 나중에 해야 어깨까지 쓰는 인클라인컬에서 더 많은 에너지로 운동할수있음. or 더 성장시키고 싶은 걸 먼저하는게 좋다. / 인클라인컬은 어깨에서 시작되는 장두,단두가 늘어나 이두근 성장에 유리하고, 프ㅇ리처컬은 상완근이 늘어나 상완근 성장에 유리." },
-            { "name": "Y레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 12 }, { "weight": 3, "reps": 12 }, { "weight": 3, "reps": 12 }, { "weight": 3, "reps": 12 }], "memo": "" },
+            { "name": "프리쳐컬", "muscleGroup": "이두", "sets": [{ "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }, { "weight": 21, "reps": 14 }], "memo": "1주간 무게 낮춰서 15회 진행 / 머신을 나중에 해야 어깨까지 쓰는 인클라인컬에서 더 많은 에너지로 운동할수있음. or 더 성장시키고 싶은 걸 먼저하는게 좋다. / 인클라인컬은 어깨에서 시작되는 장두,단두가 늘어나 이두근 성장에 유리하고, 프ㅇ리처컬은 상완근이 늘어나 상완근 성장에 유리." },
+            { "name": "Y레이즈", "muscleGroup": "등", "sets": [{ "weight": 3, "reps": 12 }, { "weight": 3, "reps": 12 }, { "weight": 3, "reps": 12 }, { "weight": 3, "reps": 12 }], "memo": "" },
             { "name": "인클라인컬", "muscleGroup": "이두", "sets": [{ "weight": 8, "reps": 10 }, { "weight": 8, "reps": 10 }, { "weight": 8, "reps": 10 }], "memo": "" }
           ]
         },
         {
           "id": "hist-1796740766201-3b6dv", "date": "2026-11-20", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 8, "어깨": 3 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 60, "reps": 6 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 60, "reps": 6 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "" },
             { "name": "인클라인 덤벨 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 18, "reps": 10 }, { "weight": 18, "reps": 10 }, { "weight": 18, "reps": 10 }, { "weight": 18, "reps": 10 }], "memo": "삼두는 90도 이상으로 안굽히면 안아픔." },
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }], "memo": "" },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }], "memo": "" },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }], "memo": "" },
             { "name": "케이블 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 12 }, { "weight": 25, "reps": 12 }, { "weight": 25, "reps": 12 }, { "weight": 25, "reps": 12 }], "memo": "이거 아래로 두는게 이완에 유리.(근육의 길이를 늘리고, 늘어난 구간을 강조함)" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "몸을 앞으로 기울이고 가슴 죽이는게 측면에 자극이 더 들어가는듯. 가슴 들수록 전면으로 들어가고 아픔." }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "몸을 앞으로 기울이고 가슴 죽이는게 측면에 자극이 더 들어가는듯. 가슴 들수록 전면으로 들어가고 아픔." }
           ]
         },
         {
-          "id": "hist-1796740766201-40gyk", "date": "2026-11-18", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 13, "가슴": 4, "하체": 11 },
+          "id": "hist-1796740766201-40gyk", "date": "2026-11-18", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 11, "하체": 11, "등": 6 },
           "exercises": [
-            { "name": "숄더 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }], "memo": "" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }], "memo": "오른쪽어깨 전면이 아픔.-> 팔 앞으로 잘 뻗으면 안아픔" },
-            { "name": "리버스 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }], "memo": "" },
+            { "name": "덤벨 숄더프레스", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }], "memo": "오른쪽어깨 전면이 아픔.-> 팔 앞으로 잘 뻗으면 안아픔" },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }], "memo": "" },
             { "name": "핵 슬라이드", "muscleGroup": "하체", "sets": [{ "weight": 110, "reps": 10 }, { "weight": 110, "reps": 10 }, { "weight": 110, "reps": 10 }, { "weight": 110, "reps": 10 }], "memo": "얜 허리 안아픔." },
             { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 65, "reps": 12 }, { "weight": 65, "reps": 12 }, { "weight": 65, "reps": 12 }, { "weight": 65, "reps": 12 }], "memo": "" },
-            { "name": "레그컬 (엎드리는거)", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 12 }, { "weight": 45, "reps": 12 }, { "weight": 45, "reps": 12 }], "memo": "머리 아플라 그럼. 하고나니깐 심박수 160이상올라감." },
-            { "name": "y레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 10 }, { "weight": 3, "reps": 10 }], "memo": "착각하고 해버림." },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "업라이트로우, 인클라인 프레스 (스미스머신), 오버헤드 슈러그 나중에 해야할것." }
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 12 }, { "weight": 45, "reps": 12 }, { "weight": 45, "reps": 12 }], "memo": "머리 아플라 그럼. 하고나니깐 심박수 160이상올라감." },
+            { "name": "Y레이즈", "muscleGroup": "등", "sets": [{ "weight": 3, "reps": 10 }, { "weight": 3, "reps": 10 }], "memo": "착각하고 해버림." },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "업라이트로우, 인클라인 프레스 (스미스머신), 오버헤드 슈러그 나중에 해야할것." }
           ]
         },
         {
           "id": "hist-1796740766201-7a8yo", "date": "2026-11-17", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 12, "이두": 7 },
           "exercises": [
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 60, "reps": 9 }, { "weight": 60, "reps": 8 }, { "weight": 55, "reps": 8 }, { "weight": 55, "reps": 7 }], "memo": "" },
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 11 }, { "weight": 35, "reps": 9 }, { "weight": 35, "reps": 8 }], "memo": "" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 11 }, { "weight": 35, "reps": 9 }, { "weight": 35, "reps": 8 }], "memo": "" },
             { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 9 }, { "weight": 50, "reps": 9 }, { "weight": 50, "reps": 9 }, { "weight": 50, "reps": 9 }], "memo": "무게가 올라가니깐 허리 아프다. 이거 알아보기. 그리고 자극이 겨드랑이쪽이 먹는다. / 허리 자극 없는 등중상부 운동없나? / 등은 약지, 새끼에 힘 집중" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 8 }, { "weight": 50, "reps": 8 }, { "weight": 50, "reps": 8 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 8, "reps": 10 }, { "weight": 8, "reps": 10 }, { "weight": 8, "reps": 10 }], "memo": "팔오금" }
@@ -669,28 +669,28 @@
         {
           "id": "hist-1796740766201-o1652", "date": "2026-11-16", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 7, "어깨": 3 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 60, "reps": 5 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 60, "reps": 5 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
             { "name": "인클라인 덤벨 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 16, "reps": 10 }, { "weight": 16, "reps": 10 }, { "weight": 16, "reps": 10 }, { "weight": 16, "reps": 10 }], "memo": "삼두는 90도 이상으로 안굽히면 안아픔. 이제 윗가슴에 힘들어가는 느낌이 든다. 균형도 잘유지하고." },
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 45, "reps": 8 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }], "memo": "" },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 45, "reps": 8 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }, { "weight": 45, "reps": 9 }], "memo": "" },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 6 }, { "weight": 25, "reps": 8 }], "memo": "이것도 90도 이상으로 이완시키면 힘줄에 무리되는듯함." },
             { "name": "덤벨 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 14, "reps": 12 }, { "weight": 14, "reps": 12 }, { "weight": 14, "reps": 12 }], "memo": "---->>이거 말고 삼두 다른 운동 찾기. / 외측 내측 잘 발달되게끔 공부하기." },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }], "memo": "가슴 들고 하면 어깨 오른쪽 어깨 아픈듯함." }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }], "memo": "가슴 들고 하면 어깨 오른쪽 어깨 아픈듯함." }
           ]
         },
         {
           "id": "hist-1796740766201-vfth7", "date": "2026-11-15", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 1, "어깨": 1 },
           "exercises": [
             { "name": "스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 20, "reps": 15 }], "memo": "집에서" },
-            { "name": "사레레", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }], "memo": "" }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766201-awz9s", "date": "2026-11-14", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 12, "어깨": 4, "이두": 7 },
+          "id": "hist-1796740766201-awz9s", "date": "2026-11-14", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 16, "이두": 7 },
           "exercises": [
             { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 8 }, { "weight": 50, "reps": 8 }, { "weight": 50, "reps": 8 }, { "weight": 50, "reps": 8 }], "memo": "캘쇼슈러그 / 무게가 올라가니깐 허리 아프다. 이거 알아보기. 그리고 자극이 겨드랑이쪽이 먹는다." },
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 60, "reps": 6 }, { "weight": 55, "reps": 8 }, { "weight": 55, "reps": 7 }, { "weight": 50, "reps": 8 }], "memo": "랫풀을 마지막에 해서 그런지 전완에 힘이 덜 들어간다. / 등은 약지, 새끼에 힘 집중" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "전완이 딸린다" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "전완이 딸린다" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 45, "reps": 12 }, { "weight": 45, "reps": 12 }, { "weight": 45, "reps": 12 }, { "weight": 45, "reps": 12 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 7, "reps": 12 }, { "weight": 7, "reps": 12 }, { "weight": 7, "reps": 12 }], "memo": "팔오금 / 등 슈러그 이두하니깐 전완이 털린다." }
           ]
@@ -698,32 +698,32 @@
         {
           "id": "hist-1796740766201-cp3z3", "date": "2026-11-13", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 7, "어깨": 3 },
           "exercises": [
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 8 }, { "weight": 55, "reps": 6 }, { "weight": 60, "reps": 4 }, { "weight": 60, "reps": 4 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 8 }, { "weight": 55, "reps": 6 }, { "weight": 60, "reps": 4 }, { "weight": 60, "reps": 4 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
             { "name": "인클라인 덤벨 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 16, "reps": 8 }, { "weight": 16, "reps": 8 }, { "weight": 16, "reps": 8 }, { "weight": 16, "reps": 8 }], "memo": "높이 5로 가슴 안들고 허리 딱 붙이고 하니깐 윗가슴 자극 잘 들어오는듯함. 근데 삼두건에 좀 무리감." },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 12 }, { "weight": 25, "reps": 12 }, { "weight": 25, "reps": 12 }, { "weight": 25, "reps": 12 }], "memo": "" },
             { "name": "덤벨 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }], "memo": "" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }], "memo": "어깨를 하강해서 가만히 두면 승모개입없이 측면삼각근의 수축을 잘해줄수있다." }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }], "memo": "어깨를 하강해서 가만히 두면 승모개입없이 측면삼각근의 수축을 잘해줄수있다." }
           ]
         },
         {
-          "id": "hist-1796740766201-yhk9o", "date": "2026-11-10", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "기타": 4, "어깨": 3, "가슴": 4, "하체": 12 },
+          "id": "hist-1796740766201-yhk9o", "date": "2026-11-10", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 11, "하체": 12 },
           "exercises": [
-            { "name": "밀리테리 프레스", "muscleGroup": "기타", "sets": [{ "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }], "memo": "넓게잡으니깐 팔꿈치 안아픈데 왼쪽 어깨가 아프다." },
-            { "name": "사레레", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }], "memo": "오른쪽어깨 전면이 아픔. 자극은 걍 그저 그럼." },
-            { "name": "리버스 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }], "memo": "넓게잡으니깐 팔꿈치 안아픈데 왼쪽 어깨가 아프다." },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }], "memo": "오른쪽어깨 전면이 아픔. 자극은 걍 그저 그럼." },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
             { "name": "핵 슬라이드", "muscleGroup": "하체", "sets": [{ "weight": 100, "reps": 10 }, { "weight": 100, "reps": 10 }, { "weight": 100, "reps": 10 }, { "weight": 100, "reps": 10 }], "memo": "얜 허리 안아픔." },
             { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 12 }, { "weight": 60, "reps": 12 }, { "weight": 60, "reps": 12 }, { "weight": 60, "reps": 12 }], "memo": "" },
-            { "name": "레그컬 (엎드리는거)", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" }
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766201-293ub", "date": "2026-11-09", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 12, "어깨": 4, "이두": 7 },
+          "id": "hist-1796740766201-293ub", "date": "2026-11-09", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 16, "이두": 7 },
           "exercises": [
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 14 }, { "weight": 30, "reps": 14 }, { "weight": 30, "reps": 14 }, { "weight": 30, "reps": 14 }], "memo": "캘쇼슈러그 / 늘어나는 느낌 좋다" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 14 }, { "weight": 30, "reps": 14 }, { "weight": 30, "reps": 14 }, { "weight": 30, "reps": 14 }], "memo": "캘쇼슈러그 / 늘어나는 느낌 좋다" },
             { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "무게가 올라가니깐 허리 아프다." },
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 60, "reps": 5 }, { "weight": 55, "reps": 7 }, { "weight": 55, "reps": 6 }, { "weight": 55, "reps": 6 }], "memo": "등은 약지, 새끼에 힘 집중" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 45, "reps": 12 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 45, "reps": 12 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 7, "reps": 10 }, { "weight": 7, "reps": 10 }, { "weight": 7, "reps": 10 }], "memo": "팔오금 오늘은 안아프다." }
           ]
@@ -731,32 +731,32 @@
         {
           "id": "hist-1796740766201-nbqhz", "date": "2026-11-08", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 7, "어깨": 3 },
           "exercises": [
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 8 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 8 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
             { "name": "인클라인 덤벨 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 12, "reps": 10 }, { "weight": 12, "reps": 10 }, { "weight": 12, "reps": 10 }, { "weight": 12, "reps": 10 }], "memo": "어렵다 삼두,어깨 좀 아프다. 연습필요 / 허리 붙이고 후인하강, 팔을 모으는게 아니라," },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 12 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "" },
             { "name": "덤벨 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "\"자극 미쳣다.\" 어깨를 하강해서 가만히 두면 승모개입없이 측면삼각근의 수축을 잘해줄수있다." }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "\"자극 미쳣다.\" 어깨를 하강해서 가만히 두면 승모개입없이 측면삼각근의 수축을 잘해줄수있다." }
           ]
         },
         {
-          "id": "hist-1796740766201-h0oy4", "date": "2026-11-06", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "기타": 3, "어깨": 3, "가슴": 4, "하체": 12 },
+          "id": "hist-1796740766201-h0oy4", "date": "2026-11-06", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 10, "하체": 12 },
           "exercises": [
-            { "name": "밀리테리 프레스", "muscleGroup": "기타", "sets": [{ "weight": 30, "reps": 6 }, { "weight": 30, "reps": 6 }, { "weight": 30, "reps": 6 }], "memo": "사레레 3kg로 하자. 후인 신경쓰고 자극에 집중 / 운동 오래해야한다. 기본에 집중하자. / 넓게잡으니깐 팔꿈치 안아픈데 왼쪽 어깨가 아프다." },
-            { "name": "사레레", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }], "memo": "오른쪽어깨 아주 살짝(저번보다 덜)아픔. 자극은 잘 들어옴." },
-            { "name": "리버스 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 6 }, { "weight": 30, "reps": 6 }, { "weight": 30, "reps": 6 }], "memo": "사레레 3kg로 하자. 후인 신경쓰고 자극에 집중 / 운동 오래해야한다. 기본에 집중하자. / 넓게잡으니깐 팔꿈치 안아픈데 왼쪽 어깨가 아프다." },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }, { "weight": 3, "reps": 15 }], "memo": "오른쪽어깨 아주 살짝(저번보다 덜)아픔. 자극은 잘 들어옴." },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
             { "name": "핵스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 80, "reps": 10 }, { "weight": 80, "reps": 10 }, { "weight": 80, "reps": 10 }, { "weight": 80, "reps": 10 }], "memo": "얘도 허리가 좀" },
             { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }], "memo": "자극 ㄷㄷ 터질듯함." },
-            { "name": "레그컬 (엎드리는거)", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }], "memo": "" }
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }, { "weight": 45, "reps": 8 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766201-5y6yl", "date": "2026-11-05", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 12, "어깨": 4, "이두": 7 },
+          "id": "hist-1796740766201-5y6yl", "date": "2026-11-05", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 16, "이두": 7 },
           "exercises": [
             { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "캘쇼슈러그 운동전에 항상 연습. 견갑 움직임 연습   -> 등, 가슴, 어깨 운동할때 다 도움된다. / 힘이 남는다." },
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }], "memo": "10번 되긴하는데 정자세로 안된다. 다음번에도 유지." },
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }], "memo": "" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }, { "weight": 45, "reps": 10 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }, { "weight": 40, "reps": 15 }], "memo": "마지막엔 10번도 하기 힘듦" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 6, "reps": 10 }, { "weight": 6, "reps": 10 }, { "weight": 6, "reps": 10 }], "memo": "팔오금 쪽이 처음엔 안아프다 힘떨어지면서 아파진다. / 가슴은 엄지 검지 중지에 힘을 집중 / 등은 약지, 새끼에 힘 집중" }
           ]
@@ -764,64 +764,64 @@
         {
           "id": "hist-1796740766201-d2fjd", "date": "2026-11-04", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 7, "어깨": 1 },
           "exercises": [
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }], "memo": "그립을 좀 더 넓게 잡으니깐  삼두가 거의 안아프다. 거기에 후인을 더 제대로하고 가슴을 들어서 봉 움직임이 수직방향이 되도록 만드니깐 어깨에 힘이 덜 들어가는것같다." },
             { "name": "인클라인 덤벨 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 12, "reps": 8 }, { "weight": 12, "reps": 8 }, { "weight": 12, "reps": 8 }, { "weight": 12, "reps": 8 }], "memo": "어렵다 삼두,어깨 좀 아프다. 연습필요" },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "(삼두 잘 늘고있다)" },
             { "name": "덤벨 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }], "memo": "" },
-            { "name": "케이블 사레레", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }], "memo": "\"자극 미쳣다.\" / 가슴이랑 광배가 문제" }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }], "memo": "\"자극 미쳣다.\" / 가슴이랑 광배가 문제" }
           ]
         },
         {
-          "id": "hist-1796740766201-p5l4d", "date": "2026-11-03", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "기타": 4, "어깨": 3, "가슴": 4, "하체": 8 },
+          "id": "hist-1796740766201-p5l4d", "date": "2026-11-03", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 11, "하체": 8 },
           "exercises": [
-            { "name": "밀리테리 프레스", "muscleGroup": "기타", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "팔꿈치 아프다" },
-            { "name": "사레레", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "오른쪽어깨 아픔. 무게에 연연x" },
-            { "name": "리버스 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 25, "reps": 15 }, { "weight": 25, "reps": 15 }, { "weight": 25, "reps": 15 }, { "weight": 25, "reps": 15 }], "memo": "" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "팔꿈치 아프다" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "오른쪽어깨 아픔. 무게에 연연x" },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 25, "reps": 15 }, { "weight": 25, "reps": 15 }, { "weight": 25, "reps": 15 }, { "weight": 25, "reps": 15 }], "memo": "" },
             { "name": "핵스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 70, "reps": 10 }, { "weight": 70, "reps": 10 }, { "weight": 70, "reps": 10 }, { "weight": 70, "reps": 10 }], "memo": "" },
             { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 55, "reps": 12 }], "memo": "" },
-            { "name": "레그컬 (엎드리는거)", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "다음날 다리 근육통 처음으로 생김 / 오늘 왤케 힘들지. / 캘쇼슈러그 해보기" }
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "다음날 다리 근육통 처음으로 생김 / 오늘 왤케 힘들지. / 캘쇼슈러그 해보기" }
           ]
         },
         {
-          "id": "hist-1796740766201-q96a4", "date": "2026-11-01", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 12, "어깨": 4, "이두": 7 },
+          "id": "hist-1796740766201-q96a4", "date": "2026-11-01", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 16, "이두": 7 },
           "exercises": [
             { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 12 }, { "weight": 50, "reps": 12 }, { "weight": 50, "reps": 12 }, { "weight": 50, "reps": 12 }], "memo": "" },
-            { "name": "바벨암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }, { "weight": 30, "reps": 10 }], "memo": "" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }], "memo": "꿀팁 / 랫풀다운 라인업자세를 유지한다는 느낌으로 / 시티드 로우 견갑이 둥글게 회전하면서 이완하는 느낌" }
           ]
         },
         {
-          "id": "hist-1796740766201-1zig6", "date": "2026-10-31", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 8, "기타": 4, "삼두": 7, "등": 4 },
+          "id": "hist-1796740766201-1zig6", "date": "2026-10-31", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 7, "어깨": 4 },
           "exercises": [
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "아직 더 할 수 있음. 오늘 밥을 잘먹어서 힘이 넘치나? 밥먹을때부터 계속 덥다." },
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 6 }, { "weight": 40, "reps": 6 }, { "weight": 40, "reps": 6 }, { "weight": 40, "reps": 6 }], "memo": "정체기." },
-            { "name": "인클라인", "muscleGroup": "기타", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 6 }, { "weight": 20, "reps": 6 }, { "weight": 20, "reps": 6 }], "memo": "삼두 건 아프다." },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "아직 더 할 수 있음. 오늘 밥을 잘먹어서 힘이 넘치나? 밥먹을때부터 계속 덥다." },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 6 }, { "weight": 40, "reps": 6 }, { "weight": 40, "reps": 6 }, { "weight": 40, "reps": 6 }], "memo": "정체기." },
+            { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 30, "reps": 6 }, { "weight": 20, "reps": 6 }, { "weight": 20, "reps": 6 }], "memo": "삼두 건 아프다." },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }], "memo": "" },
             { "name": "덤벨 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 15, "reps": 10 }, { "weight": 15, "reps": 10 }, { "weight": 15, "reps": 10 }], "memo": "얘도 자세 연습하자. 승모, 후면삼각근에 자극이 크다" },
-            { "name": "업라이트 로우 어려워서 사레레", "muscleGroup": "등", "sets": [{ "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }], "memo": "" }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766201-2ibks", "date": "2026-10-29", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "기타": 4, "어깨": 4, "가슴": 4, "하체": 12 },
+          "id": "hist-1796740766201-2ibks", "date": "2026-10-29", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 12, "하체": 12 },
           "exercises": [
-            { "name": "밀리테리 프레스", "muscleGroup": "기타", "sets": [{ "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }], "memo": "승모가 많이 쓰이는 느낌이다. 팔을 덜 펴야되나?" },
-            { "name": "사레레", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 16 }, { "weight": 3, "reps": 16 }, { "weight": 3, "reps": 16 }, { "weight": 3, "reps": 16 }], "memo": "오른쪽 어깨 아프다" },
-            { "name": "펙덱 리버스 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }, { "weight": 20, "reps": 12 }], "memo": "승모가 많이 쓰이는 느낌이다. 팔을 덜 펴야되나?" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 16 }, { "weight": 3, "reps": 16 }, { "weight": 3, "reps": 16 }, { "weight": 3, "reps": 16 }], "memo": "오른쪽 어깨 아프다" },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "" },
             { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 100, "reps": 14 }, { "weight": 100, "reps": 14 }, { "weight": 100, "reps": 14 }, { "weight": 100, "reps": 14 }], "memo": "" },
-            { "name": "레그익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 12 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }], "memo": "" },
+            { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 12 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }], "memo": "" },
             { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }, { "weight": 55, "reps": 10 }], "memo": "골반쪽 근육 불편. 몸이 계속 내려감. 복근의 힘이 딸려서 그런가? / 가슴 삼두 뒤 사레레/업라이트 로우 번갈아가며" }
           ]
         },
         {
-          "id": "hist-1796740766201-9hk1x", "date": "2026-10-28", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 12, "어깨": 4, "이두": 7 },
+          "id": "hist-1796740766201-9hk1x", "date": "2026-10-28", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 16, "이두": 7 },
           "exercises": [
-            { "name": "랫풀", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "" },
-            { "name": "시티드로우머신", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
-            { "name": "슈로그", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "바벨 암풀다운 안함" },
+            { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "" },
+            { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }, { "weight": 40, "reps": 12 }], "memo": "바벨 암풀다운 안함" },
             { "name": "하이로우", "muscleGroup": "등", "sets": [{ "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }, { "weight": 60, "reps": 10 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 15, "reps": 15 }, { "weight": 15, "reps": 15 }, { "weight": 15, "reps": 15 }, { "weight": 15, "reps": 15 }], "memo": "35lb" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 15 }, { "weight": 5, "reps": 15 }, { "weight": 5, "reps": 15 }], "memo": "" }
@@ -830,29 +830,29 @@
         {
           "id": "hist-1796740766201-xa9kb", "date": "2026-10-27", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 7 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 7 }, { "weight": 50, "reps": 7 }, { "weight": 50, "reps": 7 }, { "weight": 50, "reps": 7 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 7 }, { "weight": 50, "reps": 7 }, { "weight": 50, "reps": 7 }, { "weight": 50, "reps": 7 }], "memo": "" },
             { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 6 }], "memo": "마지막에 6번밖에못함." },
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }], "memo": "" },
-            { "name": "케이블푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 8 }, { "weight": 20, "reps": 8 }, { "weight": 15, "reps": 10 }, { "weight": 15, "reps": 10 }], "memo": "" },
-            { "name": "덤벨오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }], "memo": "" }
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }, { "weight": 35, "reps": 12 }], "memo": "" },
+            { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 8 }, { "weight": 20, "reps": 8 }, { "weight": 15, "reps": 10 }, { "weight": 15, "reps": 10 }], "memo": "" },
+            { "name": "덤벨 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }, { "weight": 14, "reps": 10 }], "memo": "" }
           ]
         },
         {
           "id": "hist-1796740766201-1n5po", "date": "2026-10-25", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 7, "어깨": 7 },
           "exercises": [
             { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 110, "reps": 12 }, { "weight": 110, "reps": 12 }, { "weight": 110, "reps": 12 }, { "weight": 110, "reps": 12 }], "memo": "아치만들고 복압잡는거 연습 / 9 무리인듯. 10*15로가자. 팔꿈치도 살짝 부담옴." },
-            { "name": "사레레", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }], "memo": "" },
             { "name": "벤트오버 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }, { "weight": 4, "reps": 12 }], "memo": "" },
-            { "name": "레그익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 12 }, { "weight": 50, "reps": 12 }, { "weight": 50, "reps": 12 }], "memo": "레그컬 x" }
+            { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 12 }, { "weight": 50, "reps": 12 }, { "weight": 50, "reps": 12 }], "memo": "레그컬 x" }
           ]
         },
         {
-          "id": "hist-1796740766201-9uai3", "date": "2026-10-24", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 11, "어깨": 4, "이두": 7 },
+          "id": "hist-1796740766201-9uai3", "date": "2026-10-24", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 15, "이두": 7 },
           "exercises": [
-            { "name": "랫풀", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "" },
-            { "name": "시티드로우 머신", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
-            { "name": "바벨 암풀", "muscleGroup": "등", "sets": [{ "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }, { "weight": 50, "reps": 10 }], "memo": "" },
+            { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }, { "weight": 40, "reps": 10 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 15, "reps": 15 }, { "weight": 15, "reps": 15 }, { "weight": 15, "reps": 15 }, { "weight": 15, "reps": 15 }], "memo": "35lb" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }, { "weight": 5, "reps": 12 }], "memo": "" }
           ]
@@ -860,42 +860,42 @@
         {
           "id": "hist-1796740766202-78dfg", "date": "2026-10-23", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 12, "삼두": 9 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }, { "weight": 50, "reps": 6 }], "memo": "" },
             { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }, { "weight": 30, "reps": 8 }], "memo": "" },
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
-            { "name": "케이블푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }], "memo": "" },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }, { "weight": 35, "reps": 10 }], "memo": "" },
+            { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }, { "weight": 25, "reps": 8 }], "memo": "" },
             { "name": "덤벨 오버헤드 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }, { "weight": 10, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766202-um4bj", "date": "2026-10-21", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 2, "가슴": 1, "하체": 1, "기타": 3 },
+          "id": "hist-1796740766202-um4bj", "date": "2026-10-21", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "어깨": 3, "하체": 4 },
           "exercises": [
             { "name": "덤벨 숄더프레스", "muscleGroup": "어깨", "sets": [{ "weight": 12, "reps": 12 }], "memo": "" },
-            { "name": "레터럴레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 12 }], "memo": "" },
-            { "name": "리버스 펙덱 왼쪽 승모 아파서 리버스 덤벨 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 4, "reps": 10 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 12 }], "memo": "" },
+            { "name": "리버스 펙덱 플라이", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 10 }], "memo": "" },
             { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 120, "reps": 10 }], "memo": "아래로" },
-            { "name": "익스텐션", "muscleGroup": "기타", "sets": [{ "weight": 50, "reps": 10 }], "memo": "몸에 떨림이 없다. 근육이 타들어가는 느낌" },
-            { "name": "컬", "muscleGroup": "기타", "sets": [{ "weight": 50, "reps": 12 }, { "weight": 55, "reps": 8 }], "memo": "이것도 힘 잘 들어간다." }
+            { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 10 }], "memo": "몸에 떨림이 없다. 근육이 타들어가는 느낌" },
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 12 }, { "weight": 55, "reps": 8 }], "memo": "이것도 힘 잘 들어간다." }
           ]
         },
         {
-          "id": "hist-1796740766203-dh2j7", "date": "2026-10-20", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 3, "이두": 2, "어깨": 1 },
+          "id": "hist-1796740766203-dh2j7", "date": "2026-10-20", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 4, "이두": 2 },
           "exercises": [
-            { "name": "랫풀", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 8 }], "memo": "" },
-            { "name": "시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 8 }], "memo": "" },
-            { "name": "바벨 암풀다운", "muscleGroup": "등", "sets": [{ "weight": 25, "reps": 8 }], "memo": "" },
+            { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 50, "reps": 8 }], "memo": "" },
+            { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 8 }], "memo": "" },
+            { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 25, "reps": 8 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 15, "reps": 13 }], "memo": "15kg(35lb)" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 10 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 35, "reps": 10 }], "memo": "" }
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }], "memo": "" }
           ]
         },
         {
           "id": "hist-1796740766203-j2fto", "date": "2026-10-19", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "하체": 1, "가슴": 3, "삼두": 1 },
           "exercises": [
             { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 80, "reps": 12 }], "memo": "이날은 그냥 함." },
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 5 }], "memo": "" },
-            { "name": "인클라인 벤치 머신", "muscleGroup": "가슴", "sets": [{ "weight": 20, "reps": 10 }], "memo": "" },
-            { "name": "펙덱", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 12 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 50, "reps": 5 }], "memo": "" },
+            { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 20, "reps": 10 }], "memo": "" },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 12 }], "memo": "" },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 8 }], "memo": "" }
           ]
         },
@@ -904,7 +904,7 @@
           "exercises": [
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 45, "reps": 10 }], "memo": "" },
             { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 10 }], "memo": "" },
-            { "name": "시티드로우 머신", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 8 }], "memo": "" },
+            { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 8 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 35, "reps": 12 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 10 }], "memo": "슈러그 못함" }
           ]
@@ -912,54 +912,54 @@
         {
           "id": "hist-1796740766203-yobu7", "date": "2026-10-16", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 3, "삼두": 3 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 12 }], "memo": "감이 잡히기 시작" },
-            { "name": "인클라인", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 8 }], "memo": "오른쪽 외측삼두가 아프다" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 12 }], "memo": "감이 잡히기 시작" },
+            { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 8 }], "memo": "오른쪽 외측삼두가 아프다" },
             { "name": "딥스", "muscleGroup": "삼두", "sets": [{ "weight": 60, "reps": 10 }], "memo": "" },
-            { "name": "펙덱플라이", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 11 }], "memo": "위치 사진참고. 늘어나는게 잘느껴짐." },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 30, "reps": 11 }], "memo": "위치 사진참고. 늘어나는게 잘느껴짐." },
             { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 15, "reps": 8 }], "memo": "" },
-            { "name": "라잉 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
+            { "name": "라잉 트라이셉스 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
           ]
         },
         {
           "id": "hist-1796740766203-wry32", "date": "2026-10-15", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 3, "어깨": 4 },
           "exercises": [
             { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 120, "reps": 10 }], "memo": "" },
-            { "name": "익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 12 }], "memo": "" },
-            { "name": "컬", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 10 }], "memo": "" },
+            { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 12 }], "memo": "" },
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 50, "reps": 10 }], "memo": "" },
             { "name": "덤벨 숄더프레스", "muscleGroup": "어깨", "sets": [{ "weight": 12, "reps": 12 }], "memo": "힘들어가는 느낌없음." },
-            { "name": "레터럴", "muscleGroup": "어깨", "sets": [{ "weight": 6, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "" },
-            { "name": "후면", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 10 }], "memo": "" }
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 6, "reps": 10 }, { "weight": 5, "reps": 10 }], "memo": "" },
+            { "name": "벤트오버 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 3, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766203-i4684", "date": "2026-10-13", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 3, "이두": 2, "어깨": 1 },
+          "id": "hist-1796740766203-i4684", "date": "2026-10-13", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 4, "이두": 2 },
           "exercises": [
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 45, "reps": 8 }], "memo": "" },
             { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 9 }], "memo": "" },
-            { "name": "시티드로우 머신", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 9 }], "memo": "" },
+            { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 9 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 30, "reps": 15 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 10 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 40, "reps": 8 }], "memo": "" }
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 40, "reps": 8 }], "memo": "" }
           ]
         },
         {
           "id": "hist-1796740766203-2kcra", "date": "2026-10-12", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 2, "삼두": 2, "어깨": 2 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
-            { "name": "인클라인", "muscleGroup": "가슴", "sets": [{ "weight": 5, "reps": 10 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 5, "reps": 10 }], "memo": "" },
             { "name": "딥스", "muscleGroup": "삼두", "sets": [{ "weight": 60, "reps": 10 }], "memo": "" },
-            { "name": "밀리테리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 8 }], "memo": "빈봉" },
-            { "name": "레터럴레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 14 }], "memo": "" },
-            { "name": "삼두 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 8 }], "memo": "빈봉" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 5, "reps": 14 }], "memo": "" },
+            { "name": "라잉 트라이셉스 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
           ]
         },
         {
-          "id": "hist-1796740766203-gxaun", "date": "2026-10-11", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 1, "기타": 3 },
+          "id": "hist-1796740766203-gxaun", "date": "2026-10-11", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 4 },
           "exercises": [
             { "name": "스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 10 }], "memo": "" },
-            { "name": "프레스", "muscleGroup": "기타", "sets": [{ "weight": 80, "reps": 10 }], "memo": "" },
-            { "name": "익스텐션", "muscleGroup": "기타", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
-            { "name": "컬", "muscleGroup": "기타", "sets": [{ "weight": 45, "reps": 10 }], "memo": "" }
+            { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 80, "reps": 10 }], "memo": "" },
+            { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 45, "reps": 10 }], "memo": "" }
           ]
         },
         {
@@ -967,29 +967,29 @@
           "exercises": [
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
             { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 25, "reps": 10 }], "memo": "" },
-            { "name": "시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "머신 25*10" },
+            { "name": "와이드그립 시티드로우", "muscleGroup": "등", "sets": [{ "weight": 35, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "머신 25*10" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 30, "reps": 15 }, { "weight": 30, "reps": 12 }, { "weight": 30, "reps": 10 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766203-gntw0", "date": "2026-10-09", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 2, "기타": 1, "삼두": 1, "어깨": 1 },
+          "id": "hist-1796740766203-gntw0", "date": "2026-10-09", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 3, "삼두": 1, "어깨": 1 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 8 }], "memo": "" },
-            { "name": "인클라인", "muscleGroup": "기타", "sets": [{ "weight": 10, "reps": 10 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 8 }], "memo": "" },
+            { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 10, "reps": 10 }], "memo": "" },
             { "name": "딥스", "muscleGroup": "삼두", "sets": [{ "weight": 52.5, "reps": 12 }], "memo": "" },
-            { "name": "펙덱플라이", "muscleGroup": "가슴", "sets": [{ "weight": 20, "reps": 10 }], "memo": "" },
-            { "name": "사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }], "memo": "" }
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 20, "reps": 10 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 4, "reps": 12 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766203-m6e83", "date": "2026-10-07", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 4, "어깨": 1 },
+          "id": "hist-1796740766203-m6e83", "date": "2026-10-07", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 4, "등": 1 },
           "exercises": [
             { "name": "스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 10 }], "memo": "" },
-            { "name": "프레스", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 10 }], "memo": "" },
-            { "name": "익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 30, "reps": 12 }], "memo": "" },
-            { "name": "컬", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" }
+            { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 10 }], "memo": "" },
+            { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 30, "reps": 12 }], "memo": "" },
+            { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" }
           ]
         },
         {
@@ -997,67 +997,67 @@
           "exercises": [
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 25, "reps": 15 }], "memo": "" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 5, "reps": 10 }], "memo": "" },
-            { "name": "케이블 푸시 다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 10 }], "memo": "" },
-            { "name": "삼두 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
+            { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 25, "reps": 10 }], "memo": "" },
+            { "name": "라잉 트라이셉스 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
           ]
         },
         {
           "id": "hist-1796740766203-wna7t", "date": "2026-10-05", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 4, "삼두": 1 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 8 }], "memo": "8번겨우함. 힘들어가는 느낌이 없음. 가슴쓰는게 너무 거북함." },
-            { "name": "체스트 프레스머신", "muscleGroup": "가슴", "sets": [{ "weight": 20, "reps": 5 }], "memo": "ㅈㄴ힘듦" },
-            { "name": "인클라인 프레스머신", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "없는것도 힘듦" },
-            { "name": "딥스머신", "muscleGroup": "삼두", "sets": [{ "weight": 40, "reps": 12 }], "memo": "" },
-            { "name": "펙덱플라이", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" }
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 8 }], "memo": "8번겨우함. 힘들어가는 느낌이 없음. 가슴쓰는게 너무 거북함." },
+            { "name": "체스트 프레스", "muscleGroup": "가슴", "sets": [{ "weight": 20, "reps": 5 }], "memo": "ㅈㄴ힘듦" },
+            { "name": "인클라인 머신", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "없는것도 힘듦" },
+            { "name": "딥스", "muscleGroup": "삼두", "sets": [{ "weight": 40, "reps": 12 }], "memo": "" },
+            { "name": "펙덱 플라이", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" }
           ]
         },
         {
           "id": "hist-1796740766203-v1vub", "date": "2026-10-04", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "하체": 1, "가슴": 1, "어깨": 3 },
           "exercises": [
             { "name": "스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 60, "reps": 8 }], "memo": "" },
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 8 }], "memo": "40도 8번이 힘듦" },
-            { "name": "밀리터리프레스", "muscleGroup": "어깨", "sets": [{ "weight": 20, "reps": 8 }], "memo": "" },
-            { "name": "레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" },
-            { "name": "벤트오버", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" }
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 40, "reps": 8 }], "memo": "40도 8번이 힘듦" },
+            { "name": "밀리터리 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 20, "reps": 8 }], "memo": "" },
+            { "name": "케이블 사이드 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" },
+            { "name": "벤트오버 레터럴 레이즈", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766203-ih8l9", "date": "2026-10-02", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 5, "어깨": 2 },
+          "id": "hist-1796740766203-ih8l9", "date": "2026-10-02", "routineId": "custom", "routineName": "Day 2 (등 / 이두)", "muscleSets": { "등": 6, "어깨": 1 },
           "exercises": [
             { "name": "암풀다운", "muscleGroup": "등", "sets": [{ "weight": 30, "reps": 10 }, { "weight": 25, "reps": 10 }], "memo": "" },
-            { "name": "숄더프레스", "muscleGroup": "어깨", "sets": [{ "weight": 25, "reps": 15 }], "memo": "" },
-            { "name": "턱걸이/랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 10, "reps": 10 }], "memo": "" },
-            { "name": "plate loaded four way row", "muscleGroup": "등", "sets": [{ "weight": 10, "reps": 10 }], "memo": "10/10*10" },
+            { "name": "덤벨 숄더프레스", "muscleGroup": "어깨", "sets": [{ "weight": 25, "reps": 15 }], "memo": "" },
+            { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 10, "reps": 10 }], "memo": "" },
+            { "name": "플레이트 로디드 로우", "muscleGroup": "등", "sets": [{ "weight": 10, "reps": 10 }], "memo": "10/10*10" },
             { "name": "덤벨로우", "muscleGroup": "등", "sets": [{ "weight": 14, "reps": 10 }], "memo": "" },
-            { "name": "슈러그", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
+            { "name": "슈러그", "muscleGroup": "등", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" }
           ]
         },
         {
           "id": "hist-1796740766203-8mo9g", "date": "2026-09-30", "routineId": "custom", "routineName": "Day 3 (어깨 / 하체)", "muscleSets": { "하체": 5 },
           "exercises": [
             { "name": "스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
-            { "name": "데드", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
-            { "name": "익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 30, "reps": 10 }], "memo": "" },
-            { "name": "프레스", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "데드리프트", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
+            { "name": "레그 익스텐션", "muscleGroup": "하체", "sets": [{ "weight": 30, "reps": 10 }], "memo": "" },
+            { "name": "레그프레스", "muscleGroup": "하체", "sets": [{ "weight": 40, "reps": 10 }], "memo": "" },
             { "name": "레그컬", "muscleGroup": "하체", "sets": [{ "weight": 35, "reps": 10 }], "memo": "" }
           ]
         },
         {
-          "id": "hist-1796740766203-dpre3", "date": "2026-09-29", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 1, "이두": 2, "삼두": 2, "기타": 1 },
+          "id": "hist-1796740766203-dpre3", "date": "2026-09-29", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "가슴": 1, "이두": 2, "삼두": 2, "유산소": 1 },
           "exercises": [
-            { "name": "벤치", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" },
+            { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" },
             { "name": "바벨컬", "muscleGroup": "이두", "sets": [{ "weight": 25, "reps": 15 }], "memo": "첨엔15번" },
             { "name": "해머컬", "muscleGroup": "이두", "sets": [{ "weight": 4, "reps": 10 }], "memo": "" },
-            { "name": "케이블푸쉬다운", "muscleGroup": "삼두", "sets": [{ "weight": 15, "reps": 10 }], "memo": "" },
-            { "name": "삼두 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" },
-            { "name": "러닝", "muscleGroup": "기타", "sets": [{ "weight": 0, "reps": 10 }], "memo": "1km 5분" }
+            { "name": "케이블 푸시다운", "muscleGroup": "삼두", "sets": [{ "weight": 15, "reps": 10 }], "memo": "" },
+            { "name": "라잉 트라이셉스 익스텐션", "muscleGroup": "삼두", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉" },
+            { "name": "러닝", "muscleGroup": "유산소", "sets": [{ "intensity": 10, "intensityUnit": "km/h", "duration": 30 }], "memo": "1km 5분" }
           ]
         },
         {
           "id": "hist-1796740766203-vu4ua", "date": "2026-09-28", "routineId": "custom", "routineName": "Day 1 (가슴 / 삼두)", "muscleSets": { "등": 1, "어깨": 1, "하체": 1, "가슴": 1 },
           "exercises": [
             { "name": "랫풀다운", "muscleGroup": "등", "sets": [{ "weight": 45, "reps": 10 }], "memo": "" },
-            { "name": "숄더 프레스", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉 10번도 어렵네" },
+            { "name": "덤벨 숄더프레스", "muscleGroup": "어깨", "sets": [{ "weight": 0, "reps": 10 }], "memo": "빈봉 10번도 어렵네" },
             { "name": "스쿼트", "muscleGroup": "하체", "sets": [{ "weight": 0, "reps": 10 }], "memo": "" },
             { "name": "벤치프레스", "muscleGroup": "가슴", "sets": [{ "weight": 0, "reps": 10 }], "memo": "가슴 빈봉도 어렵다" }
           ]
@@ -1093,7 +1093,7 @@
       chartMetrics: ['그래프 지표 안내 (최고 중량 · 추정 1RM · 총 볼륨)', '• 최고 중량(kg): 해당 날짜에 수행한 세트 중 가장 무거웠던 무게입니다.\n• 추정 1RM(kg): Epley 공식 [중량 × (1 + 횟수 ÷ 30)]으로 환산한 1회 최대 근력 추정치입니다.\n• 총 볼륨(kg): 해당 종목의 모든 세트를 합산한 총 작업량 [∑(중량 × 횟수)]입니다. 근비대 성장을 확인하는 핵심 지표입니다.'],
       orderCompare: ['수행 순서별 평균 중량 비교란?', '• 같은 종목이라도 루틴 초반(1~2번째)에 수행할 때와 후반(3번째 이후)에 피로가 쌓인 상태에서 수행할 때의 무게는 달라집니다.\n• 히스토리에 저장된 수행 순서를 바탕으로 초반·후반 평균 최고 중량을 자동 비교합니다.'],
       weeklyVol: ['부위별 주간 평균 볼륨 (MAV 기준)', '• 최근 4주(28일) 동안 각 근육 부위별로 주당 평균 몇 세트를 수행했는지 보여줍니다.\n• 주당 12~18세트(MAV 구간)가 근비대에 가장 이상적이며, 8세트 미만이면 자극이 부족할 수 있습니다.'],
-      pushPull: ['상체 밀기 vs 당기기 볼륨 밸런스', '• 밀기(Push: 가슴 · 전면/측면 어깨 · 삼두)와 당기기(Pull: 등 · 이두 · 후면 삼각근)의 세트 비율을 비교합니다.\n• 리버스 플라이, 페이스풀, 벤트오버 레이즈, Y레이즈 등 후면 삼각근 종목은 당기기(Pull)로 자동 분류되어 합산됩니다.\n• 당기기 비중을 45~55% 수준으로 유지하면 라운드 숄더와 어깨 부상을 예방하는 데 도움이 됩니다.']
+      pushPull: ['상체 밀기 vs 당기기 볼륨 밸런스', '• 밀기(Push: 가슴 · 전면/측면 어깨 · 삼두)와 당기기(Pull: 등 · 이두 · 후면 삼각근)의 세트 비율을 비교합니다.\n• 리버스 펙덱 플라이, 벤트오버 레터럴 레이즈, 페이스풀 등 후면 삼각근 종목은 당기기(Pull)로 자동 분류되어 합산됩니다.\n• 당기기 비중을 45~55% 수준으로 유지하면 라운드 숄더와 어깨 부상을 예방하는 데 도움이 됩니다.']
     };
 
     /* ================= 2. 상태 및 공통 유틸 ================= */
@@ -2446,7 +2446,16 @@
         const sum = (ex.sets || []).map(s => cardio ? fmtCardio(s) : `${s.weight}kg×${s.reps}`).join(' / ');
         const cnt = cardio ? (ex.sets.length === 1 ? `${cardioMins(ex.sets)}분` : `${ex.sets.length}구간 · ${cardioMins(ex.sets)}분`) : `${ex.sets.length}세트`;
         const memoHtml = ui.editMemo[key]
-          ? `<div onclick="event.stopPropagation()" class="mt-2.5 pt-2 border-t bd space-y-1.5"><label class="block text-[10px] font-bold c-amb2">종목 메모</label><div class="flex items-center gap-1.5"><input type="text" id="memo-only-${esc(item.id)}-${ei}" value="${esc(ex.memo || '')}" placeholder="자극 포인트, 의자 높이, 통증 여부 등 메모 입력" onkeydown="if(event.key==='Enter') saveHistMemoOnly('${sid}',${ei})" class="flex-1 min-h-[38px] px-3 rounded-lg surf border-amber-500/60 text-xs tx2 focus:outline-none select-text" /><button type="button" onclick="saveHistMemoOnly('${sid}',${ei})" class="min-h-[38px] px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shrink-0">저장</button></div></div>`
+          ? `<div onclick="event.stopPropagation()" class="mt-2.5 pt-2 border-t bd space-y-1.5">
+              <label class="block text-[10px] font-bold c-amb2">종목 메모</label>
+              <textarea id="memo-only-${esc(item.id)}-${ei}" rows="2" placeholder="자극 포인트, 의자 높이, 통증 여부 등 메모 입력"
+                oninput="syncHistMemoInput('${sid}',${ei},this.value)"
+                onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();saveHistMemoOnly('${sid}',${ei},this);}"
+                class="w-full p-2.5 rounded-lg surf border border-amber-500/60 text-xs tx2 leading-relaxed focus:outline-none select-text">${esc(ex.memo || '')}</textarea>
+              <div class="flex justify-end">
+                <button type="button" onclick="event.stopPropagation();saveHistMemoOnly('${sid}',${ei},this)" class="min-h-[34px] px-3.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black">저장</button>
+              </div>
+            </div>`
           : ex.memo
             ? `<button type="button" onclick="event.stopPropagation();openHistMemo('${sid}',${ei})" class="w-full mt-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/30 text-left flex items-start justify-between gap-2"><span class="text-[11px] c-amb2 leading-relaxed">📝 ${esc(ex.memo)}</span><span class="text-[10px] font-bold c-amb shrink-0">메모 수정</span></button>`
             : `<button type="button" onclick="event.stopPropagation();openHistMemo('${sid}',${ei})" class="mt-1.5 text-[11px] font-bold tx4 hover:text-amber-500">+ 메모 추가</button>`;
@@ -2464,12 +2473,14 @@
         <div class="card rounded-2xl p-4">
           <div class="flex items-start justify-between gap-2">
             ${isDateEd ? `
-              <div class="flex-1 space-y-1.5">
+              <div class="flex-1 space-y-2">
                 <label class="block text-[10px] font-bold c-sky">운동 날짜 변경</label>
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <input type="date" id="hist-date-input-${esc(item.id)}" value="${esc(item.date || todayStr())}" class="min-h-[36px] px-2.5 rounded-xl inset border-2 border-sky-500 text-xs font-extrabold tx focus:outline-none" />
-                  <button type="button" onclick="saveHistDate('${sid}')" class="min-h-[36px] px-3 rounded-xl btn-em text-[11px] font-black">저장</button>
-                  <button type="button" onclick="cancelHistDateEdit('${sid}')" class="min-h-[36px] px-2.5 rounded-xl ctrl text-[11px] font-bold">취소</button>
+                  <input type="date" id="hist-date-input-${esc(item.id)}" value="${esc(item.date || todayStr())}" class="flex-1 min-w-[164px] min-h-[38px] px-3 rounded-xl inset border-2 border-sky-500 text-[13px] font-extrabold tx focus:outline-none" />
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="saveHistDate('${sid}',this)" class="min-h-[38px] px-3.5 rounded-xl btn-em text-xs font-black">저장</button>
+                    <button type="button" onclick="cancelHistDateEdit('${sid}')" class="min-h-[38px] px-3 rounded-xl ctrl text-xs font-bold">취소</button>
+                  </div>
                 </div>
                 <h3 class="text-sm font-black tx pt-0.5 truncate">${esc(item.routineName || '운동 기록')}</h3>
               </div>` : `
@@ -2481,7 +2492,7 @@
                 <h3 class="text-sm font-black tx mt-0.5 truncate">${esc(item.routineName || '운동 기록')}</h3>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="openHistDateEdit('${sid}')" class="min-h-[32px] px-2.5 rounded-lg text-[11px] bg-sky-500/15 c-sky border border-sky-500/30 font-extrabold active:scale-95">수정</button>
+                <button type="button" onclick="openHistDateEdit('${sid}')" class="min-h-[32px] px-2.5 rounded-lg text-[11px] bg-sky-500/15 c-sky border border-sky-500/30 font-extrabold active:scale-95">날짜수정</button>
                 <button type="button" onclick="confirmDeleteHist('${sid}')" class="min-h-[32px] px-2.5 rounded-lg inset tx4 hover:text-rose-500 text-[11px] font-bold">삭제</button>
               </div>`}
           </div>
@@ -2495,8 +2506,10 @@
 
     function openHistDateEdit(id) { ui.editDateHist[id] = true; renderHistory(); setTimeout(() => $(`hist-date-input-${id}`)?.focus(), 40); }
     function cancelHistDateEdit(id) { delete ui.editDateHist[id]; renderHistory(); }
-    function saveHistDate(id) {
-      const entry = appState.history.find(h => h.id === id), val = $(`hist-date-input-${id}`)?.value;
+    function saveHistDate(id, btn) {
+      const entry = appState.history.find(h => h.id === id);
+      const inp = btn?.closest('.card')?.querySelector('input[type="date"]') || $(`hist-date-input-${id}`);
+      const val = inp?.value;
       if (entry && val) {
         entry.date = val; appState.history.sort((a, b) => b.date.localeCompare(a.date));
         if (ui.histSub === 'calendar') { ui.calDate = val; const d = parseDate(val); if (d) { ui.calY = d.getFullYear(); ui.calM = d.getMonth(); } }
@@ -2511,8 +2524,12 @@
 
     function renderHistory() {
       $('historyCountBadge').textContent = `총 ${appState.history.length}회`;
-      if (ui.histSub === 'calendar') renderCalendar();
       renderStats();
+      if (ui.histSub === 'calendar') {
+        $('historyListContainer').innerHTML = '';
+        renderCalendar();
+        return;
+      }
       if (!appState.history.length) {
         $('historyListContainer').innerHTML = `<div class="card border-dashed rounded-2xl p-8 text-center space-y-2"><p class="text-sm font-bold tx3">아직 저장된 운동 기록이 없습니다</p><p class="text-xs tx4">[오늘 운동] 탭에서 완료 저장하거나 상단의 [CSV 불러오기]를 사용해 보세요.</p></div>`;
         return;
@@ -2523,7 +2540,7 @@
     }
 
     const clearSubEdits = id => [ui.editEx, ui.editMemo].forEach(m => Object.keys(m).forEach(k => k.startsWith(`${id}::`) && delete m[k]));
-    function toggleHistExpand(id) { if (!ui.editDateHist[id] && !Object.keys(ui.editEx).some(k => k.startsWith(`${id}::`)) && !Object.keys(ui.editMemo).some(k => k.startsWith(`${id}::`))) { ui.expHist[id] = !ui.expHist[id]; renderHistory(); } }
+    function toggleHistExpand(id) { if (!Object.keys(ui.editEx).some(k => k.startsWith(`${id}::`)) && !Object.keys(ui.editMemo).some(k => k.startsWith(`${id}::`))) { ui.expHist[id] = !ui.expHist[id]; renderHistory(); } }
     function toggleHistExEdit(id, ei) {
       const k = `${id}::${ei}`;
       if (ui.editEx[k]) { delete ui.editEx[k]; saveState(); renderWorkout(); showToast('운동 기록이 수정되었습니다.'); }
@@ -2532,12 +2549,18 @@
     }
     function openHistMemo(id, ei) {
       const k = `${id}::${ei}`; delete ui.editEx[k]; ui.editMemo[k] = ui.expHist[id] = true; renderHistory();
-      setTimeout(() => { const inp = $(`memo-only-${id}-${ei}`); inp?.focus(); inp?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+      setTimeout(() => { const inp = $(`memo-only-${id}-${ei}`); inp?.focus(); inp?.setSelectionRange?.(inp.value.length, inp.value.length); inp?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
     }
-    function saveHistMemoOnly(id, ei) {
-      const ex = appState.history.find(h => h.id === id)?.exercises[ei], inp = $(`memo-only-${id}-${ei}`);
+    function syncHistMemoInput(id, ei, val) {
+      const ex = appState.history.find(h => h.id === id)?.exercises[ei];
+      if (ex) { ex.memo = String(val || '').trim(); saveState(); }
+    }
+    function saveHistMemoOnly(id, ei, el) {
+      const k = `${id}::${ei}`;
+      const ex = appState.history.find(h => h.id === id)?.exercises[ei];
+      const inp = el?.closest('.space-y-1\\.5')?.querySelector('textarea') || $(`memo-only-${id}-${ei}`);
       if (ex && inp) { ex.memo = inp.value.trim(); saveState(); }
-      delete ui.editMemo[`${id}::${ei}`]; renderHistory(); showToast('메모가 저장되었습니다.');
+      delete ui.editMemo[k]; renderHistory(); showToast('메모가 저장되었습니다.');
     }
     function updateHistEx(id, ei, key, val) {
       const entry = appState.history.find(h => h.id === id), ex = entry?.exercises[ei]; if (!ex) return;
@@ -2578,7 +2601,7 @@
       for (let d = 1; d <= days; d++) {
         const dt = `${ui.calY}-${String(ui.calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`, has = !!map[dt], sel = ui.calDate === dt;
         const cls = sel ? 'btn-on font-black' : has ? 'bg-emerald-500/15 c-em font-extrabold border-emerald-500/40' : dt === tod ? 'cal-day border-sky-500 font-bold' : 'cal-day';
-        cells += `<button type="button" onclick="ui.calDate='${dt}';renderCalendar()" class="h-11 rounded-xl border text-xs flex flex-col items-center justify-center gap-0.5 active:scale-95 ${cls}"><span>${d}</span><span class="w-1.5 h-1.5 rounded-full ${has ? (sel ? 'bg-white' : 'bg-emerald-400') : ''}"></span></button>`;
+        cells += `<button type="button" onclick="selectCalDate('${dt}')" class="h-11 rounded-xl border text-xs flex flex-col items-center justify-center gap-0.5 active:scale-95 ${cls}"><span>${d}</span><span class="w-1.5 h-1.5 rounded-full ${has ? (sel ? 'bg-white' : 'bg-emerald-400') : ''}"></span></button>`;
       }
       $('historyCalendarWidget').innerHTML = `
         <div class="flex items-center justify-between">
@@ -2589,12 +2612,12 @@
         <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold tx4 pt-1">${DAYS_KR.map((w, i) => `<div class="${i === 0 ? 'c-rose' : i === 6 ? 'c-sky' : ''}">${w}</div>`).join('')}</div>
         <div class="grid grid-cols-7 gap-1">${cells}</div>`;
       const recs = appState.history.filter(h => h.date === ui.calDate);
-      recs.forEach(r => ui.expHist[r.id] = true);
+      recs.forEach(r => { if (ui.expHist[r.id] === undefined) ui.expHist[r.id] = true; });
       $('calendarSelectedDayContainer').innerHTML = recs.length ? recs.map(buildHistoryCard).join('') : `<div class="card border-dashed rounded-2xl p-6 text-center space-y-1"><p class="text-xs font-extrabold tx3">${esc(fmtDate(ui.calDate))}</p><p class="text-xs tx4">이 날짜에는 기록된 운동이 없습니다.</p></div>`;
     }
+    function selectCalDate(dt) { ui.calDate = dt; appState.history.filter(h => h.date === dt).forEach(r => ui.expHist[r.id] = true); renderCalendar(); }
     function moveCalMonth(d) { ui.calM += d; if (ui.calM < 0) { ui.calM = 11; ui.calY--; } else if (ui.calM > 11) { ui.calM = 0; ui.calY++; } renderCalendar(); }
-    function jumpCalToday() { const n = new Date(); ui.calY = n.getFullYear(); ui.calM = n.getMonth(); ui.calDate = todayStr(); renderCalendar(); }
-
+    function jumpCalToday() { const n = new Date(); ui.calY = n.getFullYear(); ui.calM = n.getMonth(); selectCalDate(todayStr()); }
     /* ================= 9. 통계 탭 ================= */
     const showStatHelp = topic => { const d = STAT_HELP_DOCS[topic]; if (d) showModal({ title: d[0], message: d[1], buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }] }); };
 
