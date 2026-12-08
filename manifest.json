@@ -1,0 +1,9 @@
+{
+  "name": "WORKOUT - 개인 헬스 루틴 & 세트 트래커",
+  "short_name": "WORKOUT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait"
+}
