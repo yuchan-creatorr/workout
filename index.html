@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WORKOUT" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>WORKOUT - 개인 헬스 루틴 & 세트 트래커</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -288,10 +289,15 @@
           </div>
         </div>
 
-        <div class="inset rounded-2xl p-4 text-xs tx4 space-y-1.5 leading-relaxed">
+        <div class="inset rounded-2xl p-4 text-xs tx4 space-y-2 leading-relaxed">
           <p class="font-bold tx2">📱 스마트폰에서 앱처럼 사용하는 방법</p>
-          <p>• <strong class="tx3">Android(Chrome):</strong> 우측 상단 ⋮ 메뉴 → <strong class="c-em">홈 화면에 추가</strong> (주소창 없는 단독 앱으로 설치)</p>
+          <p>• <strong class="tx3">Android(Chrome):</strong> 우측 상단 ⋮ 메뉴 → <strong class="c-em">홈 화면에 추가 → 설치</strong> (주소창 없는 단독 앱으로 설치)</p>
           <p>• <strong class="c-amb2">iOS(Safari):</strong> 파일 앱/카카오톡 미리보기 대신 <strong class="c-em">Safari → 공유 → 홈 화면에 추가</strong>를 사용하세요.</p>
+          <div class="pt-1">
+            <button type="button" onclick="downloadAppIcons()" class="w-full min-h-[40px] rounded-xl ctrl text-xs font-extrabold c-sky active:scale-95 transition">
+              🎨 앱 아이콘 PNG 2개 자동 생성 (icon-192 / icon-512)
+            </button>
+          </div>
         </div>
       </section>
     </main>
@@ -476,6 +482,33 @@
       const url = URL.createObjectURL(new Blob([content], { type: mime }));
       const a = Object.assign(document.createElement('a'), { href: url, download: filename });
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    function downloadAppIcons() {
+      [192, 512].forEach((size, idx) => {
+        setTimeout(() => {
+          const cv = Object.assign(document.createElement('canvas'), { width: size, height: size });
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#10b981';
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `900 ${Math.round(size * 0.44)}px Inter, sans-serif`;
+          ctx.fillText('W', size / 2, size * (size === 512 ? 0.45 : 0.51));
+          if (size === 512) {
+            ctx.font = '800 44px Inter, sans-serif';
+            ctx.fillText('WORKOUT', size / 2, size * 0.72);
+          }
+          cv.toBlob(blob => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = Object.assign(document.createElement('a'), { href: url, download: `icon-${size}.png` });
+            document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          }, 'image/png');
+        }, idx * 350);
+      });
+      showToast('icon-192.png, icon-512.png 두 파일이 다운로드됩니다.');
     }
 
     function applyTheme(theme) {
