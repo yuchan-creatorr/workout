@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WORKOUT" />
+  <link rel="manifest" href="./manifest.json" />
   <title>WORKOUT - 개인 헬스 루틴 & 세트 트래커</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --page: #f1f5f9; --app: #ffffff; --glass: rgba(255,255,255,.94); --foot: rgba(255,255,255,.96);
+      --page: #f1f5f9; --app: #ffffff; --glass: rgba(255,255,255,.94); --foot: #ffffff;
       --card: #ffffff; --card-sh: 0 2px 12px rgba(15,23,42,.045);
       --surf: #f1f5f9; --inset: #f8fafc; --ctrl: #e2e8f0; --ctrl-h: #cbd5e1;
       --bd: #e2e8f0; --bd2: #e2e8f0;
@@ -31,7 +33,7 @@
       --pop-sh: 0 10px 28px rgba(15,23,42,.16); --foot-sh: 0 -8px 24px rgba(15,23,42,.06);
     }
     html.dark {
-      --page: #05080f; --app: #090d16; --glass: rgba(9,13,22,.95); --foot: rgba(2,6,23,.95);
+      --page: #05080f; --app: #090d16; --glass: rgba(9,13,22,.95); --foot: #020617;
       --card: #0f172a; --card-sh: 0 4px 16px rgba(0,0,0,.35);
       --surf: #0f172a; --inset: #020617; --ctrl: #1e293b; --ctrl-h: #334155;
       --bd: #1e293b; --bd2: #334155;
@@ -58,6 +60,7 @@
     .app-shell { background: var(--app); border-color: var(--bd); }
     .glass-bar { background: var(--glass); border-color: var(--bd); }
     .foot-bar { background: var(--foot); border-color: var(--bd); box-shadow: var(--foot-sh); }
+    .foot-bar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 64px; background: var(--foot); pointer-events: none; }
     .card { background: var(--card); border: 1px solid var(--bd); box-shadow: var(--card-sh); }
     .card-active { background: var(--card); border: 1px solid var(--bd2); box-shadow: var(--card-sh); }
     .hero-card { background: var(--hero); border: 1px solid var(--bd); box-shadow: var(--hero-sh); }
@@ -287,8 +290,8 @@
 
         <div class="inset rounded-2xl p-4 text-xs tx4 space-y-1.5 leading-relaxed">
           <p class="font-bold tx2">📱 스마트폰에서 앱처럼 사용하는 방법</p>
-          <p>• <strong class="c-amb2">iOS 주의:</strong> 파일 앱/카카오톡 미리보기에서는 스크립트가 차단됩니다. GitHub Pages나 Netlify에 올려 <strong class="c-em">Safari → 공유 → 홈 화면에 추가</strong>를 사용하세요.</p>
-          <p>• <strong class="tx3">Android(Chrome):</strong> 우측 상단 ⋮ 메뉴 → <strong class="c-em">홈 화면에 추가</strong></p>
+          <p>• <strong class="tx3">Android(Chrome):</strong> 우측 상단 ⋮ 메뉴 → <strong class="c-em">홈 화면에 추가</strong> (주소창 없는 단독 앱으로 설치)</p>
+          <p>• <strong class="c-amb2">iOS(Safari):</strong> 파일 앱/카카오톡 미리보기 대신 <strong class="c-em">Safari → 공유 → 홈 화면에 추가</strong>를 사용하세요.</p>
         </div>
       </section>
     </main>
@@ -296,7 +299,7 @@
     <div id="toastContainer" class="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-2 w-full max-w-[440px] px-4"></div>
 
     <!-- 하단 고정 휴식 타이머 바 -->
-    <footer class="foot-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 backdrop-blur-xl border-t px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+    <footer class="foot-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 border-t px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
       <div class="flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2">
           <button type="button" id="timerDisplay" onclick="startEditingTimer()" title="터치하여 휴식 시간(초) 직접 입력"
@@ -437,13 +440,13 @@
       routines: [],
       activeSession: { routineId: 'day-1', routineName: '', exercises: [] },
       history: [],
-      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light' }
+      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0 }
     };
     const ui = {
       weakId: 'upper-chest', expAct: {}, expHist: {}, editHist: {}, editEx: {}, editMemo: {},
       pickerCb: null, histSub: 'list',
       calY: new Date().getFullYear(), calM: new Date().getMonth(), calDate: '',
-      timer: { sec: 90, running: false, id: null }
+      timer: { sec: 90, endAt: 0, running: false, id: null }
     };
 
     const $ = id => document.getElementById(id);
@@ -566,7 +569,13 @@
               Object.assign(e, matchRoutine(e.exercises)); migrated = true;
             }
           });
-          appState.settings = { autoStartTimer: p.settings?.autoStartTimer ?? true, defaultRestSeconds: p.settings?.defaultRestSeconds ?? 90, theme: p.settings?.theme || 'light' };
+          appState.settings = {
+            autoStartTimer: p.settings?.autoStartTimer ?? true,
+            defaultRestSeconds: p.settings?.defaultRestSeconds ?? 90,
+            theme: p.settings?.theme || 'light',
+            timerEndAt: Number(p.settings?.timerEndAt) || 0,
+            timerPausedSec: Number(p.settings?.timerPausedSec) || 0
+          };
           if (p.activeSession?.exercises?.length) {
             appState.activeSession = p.activeSession;
             appState.activeSession.exercises.forEach(ex => { ex.muscleGroup = ex.muscleGroup || inferMuscle(ex.name); normalizeSets(ex, ex.muscleGroup, true); });
@@ -1385,7 +1394,7 @@
       fr.readAsText(file, 'utf-8');
     }
 
-    /* ================= 9. 휴식 타이머 & 알림 ================= */
+    /* ================= 9. 타임스탬프 기반 휴식 타이머 & 알림 ================= */
     const fmtMMSS = sec => `${String(Math.floor(Math.max(0, sec) / 60)).padStart(2,'0')}:${String(Math.max(0, sec) % 60).padStart(2,'0')}`;
     function updateTimerUI() {
       const d = $('timerDisplay'), b = $('timerStartPauseBtn'), run = ui.timer.running;
@@ -1394,27 +1403,69 @@
       b.textContent = run ? '일시정지' : '시작';
       b.className = `min-h-[42px] px-3.5 rounded-xl active:scale-95 font-black text-xs transition shadow-sm ${run ? 'bg-amber-400 hover:bg-amber-300 text-slate-950' : 'btn-em'}`;
     }
+    function persistTimerState() {
+      appState.settings.timerEndAt = ui.timer.running ? ui.timer.endAt : 0;
+      appState.settings.timerPausedSec = !ui.timer.running && ui.timer.sec !== (appState.settings.defaultRestSeconds || 90) ? ui.timer.sec : 0;
+      saveState();
+    }
+    function syncRunningTimer(allowAlarm = true) {
+      if (!ui.timer.running || !ui.timer.endAt) return;
+      const diffMs = ui.timer.endAt - Date.now();
+      if (diffMs <= 0) {
+        clearInterval(ui.timer.id);
+        ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0; ui.timer.sec = 0;
+        persistTimerState();
+        updateTimerUI();
+        if (allowAlarm) triggerTimerAlarmEffects();
+        setTimeout(() => {
+          if (!ui.timer.running && ui.timer.sec === 0) {
+            ui.timer.sec = appState.settings.defaultRestSeconds || 90;
+            updateTimerUI();
+          }
+        }, 1500);
+      } else {
+        const nextSec = Math.ceil(diffMs / 1000);
+        if (ui.timer.sec !== nextSec) {
+          ui.timer.sec = nextSec;
+          updateTimerUI();
+        }
+      }
+    }
     function startEditingTimer() {
-      if (ui.timer.running) { clearInterval(ui.timer.id); ui.timer.running = false; updateTimerUI(); }
+      if (ui.timer.running) { clearInterval(ui.timer.id); ui.timer.running = false; ui.timer.endAt = 0; persistTimerState(); updateTimerUI(); }
       $('timerDisplay').classList.add('hidden'); $('timerEditWrapper').classList.remove('hidden');
       const inp = $('timerInlineInput'); inp.value = ui.timer.sec; inp.focus(); inp.select();
     }
     function finishEditingTimer() {
       const v = parseInt($('timerInlineInput').value, 10);
-      if (v >= 5 && v <= 3599) { ui.timer.sec = appState.settings.defaultRestSeconds = v; saveState(); }
+      if (v >= 5 && v <= 3599) { ui.timer.sec = appState.settings.defaultRestSeconds = v; persistTimerState(); }
       $('timerEditWrapper').classList.add('hidden'); $('timerDisplay').classList.remove('hidden'); updateTimerUI();
     }
-    function startTimer(sec) {
-      clearInterval(ui.timer.id); ui.timer.sec = sec; ui.timer.running = true; updateTimerUI();
-      ui.timer.id = setInterval(() => {
-        if (--ui.timer.sec <= 0) {
-          ui.timer.sec = 0; clearInterval(ui.timer.id); ui.timer.running = false; updateTimerUI(); triggerTimerAlarmEffects();
-          setTimeout(() => { if (!ui.timer.running && ui.timer.sec === 0) { ui.timer.sec = appState.settings.defaultRestSeconds || 90; updateTimerUI(); } }, 1500);
-        } else updateTimerUI();
-      }, 1000);
+    function startTimer(sec, existingEndAt = 0) {
+      clearInterval(ui.timer.id);
+      ui.timer.endAt = existingEndAt > Date.now() ? existingEndAt : (Date.now() + sec * 1000);
+      ui.timer.sec = Math.max(1, Math.ceil((ui.timer.endAt - Date.now()) / 1000));
+      ui.timer.running = true;
+      persistTimerState();
+      updateTimerUI();
+      ui.timer.id = setInterval(() => syncRunningTimer(true), 250);
     }
-    function toggleTimer() { ui.timer.running ? (clearInterval(ui.timer.id), ui.timer.running = false, updateTimerUI()) : startTimer(ui.timer.sec || appState.settings.defaultRestSeconds || 90); }
-    function resetTimer() { clearInterval(ui.timer.id); ui.timer.running = false; ui.timer.sec = appState.settings.defaultRestSeconds || 90; updateTimerUI(); }
+    function toggleTimer() {
+      if (ui.timer.running) {
+        syncRunningTimer(false);
+        if (ui.timer.running) {
+          clearInterval(ui.timer.id); ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0;
+          persistTimerState(); updateTimerUI();
+        }
+      } else {
+        startTimer(ui.timer.sec > 0 ? ui.timer.sec : (appState.settings.defaultRestSeconds || 90));
+      }
+    }
+    function resetTimer() {
+      clearInterval(ui.timer.id); ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0;
+      ui.timer.sec = appState.settings.defaultRestSeconds || 90;
+      persistTimerState(); updateTimerUI();
+    }
     function triggerTimerAlarmEffects() {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1433,13 +1484,24 @@
       showToast('휴식 종료! 다음 세트를 시작하세요.', 'info');
     }
     function toggleAutoStartSetting(on) { appState.settings.autoStartTimer = !!on; saveState(); showToast(on ? '세트 완료 시 타이머 자동 시작 ON' : '타이머 자동 시작 OFF', 'info'); }
-    function updateDefaultRestSetting(v) { const s = parseInt(v, 10) || 90; appState.settings.defaultRestSeconds = s; if (!ui.timer.running) { ui.timer.sec = s; updateTimerUI(); } saveState(); showToast(`기본 휴식 시간이 ${s}초로 설정되었습니다.`, 'info'); }
+    function updateDefaultRestSetting(v) { const s = parseInt(v, 10) || 90; appState.settings.defaultRestSeconds = s; if (!ui.timer.running) { ui.timer.sec = s; persistTimerState(); updateTimerUI(); } else saveState(); showToast(`기본 휴식 시간이 ${s}초로 설정되었습니다.`, 'info'); }
     function syncSettingsUI() {
       applyTheme(appState.settings.theme || 'light');
       $('autoStartTimerToggle').checked = !!appState.settings.autoStartTimer;
       $('defaultRestSelect').value = String(appState.settings.defaultRestSeconds || 90);
-      ui.timer.sec = appState.settings.defaultRestSeconds || 90; updateTimerUI();
+      const savedEnd = Number(appState.settings.timerEndAt) || 0;
+      const savedPaused = Number(appState.settings.timerPausedSec) || 0;
+      if (savedEnd > Date.now()) {
+        startTimer(0, savedEnd);
+      } else {
+        if (savedEnd > 0) { appState.settings.timerEndAt = 0; saveState(); }
+        ui.timer.sec = savedPaused > 0 ? savedPaused : (appState.settings.defaultRestSeconds || 90);
+        updateTimerUI();
+      }
     }
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRunningTimer(true); });
+    window.addEventListener('focus', () => syncRunningTimer(true));
 
     /* ================= 10. 네비게이션 및 초기화 ================= */
     function switchTab(tab) {
