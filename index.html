@@ -1111,7 +1111,7 @@
       settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '' }
     };
     const ui = {
-      weakId: 'upper-chest', expAct: {}, expHist: {}, editDateHist: {}, editEx: {}, editMemo: {},
+      weakId: 'upper-chest', expAct: {}, expHist: {}, editDateHist: {}, editEx: {}, editMemo: {}, editActMemo: {},
       inlineNameEdit: null, lastCompletedSetRef: null, pickerCb: null, histSub: 'list',
       calY: new Date().getFullYear(), calM: new Date().getMonth(), calDate: '',
       inbodyMetric: 'all', inbodyDraft: null, inbodyEditId: null,
@@ -1262,7 +1262,7 @@
           };
           if (p.activeSession?.exercises?.length) {
             appState.activeSession = p.activeSession;
-            appState.activeSession.exercises.forEach(ex => { ex.muscleGroup = ex.muscleGroup || inferMuscle(ex.name); normalizeSets(ex, ex.muscleGroup, true); });
+            appState.activeSession.exercises.forEach(ex => { ex.muscleGroup = ex.muscleGroup || inferMuscle(ex.name); ex.memo = ex.memo || ''; normalizeSets(ex, ex.muscleGroup, true); });
             ui.expAct = {};
             if (migrated) saveState();
             return;
@@ -1518,10 +1518,10 @@
         routineId: r.id, routineName: r.name,
         exercises: (r.exercises || []).map(ex => {
           const g = ex.muscleGroup || inferMuscle(ex.name);
-          return { id: uid('act-ex'), name: ex.name, muscleGroup: g, sets: buildSets(ex.name, g, getLastRecord(ex.name), true) };
+          return { id: uid('act-ex'), name: ex.name, muscleGroup: g, memo: '', sets: buildSets(ex.name, g, getLastRecord(ex.name), true) };
         })
       };
-      ui.expAct = {}; ui.inlineNameEdit = null; ui.lastCompletedSetRef = null;
+      ui.expAct = {}; ui.editActMemo = {}; ui.inlineNameEdit = null; ui.lastCompletedSetRef = null;
       saveState();
     }
 
@@ -1601,6 +1601,7 @@
                     ? `<div onclick="event.stopPropagation()" class="flex items-center gap-1.5"><span data-anum="1" class="text-xs font-black ${allDone ? 'c-em' : 'tx4'} shrink-0">${allDone ? '✓' : `${ei+1}.`}</span>${inlineNameInputHtml(ex.name, 'inset', 'min-h-[34px] text-sm')}</div>`
                     : `<div class="flex items-center gap-1.5"><span data-anum="1" class="text-xs font-black ${allDone ? 'c-em' : 'tx4'} shrink-0">${allDone ? '✓' : `${ei+1}.`}</span><h3 ${lpAttrs('active', ei)} class="text-sm font-extrabold ${allDone ? 'c-em2' : 'tx'} truncate">${esc(ex.name)}</h3><button type="button" onclick="openMusclePicker(event,'active',${ei})" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded inset ${cardio ? 'c-sky' : 'tx4'} shrink-0 active:scale-95">${esc(g)} ▾</button></div>`}
                   <p class="text-[11px] tx4 mt-0.5 truncate pl-4">${esc(sum)}</p>
+                  ${ex.memo ? `<p class="text-[11px] c-amb2 mt-0.5 truncate pl-4">📝 ${esc(ex.memo)}</p>` : ''}
                 </div>
                 <div class="flex items-center gap-1 shrink-0"><span class="text-[11px] font-extrabold px-2 py-1 rounded-lg border ${cntCls}">${cntTxt}</span>${delBtn}${dragBtn}</div>
               </div>
@@ -1612,6 +1613,20 @@
           ? `<span class="c-sky font-bold">마지막: ${esc(relDay(prev.date))}</span> <span class="tx4">|</span> <span class="tx4">직전: ${esc(prev.sets.map(s => cardio ? fmtCardio(s) : `${s.weight}kg×${s.reps}`).join(', '))}</span>`
           : `<span class="tx4">직전 기록 없음 (첫 수행)</span>`;
         const curUnit = cardio ? (ex.sets[0]?.intensityUnit || cardioSpec(ex.name).intensityUnit) : '';
+        const memoBlockHtml = ui.editActMemo[ex.id]
+          ? `<div class="pt-1 space-y-1.5">
+              <label class="block text-[10px] font-bold c-amb2">실시간 운동 메모</label>
+              <textarea id="act-memo-${esc(ex.id)}" rows="2" placeholder="자극 포인트, 머신 세팅, 컨디션·통증 등 메모 입력"
+                oninput="syncActiveMemoInput(${ei},this.value)"
+                onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();closeActiveMemo('${sid}');}"
+                class="w-full p-2.5 rounded-xl inset border border-amber-500/60 text-xs tx2 leading-relaxed focus:outline-none select-text">${esc(ex.memo || '')}</textarea>
+              <div class="flex justify-end">
+                <button type="button" onclick="closeActiveMemo('${sid}')" class="min-h-[32px] px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black">완료</button>
+              </div>
+            </div>`
+          : ex.memo
+            ? `<button type="button" onclick="openActiveMemo('${sid}')" class="w-full px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/30 text-left flex items-start justify-between gap-2 transition"><span class="text-[11px] c-amb2 leading-relaxed">📝 ${esc(ex.memo)}</span><span class="text-[10px] font-bold c-amb shrink-0">메모 수정</span></button>`
+            : `<button type="button" onclick="openActiveMemo('${sid}')" class="text-[11px] font-bold tx4 hover:text-amber-500 py-0.5">+ 메모 추가</button>`;
 
         return `
           <div data-arow="1" class="card-active rounded-2xl p-3 sm:p-3.5 space-y-2.5">
@@ -1634,8 +1649,29 @@
                 <button type="button" onclick="toggleSetCompleted(${ei},${si})" aria-label="완료 체크" class="min-h-[36px] min-w-[34px] sm:min-w-[38px] rounded-lg border-2 flex items-center justify-center active:scale-90 shrink-0 ${s.completed ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-sm' : 'surf tx4'}">✓</button>
                 <button type="button" onclick="removeActiveSet(${ei},${si})" aria-label="삭제" class="min-h-[36px] min-w-[20px] tx4 hover:text-rose-500 text-xs font-bold shrink-0">✕</button>
               </div>`).join('')}</div>
+            ${memoBlockHtml}
           </div>`;
       }).join('');
+    }
+
+    function openActiveMemo(id) {
+      ui.expAct[id] = true;
+      ui.editActMemo[id] = true;
+      renderCards();
+      setTimeout(() => {
+        const inp = $(`act-memo-${id}`);
+        inp?.focus();
+        inp?.setSelectionRange?.(inp.value.length, inp.value.length);
+      }, 40);
+    }
+    function syncActiveMemoInput(ei, val) {
+      const ex = appState.activeSession.exercises[ei];
+      if (ex) { ex.memo = String(val || ''); saveState(); }
+    }
+    function closeActiveMemo(id) {
+      delete ui.editActMemo[id];
+      renderCards();
+      showToast('운동 메모가 저장되었습니다.', 'info');
     }
 
     const startActiveDrag = (ev, ei) => startListDrag(ev, { list: appState.activeSession?.exercises, idx: ei, rowAttr: 'data-arow', numAttr: 'data-anum', dotNum: true, toastMsg: '오늘 운동 수행 순서가 변경되었습니다.', onRender: renderCards });
@@ -1672,7 +1708,7 @@
       const ex = appState.activeSession.exercises[ei]; if (!ex) return;
       confirmAction('종목 삭제 확인', `'${ex.name}' 종목을 오늘 운동에서 삭제하시겠습니까?`, '삭제', 'bg-rose-500 text-white font-extrabold', () => {
         const [rm] = appState.activeSession.exercises.splice(ei, 1);
-        if (rm) delete ui.expAct[rm.id];
+        if (rm) { delete ui.expAct[rm.id]; delete ui.editActMemo[rm.id]; }
         saveState(); updateSummary(); renderCards(); showToast(`'${ex.name}' 종목이 삭제되었습니다.`, 'info');
       });
     }
@@ -1682,7 +1718,7 @@
         showInput: true, placeholder: '예: 런닝머신, 케이블 크로스오버', showMuscle: true, defMuscle: '가슴',
         buttons: [{ text: '취소' }, { text: '추가', cls: 'btn-em font-extrabold', onClick: (v, m) => {
           const name = String(v || '').trim(); if (!name) return showToast('운동 이름을 입력해 주세요.', 'error');
-          const g = m || inferMuscle(name), ex = { id: uid('act-ex'), name, muscleGroup: g, sets: buildSets(name, g, getLastRecord(name), true) };
+          const g = m || inferMuscle(name), ex = { id: uid('act-ex'), name, muscleGroup: g, memo: '', sets: buildSets(name, g, getLastRecord(name), true) };
           appState.activeSession.exercises.push(ex); ui.expAct[ex.id] = true; saveState(); renderWorkout(); showToast(`'${name}' 종목이 추가되었습니다.`);
         } }]
       });
@@ -1702,7 +1738,7 @@
           : done.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0 }));
         mSets[g] = (mSets[g] || 0) + sets.length;
         if (g === '유산소') cMins += cardioMins(sets);
-        exs.push({ name: ex.name, muscleGroup: g, sets, memo: '' });
+        exs.push({ name: ex.name, muscleGroup: g, sets, memo: String(ex.memo || '').trim() });
       });
       if (!exs.length) return showToast('완료 체크(✓)된 세트가 없습니다.', 'error');
 
