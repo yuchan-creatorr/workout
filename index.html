@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="light">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -45,7 +45,6 @@
       --em-btn-tx: #020617; --on-tx: #020617; --on-bd: #34d399;
       --off-bg: #0f172a; --off-tx: #e2e8f0; --off-bd: #334155; --off-h: #1e293b;
       --cal-bg: rgba(2,6,23,.6); --cal-tx: #cbd5e1; --cal-bd: #1e293b; --cal-h: #0f172a;
-      --knob: #cbd5e1; --knob-on: #020617;
       --pop-sh: 0 14px 32px rgba(0,0,0,.55); --foot-sh: 0 -10px 30px rgba(0,0,0,.7);
     }
     * { font-family: 'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -235,7 +234,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping shrink-0"></span>
-              <span id="inbodyProgressStepBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 c-em border border-emerald-500/30 shrink-0">1/5 단계</span>
+              <span id="inbodyProgressStepBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 c-em border border-emerald-500/30 shrink-0">1/2 단계</span>
               <span id="inbodyProgressTitle" class="text-xs font-extrabold tx truncate">이미지 불러오는 중...</span>
             </div>
             <span id="inbodyProgressPct" class="text-sm font-black font-mono c-em shrink-0">0%</span>
@@ -309,11 +308,11 @@
 
           <div class="card rounded-2xl p-4 space-y-2.5">
             <div>
-              <h3 class="text-sm font-extrabold tx">인바디 AI 정밀 분석 키 (선택사항)</h3>
-              <p class="text-xs tx4 mt-0.5">Gemini API 키를 입력하면 인바디 결과지 사진의 모든 수치와 하단 신체변화 그래프까지 한 번에 자동 추출합니다.</p>
+              <h3 class="text-sm font-extrabold tx">인바디 사진 판독용 Gemini API 키</h3>
+              <p class="text-xs tx4 mt-0.5">인바디 결과지 사진을 AI로 읽으려면 필요합니다. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="c-sky underline">Google AI Studio</a>에서 무료로 발급받아 한 번만 입력하세요. 키는 이 기기에만 저장되며 백업 파일에는 포함되지 않습니다.</p>
             </div>
             <div class="flex gap-2">
-              <input type="password" id="geminiApiKeyInput" placeholder="AIza... (미입력 시 기본 내장 OCR 사용)" class="flex-1 min-h-[42px] px-3 rounded-xl inset text-xs tx2 focus:outline-none focus:border-emerald-500 select-text" />
+              <input type="password" id="geminiApiKeyInput" placeholder="AIza..." class="flex-1 min-h-[42px] px-3 rounded-xl inset text-xs tx2 focus:outline-none focus:border-emerald-500 select-text" />
               <button type="button" onclick="saveGeminiApiKey()" class="min-h-[42px] px-3.5 rounded-xl btn-em text-xs font-extrabold shrink-0">저장</button>
             </div>
           </div>
@@ -624,6 +623,7 @@
       ['2026-09-28','Day 1 (가슴 / 삼두)',{등:1,어깨:1,하체:1},[['랫풀다운','등',[[45,10]]],['밀리테리 프레스','어깨',[[20,10]],'빈봉 10번도 어렵네'],['스쿼트','하체',[[0,10]]]]]
     ];
 
+    const DEFAULT_SETTINGS = { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmBanner: true, alarmVibrate: true, defaultSeededV2: true };
     const DEFAULT_BACKUP_DATA = {
       routines: SEED_ROUTINES.map(([id, name, exs]) => ({ id, name, exercises: exs.map(([eid, ename, muscleGroup]) => ({ id: eid, name: ename, muscleGroup })) })),
       activeSession: {
@@ -644,7 +644,7 @@
         { id: 'ib-1796744196888-f5k1f', date: '2023-11-09', weight: 61.8, smm: 31.8, bfm: 5.7, pbf: 9.3, bmi: 21.4, bmr: 1581, score: 80 },
         { id: 'ib-1796748346808-kuug8', date: '2023-11-02', weight: 60.8, smm: 30.8, pbf: 11, bfm: 6.7, bmi: 21, bmr: 1539, score: 77 }
       ],
-      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmBanner: true, alarmVibrate: true, defaultSeededV2: true }
+      settings: DEFAULT_SETTINGS
     };
     const DEFAULT_ROUTINES = DEFAULT_BACKUP_DATA.routines;
 
@@ -678,7 +678,7 @@
       activeSession: { routineId: 'day-1', routineName: '', exercises: [] },
       history: [],
       inbody: [],
-      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmBanner: true, alarmVibrate: true }
+      settings: { ...DEFAULT_SETTINGS }
     };
     const ui = {
       weakId: 'upper-chest', expAct: {}, expHist: {}, editDateHist: {}, editEx: {}, editMemo: {}, editActMemo: {},
@@ -723,7 +723,6 @@
     function applyTheme(theme) {
       const dark = theme === 'dark';
       document.documentElement.classList.toggle('dark', dark);
-      document.documentElement.classList.toggle('light', !dark);
       $('metaThemeColor')?.setAttribute('content', dark ? '#090d16' : '#ffffff');
       setChoice($('theme-btn-light'), !dark); setChoice($('theme-btn-dark'), dark);
     }
@@ -826,15 +825,10 @@
             }
           });
           appState.settings = {
-            autoStartTimer: p.settings?.autoStartTimer ?? true,
-            defaultRestSeconds: p.settings?.defaultRestSeconds ?? 90,
+            ...DEFAULT_SETTINGS, ...p.settings,
             theme: p.settings?.theme || 'light',
             timerEndAt: Number(p.settings?.timerEndAt) || 0,
-            timerPausedSec: Number(p.settings?.timerPausedSec) || 0,
-            geminiApiKey: p.settings?.geminiApiKey || '',
-            alarmBanner: p.settings?.alarmBanner ?? true,
-            alarmVibrate: p.settings?.alarmVibrate ?? true,
-            defaultSeededV2: p.settings?.defaultSeededV2 ?? true
+            timerPausedSec: Number(p.settings?.timerPausedSec) || 0
           };
           if (p.activeSession?.exercises?.length) {
             appState.activeSession = p.activeSession;
@@ -1677,232 +1671,71 @@
       saveState(); toggleModal('inbodyReviewModal', false); renderInbody(); showToast(`${merged.length}건의 인바디 기록이 저장되었습니다!`);
     }
 
-    // 정밀 인바디 판독 엔진 (QR 스캔 + 측정값 열 단독 크롭 + 다중 구역 합의 + 물리 수식 교차 검증)
-    const _extScripts = {};
-    function loadExtScript(src) {
-      if (_extScripts[src]) return _extScripts[src];
-      _extScripts[src] = new Promise((res, rej) => {
-        const s = Object.assign(document.createElement('script'), { src, onload: res, onerror: () => { delete _extScripts[src]; rej(new Error('Script load failed')); } });
-        document.head.appendChild(s);
-      });
-      return _extScripts[src];
-    }
+    // ===== 인바디 결과지 사진 판독 (Gemini Vision · 구조화 JSON 출력) =====
+    const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+    const INBODY_PROMPT = `너는 InBody(인바디) 결과지 사진을 읽는 판독기다. 사진에서 "이번에 측정한 현재 값"만 추출해 JSON으로 답해라.
+규칙:
+- 사진 하단의 "체성분 변화/신체변화" 그래프나 과거 측정 이력 값은 무시한다. 정상범위 막대(예: 55.0~74.4)의 숫자도 값이 아니다.
+- date: 검사일시(YYYY-MM-DD). height: 신장(cm).
+- weight 체중(kg), smm 골격근량(kg), bfm 체지방량(kg), pbf 체지방률(%), bmi BMI, bmr 기초대사량(kcal), score 인바디점수(점, "/100" 앞 숫자), ffm 제지방량(kg), tbw 체수분(L), pro 단백질(kg), minl 무기질(kg).
+- 글자가 가려지거나 흐려서 확신할 수 없는 항목은 추측하지 말고 null로 둔다. 숫자는 소수점까지 보이는 그대로 적는다.`;
+    const INBODY_SCHEMA = {
+      type: 'OBJECT',
+      properties: Object.fromEntries(['date', 'height', 'weight', 'smm', 'bfm', 'pbf', 'bmi', 'bmr', 'score', 'ffm', 'tbw', 'pro', 'minl']
+        .map(k => [k, { type: k === 'date' ? 'STRING' : 'NUMBER', nullable: true }]))
+    };
 
-    function loadImageElement(dataUrl) {
-      return new Promise((res, rej) => {
-        const img = new Image();
-        img.onload = () => res(img);
-        img.onerror = rej;
-        img.src = dataUrl;
-      });
-    }
-
-    function parseInbodyQrPayload(raw) {
-      const txt = String(raw || '').trim();
-      if (!txt) return null;
-      const out = { date: todayStr(), weight: '', smm: '', bfm: '', pbf: '', bmi: '', bmr: '', score: '' };
+    // 큰 사진은 긴 변 1600px JPEG로 줄여 업로드 시간과 한도 소모를 줄이고, 판독에는 충분한 해상도를 유지
+    async function fileToJpegBase64(file, maxSide = 1600) {
+      const url = URL.createObjectURL(file);
       try {
-        if (/^https?:\/\//i.test(txt)) {
-          const u = new URL(txt);
-          const getP = (...keys) => keys.map(k => u.searchParams.get(k) || u.searchParams.get(k.toUpperCase())).find(v => v !== null && v !== '');
-          const w = parseFloat(getP('wt', 'weight', 'w')), s = parseFloat(getP('smm', 'slm', 'muscle')), f = parseFloat(getP('bfm', 'fat', 'fatmass'));
-          const p = parseFloat(getP('pbf', 'fatp', 'bodyfat')), b = parseFloat(getP('bmi')), r = parseInt(getP('bmr'), 10), sc = parseInt(getP('score', 'inbodyscore'), 10);
-          const dt = getP('date', 'examdate', 'testdate');
-          if (!isNaN(w)) out.weight = w; if (!isNaN(s)) out.smm = s; if (!isNaN(f)) out.bfm = f;
-          if (!isNaN(p)) out.pbf = p; if (!isNaN(b)) out.bmi = b; if (!isNaN(r)) out.bmr = r; if (!isNaN(sc)) out.score = sc;
-          if (dt) { const m = dt.match(/(20\d{2})[.\-/]?(\d{2})[.\-/]?(\d{2})/); if (m) out.date = `${m[1]}-${m[2]}-${m[3]}`; }
-        } else if (txt.startsWith('{')) {
-          const j = JSON.parse(txt);
-          if (j.weight || j.wt) out.weight = parseFloat(j.weight || j.wt) || '';
-          if (j.smm) out.smm = parseFloat(j.smm) || '';
-          if (j.bfm) out.bfm = parseFloat(j.bfm) || '';
-          if (j.pbf) out.pbf = parseFloat(j.pbf) || '';
-          if (j.bmi) out.bmi = parseFloat(j.bmi) || '';
-          if (j.bmr) out.bmr = parseInt(j.bmr, 10) || '';
-          if (j.score) out.score = parseInt(j.score, 10) || '';
-        }
-      } catch {}
-      return out.weight && (out.smm || out.pbf) ? [out] : null;
+        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('이미지를 열 수 없습니다.')); i.src = url; });
+        const k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        const cv = Object.assign(document.createElement('canvas'), { width: Math.round(img.naturalWidth * k), height: Math.round(img.naturalHeight * k) });
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        return cv.toDataURL('image/jpeg', 0.9).split(',')[1];
+      } finally { URL.revokeObjectURL(url); }
     }
 
-    async function scanInbodyQrCode(img) {
-      try {
-        if (!window.jsQR) await loadExtScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
-        if (!window.jsQR) return null;
-        const rois = [{ x: 0, y: 0, w: 1, h: 1 }, { x: 0.65, y: 0, w: 0.35, h: 0.35 }, { x: 0.65, y: 0.65, w: 0.35, h: 0.35 }];
-        const cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
-        for (const r of rois) {
-          const sx = Math.round(img.width * r.x), sy = Math.round(img.height * r.y);
-          const sw = Math.max(1, Math.round(img.width * r.w)), sh = Math.max(1, Math.round(img.height * r.h));
-          const scale = Math.min(2, 1200 / Math.max(sw, sh));
-          cv.width = Math.round(sw * scale); cv.height = Math.round(sh * scale);
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
-          const imgData = ctx.getImageData(0, 0, cv.width, cv.height);
-          const code = window.jsQR(imgData.data, cv.width, cv.height, { inversionAttempts: 'attemptBoth' });
-          if (code?.data) { const parsed = parseInbodyQrPayload(code.data); if (parsed) return parsed; }
-        }
-      } catch {}
-      return null;
+    async function callGemini(apiKey, b64) {
+      let lastErr;
+      for (const model of GEMINI_MODELS) {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: INBODY_PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: b64 } }] }],
+            generationConfig: { temperature: 0, responseMimeType: 'application/json', responseSchema: INBODY_SCHEMA }
+          })
+        });
+        if (resp.ok) return JSON.parse((await resp.json()).candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+        const msg = (await resp.json().catch(() => ({})))?.error?.message || `HTTP ${resp.status}`;
+        lastErr = new Error(resp.status === 400 || resp.status === 403 ? `API 키를 확인해 주세요. (${msg})` : msg);
+        if (![429, 500, 503].includes(resp.status)) throw lastErr; // 한도·서버 과부하일 때만 다음 모델로 재시도
+      }
+      throw lastErr;
     }
 
-    // 캔버스 전처리: 넓은 구역 크롭 + 2.2배 고해상도 확대 + 분위수 명암 대비 극대화
-    function renderPreprocessedRoi(img, roi, targetW = 1100) {
-      const sx = Math.round(img.width * roi.x);
-      const sy = Math.round(img.height * roi.y);
-      const sw = Math.max(2, Math.round(img.width * roi.w));
-      const sh = Math.max(2, Math.round(img.height * roi.h));
-      const scale = Math.max(1.8, Math.min(3.5, targetW / sw));
-      const pad = 20, cw = Math.round(sw * scale), ch = Math.round(sh * scale);
-      const cv = Object.assign(document.createElement('canvas'), { width: cw + pad * 2, height: ch + pad * 2 });
-      const ctx = cv.getContext('2d', { willReadFrequently: true });
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, cv.width, cv.height);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, sx, sy, sw, sh, pad, pad, cw, ch);
-
-      const id = ctx.getImageData(pad, pad, cw, ch), d = id.data;
-      const hist = new Uint32Array(256), gray = new Uint8Array(cw * ch);
-      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        const lum = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
-        gray[p] = lum; hist[lum]++;
-      }
-      const total = cw * ch;
-      let low = 0, high = 255, acc = 0;
-      for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= total * 0.015) { low = i; break; } }
-      acc = 0;
-      for (let i = 255; i >= 0; i--) { acc += hist[i]; if (acc >= total * 0.06) { high = i; break; } }
-      const span = Math.max(40, high - low);
-      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        let v = ((gray[p] - low) * 255) / span;
-        v = v < 120 ? v * 0.25 : v > 185 ? 255 : 30 + ((v - 120) / 65) * 225;
-        const c = Math.max(0, Math.min(255, Math.round(v)));
-        d[i] = d[i + 1] = d[i + 2] = c;
-      }
-      ctx.putImageData(id, pad, pad);
-      return cv;
-    }
-
-    // OCR 줄 좌표/텍스트에서 항목 라벨 오른쪽의 측정값 추출 (괄호 표준범위 배제)
-    function extractMetricFromOcrLines(lines, labelRe, min, max, isInt = false) {
-      for (let i = 0; i < (lines || []).length; i++) {
-        const line = lines[i], rawTxt = String(line?.text || '');
-        if (!labelRe.test(rawTxt)) continue;
-        const m = rawTxt.match(labelRe);
-        let tail = rawTxt.slice((m?.index || 0) + (m?.[0]?.length || 0));
-        tail = tail.replace(/\([^)]*\)/g, ' ').replace(/\d+(?:\.\d+)?\s*[~∼\-–]\s*\d+(?:\.\d+)?/g, ' ');
-        const nums = [...tail.matchAll(/(\d+(?:[.,]\d+)?)/g)].map(x => parseFloat(x[1].replace(',', '.')));
-        for (const n of nums) {
-          let v = n;
-          if (!isInt && v > max && v / 10 >= min && v / 10 <= max) v = Math.round((v / 10) * 10) / 10;
-          if (v >= min && v <= max) {
-            const val = isInt ? Math.round(v) : Math.round(v * 10) / 10;
-            const conf = Number(line?.confidence) || 75;
-            return { val, conf, ok: conf >= 72 && val === n };
-          }
-        }
-      }
-      return { val: 0, conf: 0, ok: false };
-    }
-
-    // 물리 · 생리학 공식 교차 검증 및 허용범위 자동 보정 (보정된 항목은 빨간색 확인 필요 표시)
-    function crossValidateInbody(cand, heightCm, uncertainSet) {
-      let { weight, smm, bfm, pbf, bmi, bmr, score, tbw, pro, minl, ffm } = cand;
-      const round1 = v => Math.round(v * 10) / 10;
-      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-
-      // 1. 체수분 + 단백질 + 무기질 + 체지방량 합산 공식으로 체중 검증 및 보정
-      if (tbw && pro && minl && bfm) {
-        const sum4 = round1(tbw + pro + minl + bfm);
-        if (!weight || weight < 35 || weight > 170 || Math.abs(sum4 - weight) > 0.8) {
-          if (sum4 >= 35 && sum4 <= 170) { weight = sum4; uncertainSet.add('weight'); }
-        }
-      }
-      if (weight && (weight < 35 || weight > 170)) {
-        if (weight > 170 && weight / 10 >= 35 && weight / 10 <= 170) weight = round1(weight / 10);
-        else weight = clamp(round1(weight), 35, 170);
-        uncertainSet.add('weight');
-      }
-
-      // 2. 체중 · 체지방량 · 체지방률 삼각 공식 보정 (bfm ≈ weight × pbf / 100)
-      if (weight && pbf && !bfm) {
-        bfm = round1(clamp(weight * (pbf / 100), 2, 90));
-        uncertainSet.add('bfm');
-      } else if (weight && bfm && !pbf) {
-        pbf = round1(clamp((bfm / weight) * 100, 3, 60));
-        uncertainSet.add('pbf');
-      } else if (weight && pbf && bfm) {
-        const calcBfm = round1(weight * (pbf / 100));
-        const calcPbf = round1((bfm / weight) * 100);
-        if (Math.abs(calcBfm - bfm) > 1.2) {
-          if (!uncertainSet.has('pbf') && uncertainSet.has('bfm') && calcBfm >= 2 && calcBfm <= 90) {
-            bfm = calcBfm;
-          } else if (!uncertainSet.has('bfm') && uncertainSet.has('pbf') && calcPbf >= 3 && calcPbf <= 60) {
-            pbf = calcPbf;
-          } else if (calcBfm >= 2 && calcBfm <= 90) {
-            bfm = calcBfm;
-          }
-          uncertainSet.add('bfm');
-          uncertainSet.add('pbf');
-        }
-      }
-
-      // 3. 골격근량 허용범위(체중의 30%~62%, 일반적으로 약 45~52%) 검증 및 보정
-      if (weight && smm) {
-        const minSmm = round1(weight * 0.30), maxSmm = round1(weight * 0.62);
-        if (smm < minSmm || smm > maxSmm) {
-          const estFromFfm = (ffm || (bfm ? weight - bfm : 0)) * 0.56;
-          smm = round1(clamp(estFromFfm >= minSmm && estFromFfm <= maxSmm ? estFromFfm : weight * 0.46, minSmm, maxSmm));
-          uncertainSet.add('smm');
-        }
-      }
-
-      // 4. 기초대사량 (Katch-McArdle 공식: 370 + 21.6 × 제지방량) 검증 및 보정
-      const calcFfm = ffm || (weight && bfm ? weight - bfm : 0);
-      if (calcFfm > 20) {
-        const expectedBmr = Math.round(clamp(370 + 21.6 * calcFfm, 900, 3500));
-        if (!bmr || bmr < 900 || bmr > 3500 || Math.abs(bmr - expectedBmr) > 180) {
-          bmr = expectedBmr;
-          uncertainSet.add('bmr');
-        }
-      } else if (bmr && (bmr < 900 || bmr > 3500)) {
-        bmr = Math.round(clamp(bmr, 900, 3500));
-        uncertainSet.add('bmr');
-      }
-
-      // 5. BMI 공식 (체중 ÷ 신장(m)²) 검증 및 보정
-      if (weight && heightCm >= 120 && heightCm <= 220) {
-        const expectedBmi = round1(clamp(weight / Math.pow(heightCm / 100, 2), 13, 45));
-        if (!bmi || bmi < 13 || bmi > 45 || Math.abs(bmi - expectedBmi) > 1.0) {
-          bmi = expectedBmi;
-          uncertainSet.add('bmi');
-        }
-      } else if (bmi && (bmi < 13 || bmi > 45)) {
-        bmi = round1(clamp(bmi, 13, 45));
-        uncertainSet.add('bmi');
-      }
-
-      // 6. 인바디 점수(30~150점 초과 시 이상 판정 및 체성분 기반 점수 추정 보정)
-      if (!score || score < 30 || score > 150) {
-        if (score > 150 && Math.floor(score / 10) >= 30 && Math.floor(score / 10) <= 130) {
-          score = Math.floor(score / 10);
-        } else if (weight && smm && pbf) {
-          const smmRatio = (smm / weight) * 100;
-          score = Math.round(clamp(75 + (smmRatio - 45) * 1.4 - (pbf - 15) * 0.7, 45, 115));
-        } else if (score) {
-          score = Math.round(clamp(score, 30, 150));
-        }
-        if (score) uncertainSet.add('score');
-      }
-
-      return { ...cand, weight, smm, bfm, pbf, bmi, bmr, score, _uncertain: [...uncertainSet] };
+    // AI가 읽은 값은 덮어쓰지 않고, 서로 안 맞는 항목만 "확인 필요"로 표시한다
+    function flagInbody(r) {
+      const bad = new Set(), out = (k, lo, hi) => { if (r[k] != null && (r[k] < lo || r[k] > hi)) bad.add(k); };
+      out('weight', 30, 200); out('smm', 10, 80); out('bfm', 1, 90); out('pbf', 2, 65); out('bmi', 12, 50); out('bmr', 800, 3500); out('score', 30, 150);
+      const { weight: w, smm, bfm, pbf, bmi, bmr, ffm, tbw, pro, minl, height: h } = r;
+      if (w && smm && smm / w > 0.62) bad.add('smm');
+      if (w && pbf && bfm && Math.abs(w * pbf / 100 - bfm) > 1.2) { bad.add('bfm'); bad.add('pbf'); }
+      if (w && tbw && pro && minl && bfm && Math.abs(tbw + pro + minl + bfm - w) > 1.5) bad.add('weight');
+      if (w && h > 120 && bmi && Math.abs(w / (h / 100) ** 2 - bmi) > 1.2) bad.add('bmi');
+      const lean = ffm || (w && bfm ? w - bfm : 0);
+      if (lean && bmr && Math.abs(370 + 21.6 * lean - bmr) > 250) bad.add('bmr');
+      ['weight', 'smm', 'pbf'].forEach(k => { if (r[k] == null) bad.add(k); });
+      if (!/^20\d{2}-\d{2}-\d{2}$/.test(r.date || '')) bad.add('date');
+      return [...bad];
     }
 
     function setInbodyProgress(active, pct = 0, stepBadge = '', title = '', desc = '') {
       const card = $('inbodyProgressCard'), lbl = $('inbodyUploadLabel'), inp = $('inbodyFileInput');
       if (!card) return;
       card.classList.toggle('hidden', !active);
-      if (lbl) lbl.classList.toggle('opacity-50', active);
+      lbl?.classList.toggle('opacity-50', active);
       if (inp) inp.disabled = !!active;
       if (!active) return;
       const clamped = Math.max(0, Math.min(100, Math.round(pct)));
@@ -1916,129 +1749,27 @@
     async function handleInbodyPhotoUpload(ev) {
       const file = ev.target.files?.[0]; if (!file) return;
       ev.target.value = '';
-      setInbodyProgress(true, 10, '1/5 단계', '이미지 파일 불러오는 중...', '선택한 인바디 결과지 사진을 읽고 해상도를 확인하고 있습니다.');
+      const apiKey = (appState.settings.geminiApiKey || '').trim();
+      if (!apiKey) {
+        return confirmAction('AI 판독 키가 필요해요',
+          '사진 판독은 Gemini AI(무료)로 합니다. 설정에서 Gemini API 키를 한 번만 입력하면 됩니다. (키는 이 기기에만 저장됩니다)',
+          '설정으로 이동', 'btn-em', () => switchTab('settings'));
+      }
       try {
-        const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
-        const apiKey = (appState.settings.geminiApiKey || '').trim();
-        if (apiKey) {
-          setInbodyProgress(true, 45, '2/3 단계', 'Gemini Vision AI 정밀 분석 중...', '결과지 체성분 수치를 AI로 추출하고 있습니다.');
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [
-              { text: '이 인바디(InBody) 결과지 이미지에서 검사일시와 현재 측정된 체성분 수치를 추출해서 JSON 객체로만 응답해줘. 형식: {"date":"YYYY-MM-DD","weight":61.3,"smm":30.5,"bfm":7.5,"pbf":12.2,"bmi":21.2,"bmr":1533,"score":78}.' },
-              { inline_data: { mime_type: file.type || 'image/jpeg', data: dataUrl.split(',')[1] } }
-            ] }] })
-          });
-          const m = (await resp.json())?.candidates?.[0]?.content?.parts?.[0]?.text?.match(/\{[\s\S]*\}/);
-          if (m) {
-            const obj = JSON.parse(m[0]);
-            if (obj && obj.weight) {
-              setInbodyProgress(true, 100, '3/3 단계', 'AI 정밀 판독 완료!', '추출된 수치를 확인 창에 표시합니다.');
-              await new Promise(r => setTimeout(r, 250));
-              setInbodyProgress(false);
-              ui.inbodyEditId = null;
-              return openInbodyReviewModal([obj], 'Gemini Vision AI 정밀 판독 결과', false, true);
-            }
-          }
-        }
-
-        const img = await loadImageElement(dataUrl);
-
-        setInbodyProgress(true, 22, '2/5 단계', 'QR코드 및 구역 분할 중...', 'QR코드 유무를 확인하고 상단·좌측·우측 분석 표를 분리합니다.');
-        const qrRecords = await scanInbodyQrCode(img);
-        if (qrRecords) {
-          setInbodyProgress(true, 100, '완료', 'QR코드 즉시 판독 완료!', '오차 없는 QR 내장 데이터를 불러왔습니다.');
-          await new Promise(r => setTimeout(r, 300));
-          setInbodyProgress(false);
-          ui.inbodyEditId = null;
-          return openInbodyReviewModal(qrRecords, 'QR코드 즉시 스캔 (100% 정확도)', false, true);
-        }
-
-        // 하단 신체변화 영역(y > 0.56)을 제외한 3개 핵심 구역만 고해상도로 전처리
-        const cvTop = renderPreprocessedRoi(img, { x: 0.0, y: 0.02, w: 1.0, h: 0.13 }, 1200);
-        const cvLeft = renderPreprocessedRoi(img, { x: 0.01, y: 0.10, w: 0.63, h: 0.45 }, 1150);
-        const cvRight = renderPreprocessedRoi(img, { x: 0.59, y: 0.10, w: 0.40, h: 0.47 }, 950);
-
-        setInbodyProgress(true, 40, '3/5 단계', '한글·영문 OCR 엔진 로딩 중...', '항목명(체중·골격근량·체지방률 등)과 수치를 함께 읽을 준비를 합니다.');
-        if (!window.Tesseract) await loadExtScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
-
-        let worker = null;
-        try {
-          worker = await window.Tesseract.createWorker('kor+eng');
-          await worker.setParameters({ tessedit_pageseg_mode: '6' });
-
-          setInbodyProgress(true, 55, '4/5 단계', '상단 검사일시 · 신장 판독 중...', '측정 날짜와 신장 정보를 추출하고 있습니다.');
-          const rTop = await worker.recognize(cvTop);
-
-          setInbodyProgress(true, 70, '4/5 단계', '좌측 체성분 · 골격근 · 비만분석 판독 중...', '체중, 골격근량, 체지방량, 체지방률, BMI를 라벨 기준으로 매칭합니다.');
-          const rLeft = await worker.recognize(cvLeft);
-
-          setInbodyProgress(true, 84, '4/5 단계', '우측 인바디점수 · 기초대사량 판독 중...', '인바디점수와 연구항목(제지방량·기초대사량)을 추출합니다.');
-          const rRight = await worker.recognize(cvRight);
-
-          const topTxt = String(rTop?.data?.text || '');
-          const dm = topTxt.match(/(20\d{2})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})/);
-          const hm = topTxt.match(/(?:신장|Height)[^\d]{0,10}(\d{3}(?:\.\d)?)/i) || topTxt.match(/(\d{3})\s*cm/i);
-          const heightCm = parseFloat(hm?.[1] || '0');
-
-          const leftLines = rLeft?.data?.lines || [];
-          const rightLines = rRight?.data?.lines || [];
-
-          const tbwC = extractMetricFromOcrLines(leftLines, /체수분|Body\s*Water/i, 18, 70);
-          const proC = extractMetricFromOcrLines(leftLines, /단백질|Protein/i, 4, 22);
-          const minC = extractMetricFromOcrLines(leftLines, /무기질|Mineral/i, 1.5, 8);
-          const bfmC = extractMetricFromOcrLines(leftLines, /체지방량|Body\s*Fat\s*Mass/i, 2, 90);
-          const wtC = extractMetricFromOcrLines(leftLines, /체중|Weight/i, 35, 170);
-          const smmC = extractMetricFromOcrLines(leftLines, /골격근|Skeletal\s*Muscle/i, 15, 80);
-          const bmiC = extractMetricFromOcrLines(leftLines, /BMI|Body\s*Mass\s*Index/i, 13, 45);
-          const pbfC = extractMetricFromOcrLines(leftLines, /체지방률|Percent\s*Body\s*Fat/i, 3, 60);
-
-          const ffmC = extractMetricFromOcrLines(rightLines, /제지방량|Fat\s*Free/i, 25, 130);
-          const bmrC = extractMetricFromOcrLines(rightLines, /기초대사|Basal\s*Metabolic/i, 900, 3500, true);
-          let scoreC = extractMetricFromOcrLines(rightLines, /인바디\s*점수|InBody\s*Score/i, 30, 150, true);
-          if (!scoreC.val) {
-            const sm = String(rRight?.data?.text || '').match(/(\d{2,3})\s*\/\s*100/);
-            if (sm) {
-              const sv = parseInt(sm[1], 10);
-              scoreC = { val: sv, conf: sv >= 30 && sv <= 150 ? 85 : 30, ok: sv >= 30 && sv <= 150 };
-            }
-          }
-
-          const uncertainSet = new Set();
-          if (!dm) uncertainSet.add('date');
-          const pickField = (key, c) => {
-            if (!c.val || !c.ok) uncertainSet.add(key);
-            return c.val || '';
-          };
-
-          const weight = pickField('weight', wtC);
-          const smm = pickField('smm', smmC);
-          const bfm = pickField('bfm', bfmC);
-          const pbf = pickField('pbf', pbfC);
-          const bmi = pickField('bmi', bmiC);
-          const bmr = pickField('bmr', bmrC);
-          const score = pickField('score', scoreC);
-
-          setInbodyProgress(true, 94, '5/5 단계', '물리 수식 검증 및 신뢰도 판정 중...', '체성분 합계와 공식을 대조해 확인이 필요한 항목을 분류합니다.');
-
-          const validated = crossValidateInbody({
-            date: dm ? `${dm[1]}-${String(+dm[2]).padStart(2, '0')}-${String(+dm[3]).padStart(2, '0')}` : todayStr(),
-            weight, smm, bfm, pbf, bmi, bmr, score,
-            tbw: tbwC.val, pro: proC.val, minl: minC.val, ffm: ffmC.val
-          }, heightCm, uncertainSet);
-
-          setInbodyProgress(true, 100, '완료', '인바디 결과지 판독 완료!', '수치를 확인 창에 표시합니다.');
-          await new Promise(r => setTimeout(r, 250));
-          setInbodyProgress(false);
-          ui.inbodyEditId = null;
-          openInbodyReviewModal([validated], 'InBody 결과지 판독 · 검증 결과', false, true);
-        } finally {
-          await worker?.terminate();
-        }
+        setInbodyProgress(true, 25, '1/2 단계', '사진 준비 중...', '사진 크기를 최적화하고 있습니다.');
+        const b64 = await fileToJpegBase64(file);
+        setInbodyProgress(true, 60, '2/2 단계', 'AI가 수치를 읽는 중...', '보통 5~15초 걸립니다.');
+        const rec = await callGemini(apiKey, b64);
+        if (!rec.weight && !rec.smm && !rec.pbf) throw new Error('결과지에서 수치를 찾지 못했습니다. 정면에서 밝게 다시 촬영해 보세요.');
+        rec._uncertain = flagInbody(rec);
+        rec.date = /^20\d{2}-\d{2}-\d{2}$/.test(rec.date || '') ? rec.date : todayStr();
+        setInbodyProgress(false);
+        ui.inbodyEditId = null;
+        openInbodyReviewModal([rec], 'Gemini AI 판독 결과 · 빨간 항목은 확인해 주세요', false, true);
       } catch (err) {
         console.error(err);
         setInbodyProgress(false);
-        showToast('자동 판독에 실패하여 직접 입력 창을 열었습니다.', 'info');
+        showToast(`자동 판독 실패: ${err.message}`, 'error');
         openManualInbodyModal();
       }
     }
@@ -2486,7 +2217,7 @@
       fr.readAsText(file, 'utf-8');
     }
 
-    function exportBackupJSON() { downloadFile(`workout_backup_${todayStr()}.json`, JSON.stringify(appState, null, 2), 'application/json'); showToast('JSON 백업 파일이 저장되었습니다.'); }
+    function exportBackupJSON() { downloadFile(`workout_backup_${todayStr()}.json`, JSON.stringify({ ...appState, settings: { ...appState.settings, geminiApiKey: '' } }, null, 2), 'application/json'); showToast('JSON 백업 파일이 저장되었습니다.'); }
     function handleBackupFileSelect(ev) {
       const file = ev.target.files?.[0]; if (!file) return;
       const fr = new FileReader();
