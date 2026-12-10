@@ -331,6 +331,16 @@
             </select>
           </div>
           <div class="flex items-center justify-between gap-2 border-t bd pt-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="text-sm font-bold tx2">다른 앱 사용 중 백그라운드 알림</p>
+                <button type="button" onclick="showBgNotifHelp()" aria-label="백그라운드 알림 안내" title="백그라운드 알림 및 배터리 설정 안내" class="w-5 h-5 rounded-full ctrl text-[11px] font-black flex items-center justify-center active:scale-90 shrink-0">i</button>
+              </div>
+              <p id="bgNotifStatusText" class="text-xs tx4 mt-0.5">휴식 종료 시 상단 푸시 알림 및 진동 발송</p>
+            </div>
+            <button type="button" id="bgNotifPermBtn" onclick="requestBgNotificationPermission()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0">알림 허용</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 border-t bd pt-3">
             <div><p class="text-sm font-bold tx2">알림음 및 진동 테스트</p><p class="text-xs tx4">타이머 종료 시 비프음과 화면 알림 확인</p></div>
             <button type="button" onclick="triggerTimerAlarmEffects()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-em active:scale-95 transition">알림 테스트</button>
           </div>
@@ -994,7 +1004,7 @@
       if (editing) {
         return `
           <div onclick="event.stopPropagation()" class="${isAct ? 'pt-1' : 'mt-2.5 pt-2 border-t bd'} space-y-1.5">
-            <label class="block text-[10px] font-bold c-amb2">${isAct ? '실시간 운동 메모' : '종목 메모'}</label>
+            <label class="block text-[10px] font-bold c-amb2">${isAct ? '메모' : '종목 메모'}</label>
             <textarea id="${inpId}" rows="2" placeholder="자극 포인트, 머신 세팅, 컨디션·통증 등 메모 입력"
               oninput="syncMemoBox('${scope}',${extraArgs},this.value)"
               onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();closeMemoBox('${scope}',${extraArgs},this);}"
@@ -1021,11 +1031,19 @@
       }, 45);
     }
     function syncMemoBox(scope, a, b, val) {
-      if (scope === 'active') { const ex = appState.activeSession.exercises[a]; if (ex) { ex.memo = String(val || ''); saveState(); } }
-      else { const ex = appState.history.find(h => h.id === a)?.exercises[b]; if (ex) { ex.memo = String(val || '').trim(); saveState(); } }
+      if (scope === 'active') {
+        const ex = appState.activeSession.exercises[b] || appState.activeSession.exercises.find(x => x.id === a);
+        if (ex) { ex.memo = String(val || ''); saveState(); }
+      } else {
+        const ex = appState.history.find(h => h.id === a)?.exercises[b];
+        if (ex) { ex.memo = String(val || '').trim(); saveState(); }
+      }
     }
     function closeMemoBox(scope, a, b, el) {
       if (scope === 'active') {
+        const ex = appState.activeSession.exercises[b] || appState.activeSession.exercises.find(x => x.id === a);
+        const inp = el?.closest('.space-y-1\\.5')?.querySelector('textarea') || $(`memo-box-active-${String(a).replace(/[^a-zA-Z0-9_-]/g, '_')}`);
+        if (ex && inp) { ex.memo = inp.value.trim(); saveState(); }
         delete ui.editActMemo[a]; renderCards(); showToast('운동 메모가 저장되었습니다.', 'info');
       } else {
         const k = `${a}::${b}`, ex = appState.history.find(h => h.id === a)?.exercises[b];
@@ -1170,7 +1188,7 @@
           ? `<span class="c-sky font-bold">마지막: ${esc(relDay(prev.date))}</span> <span class="tx4">|</span> <span class="tx4">직전: ${esc(prev.sets.map(s => cardio ? fmtCardio(s) : `${s.weight}kg×${s.reps}`).join(', '))}</span>`
           : `<span class="tx4">직전 기록 없음 (첫 수행)</span>`;
         const curUnit = cardio ? (ex.sets[0]?.intensityUnit || cardioSpec(ex.name).intensityUnit) : '';
-        const memoBlockHtml = buildMemoBoxHtml('active', ex.id, ex.memo, `'${sid}'`);
+        const memoBlockHtml = buildMemoBoxHtml('active', ex.id, ex.memo, `'${sid}',${ei}`);
 
         return `
           <div data-arow="1" class="card-active rounded-2xl p-3 sm:p-3.5 space-y-2.5">
@@ -1217,66 +1235,115 @@
     }
     function confirmRemoveActiveExercise(ei) {
       const ex = appState.activeSession.exercises[ei]; if (!ex) return;
-      confirmAction('종목 삭제 확인', `'${ex.name}' 종목을 오늘 운동에서 삭제하시겠습니까?`, '삭제', 'bg-rose-500 text-white font-extrabold', () => {
-        const [rm] = appState.activeSession.exercises.splice(ei, 1);
-        if (rm) { delete ui.expAct[rm.id]; delete ui.editActMemo[rm.id]; }
-        saveState(); updateSummary(); renderCards(); showToast(`'${ex.name}' 종목이 삭제되었습니다.`, 'info');
+      confirmAction('오늘 운동 종목 삭제', `'${ex.name}' 종목을 오늘 운동 목록에서 제외할까요?\n(저장된 루틴 프리셋은 유지됩니다)`, '제외하기', 'bg-rose-500 text-white font-extrabold', () => {
+        appState.activeSession.exercises.splice(ei, 1);
+        delete ui.expAct[ex.id]; delete ui.editActMemo[ex.id];
+        saveState(); renderWorkout(); showToast(`'${ex.name}' 종목이 제외되었습니다.`, 'info');
       });
     }
-    const openAddTempExerciseModal = () => promptModal({
-      title: '오늘 운동에 임시 종목 추가', message: '오늘만 추가로 수행할 운동 이름과 부위(유산소 포함)를 선택하세요.',
-      placeholder: '예: 런닝머신, 케이블 크로스오버', showMuscle: true,
-      onOk: (v, m) => {
-        const name = String(v || '').trim(); if (!name) return showToast('운동 이름을 입력해 주세요.', 'error');
-        const g = m || inferMuscle(name), ex = { id: uid('act-ex'), name, muscleGroup: g, memo: '', sets: buildSets(name, g, getLastRecord(name), true) };
-        appState.activeSession.exercises.push(ex); ui.expAct[ex.id] = true; saveState(); renderWorkout(); showToast(`'${name}' 종목이 추가되었습니다.`);
-      }
-    });
-    const confirmResetActiveSession = () => confirmAction('오늘 운동 초기화', '현재 체크한 세트와 입력 값을 현재 분할의 기본 상태로 되돌릴까요?', '초기화', 'bg-rose-500 text-white font-extrabold', () => {
-      initSession(appState.activeSession.routineId); renderWorkout(); showToast('운동 세션이 초기화되었습니다.', 'info');
-    });
-
-    function saveWorkoutToHistory() {
-      const exs = [], mSets = {}, doneExList = []; let cMins = 0;
-      (appState.activeSession.exercises || []).forEach(ex => {
-        const g = ex.muscleGroup || inferMuscle(ex.name), done = ex.sets.filter(s => s.completed);
-        if (!done.length) return;
-        doneExList.push({ muscleGroup: g, done });
-        const sets = g === '유산소'
-          ? done.map(s => ({ intensity: Number(s.intensity ?? 10) || 0, intensityUnit: s.intensityUnit || 'km/h', duration: Number(s.duration ?? 30) || 0 }))
-          : done.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0 }));
-        mSets[g] = (mSets[g] || 0) + sets.length;
-        if (g === '유산소') cMins += cardioMins(sets);
-        exs.push({ name: ex.name, muscleGroup: g, sets, memo: String(ex.memo || '').trim() });
+    function confirmResetActiveSession() {
+      confirmAction('오늘 운동 초기화', '현재 체크한 세트와 입력 값을 초기 상태로 되돌릴까요?', '초기화', 'bg-rose-500 text-white font-extrabold', () => {
+        initSession(appState.activeSession.routineId); renderWorkout(); showToast('오늘 운동이 초기화되었습니다.', 'info');
       });
-      if (!exs.length) return showToast('완료 체크(✓)된 세트가 없습니다.', 'error');
-
-      let durationMinutes = 0;
-      const allTs = doneExList.flatMap(item => item.done.map(s => Number(s.completedAt) || 0)).filter(Boolean);
-      if (allTs.length) {
-        const firstEx = doneExList[0];
-        let firstSetWorkMs = 35000;
-        if (firstEx.muscleGroup === '유산소') {
-          firstSetWorkMs = (Number(firstEx.done[0]?.duration ?? 30) || 30) * 60000;
-        } else {
-          const sorted = [...firstEx.done].filter(s => s.completedAt > 0).sort((a, b) => a.completedAt - b.completedAt);
-          const samples = [];
-          for (let i = 1; i < sorted.length; i++) {
-            const pure = (sorted[i].completedAt - sorted[i - 1].completedAt) - (Number(sorted[i - 1].restAfterSec) || 0) * 1000;
-            if (pure >= 5000 && pure <= 180000) samples.push(pure);
-          }
-          if (samples.length) firstSetWorkMs = samples.reduce((a, b) => a + b, 0) / samples.length;
+    }
+    function openAddTempExerciseModal() {
+      promptModal({
+        title: '오늘 임시 운동 종목 추가', message: '오늘 운동 목록에만 추가할 종목명과 부위를 선택하세요.', placeholder: '예: 케이블 크로스오버, 행잉 레그레이즈', showMuscle: true, defMuscle: '가슴',
+        onOk: (v, m) => {
+          const n = String(v || '').trim(); if (!n) return;
+          const g = m || inferMuscle(n), ex = { id: uid('act-ex'), name: n, muscleGroup: g, memo: '', sets: buildSets(n, g, getLastRecord(n), true) };
+          appState.activeSession.exercises.push(ex); ui.expAct[ex.id] = true;
+          saveState(); renderWorkout(); showToast(`'${n}' 종목이 추가되었습니다.`);
         }
-        durationMinutes = Math.max(1, Math.round((Math.max(0, Math.max(...allTs) - Math.min(...allTs)) + firstSetWorkMs) / 60000));
-      } else if (cMins > 0) durationMinutes = cMins;
-
-      appState.history.unshift({
+      });
+    }
+    function saveWorkoutToHistory() {
+      const exs = [], mSets = {}, timestamps = [];
+      let cMins = 0, lastRestSec = 0;
+      (appState.activeSession.exercises || []).forEach(ex => {
+        const doneSets = (ex.sets || []).filter(s => s.completed);
+        if (!doneSets.length) return;
+        const g = ex.muscleGroup || inferMuscle(ex.name), cardio = g === '유산소';
+        mSets[g] = (mSets[g] || 0) + doneSets.length;
+        if (cardio) cMins += cardioMins(doneSets);
+        doneSets.forEach(s => {
+          if (s.completedAt) { timestamps.push(s.completedAt); lastRestSec = Number(s.restAfterSec) || 0; }
+        });
+        exs.push({
+          name: ex.name, muscleGroup: g, memo: String(ex.memo || '').trim(),
+          sets: doneSets.map(s => cardio
+            ? { intensity: Number(s.intensity ?? 10) || 10, intensityUnit: s.intensityUnit || 'km/h', duration: Number(s.duration ?? 30) || 30 }
+            : { weight: Number(s.weight) || 0, reps: Number(s.reps) || 1 })
+        });
+      });
+      if (!exs.length) return showToast('완료 체크(✓)된 세트가 없습니다. 최소 1세트를 체크해 주세요.', 'error');
+      let durationMinutes = 0;
+      if (timestamps.length >= 2) {
+        durationMinutes = Math.max(1, Math.round((Math.max(...timestamps) - Math.min(...timestamps) + lastRestSec * 1000) / 60000));
+      } else if (timestamps.length === 1) {
+        durationMinutes = Math.max(cMins, Math.round(lastRestSec / 60), 1);
+      }
+      const newEntry = {
         id: uid('hist'), date: todayStr(), routineId: appState.activeSession.routineId, routineName: appState.activeSession.routineName,
         ...(durationMinutes > 0 ? { durationMinutes } : {}), muscleSets: mSets, exercises: exs
-      });
+      };
+      appState.history.unshift(newEntry);
       saveState();
-      showToast(`기록 저장 완료! (${Object.entries(mSets).map(([g, c]) => g === '유산소' ? `유산소 ${cMins}분` : `${g} ${c}세트`).join(', ')}${durationMinutes > 0 ? ` · 총 ${fmtWorkoutDuration(durationMinutes)}` : ''})`);
+      const summaryLine = Object.entries(mSets).map(([g, c]) => g === '유산소' ? `유산소 ${cMins}분` : `${g} ${c}세트`).join(', ');
+      const durLine = durationMinutes > 0 ? `\n• 총 운동시간: ${fmtWorkoutDuration(durationMinutes)}` : '';
       initSession(appState.activeSession.routineId); renderWorkout(); renderHistory();
+      showModal({
+        title: '✓ 오늘 운동 기록 저장 완료!',
+        message: `• 수행 요약: ${summaryLine}${durLine}\n\n삼성 헬스 앱에 운동 시간을 기록하려면 아래 버튼을 눌러 요약을 복사한 뒤 [운동 직접 입력]에 붙여넣으세요.`,
+        buttons: [
+          { text: '확인' },
+          { text: '📱 요약 복사 + 삼성 헬스 열기', cls: 'btn-em font-extrabold', onClick: () => syncToSamsungHealth(newEntry.id) }
+        ]
+      });
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+      } catch {}
+      try {
+        const ta = Object.assign(document.createElement('textarea'), { value: text });
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        const ok = document.execCommand('copy'); ta.remove();
+        return ok;
+      } catch { return false; }
+    }
+
+    function buildSamsungHealthSummary(entry) {
+      const dur = fmtWorkoutDuration(entry.durationMinutes);
+      const parts = Object.entries(entry.muscleSets || {}).map(([g, c]) => {
+        if (g === '유산소') {
+          const m = (entry.exercises || []).filter(isCardio).reduce((a, e) => a + cardioMins(e.sets), 0);
+          return `유산소 ${m}분`;
+        }
+        return `${g} ${c}세트`;
+      }).join(', ');
+      const exLines = (entry.exercises || []).map((ex, i) => {
+        const c = isCardio(ex);
+        const detail = c ? `${ex.sets.length}구간(${cardioMins(ex.sets)}분)` : `${ex.sets.length}세트(최고 ${Math.max(0, ...ex.sets.map(s => Number(s.weight) || 0))}kg)`;
+        return `${i + 1}. ${ex.name} - ${detail}`;
+      }).join('\n');
+      return `[WORKOUT] ${entry.routineName || '웨이트 트레이닝'} (${entry.date})\n${dur ? `• 총 운동시간: ${dur}\n` : ''}• 부위 요약: ${parts}\n${exLines}`;
+    }
+
+    async function syncToSamsungHealth(entryId) {
+      const entry = appState.history.find(h => h.id === entryId);
+      if (!entry) return;
+      const copied = await copyTextToClipboard(buildSamsungHealthSummary(entry));
+      showToast(copied ? '운동 요약 복사 완료! 삼성 헬스 [운동 직접 입력]에 붙여넣으세요.' : '삼성 헬스 앱을 실행합니다.', 'info');
+      setTimeout(() => {
+        if (/Android/i.test(navigator.userAgent)) {
+          window.location.href = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.sec.android.app.shealth;end';
+        } else {
+          window.location.href = 'samsunghealth://';
+        }
+      }, 280);
     }
 
     /* ================= 6. 루틴 편집 & 약점 추천 ================= */
@@ -2026,13 +2093,14 @@
               <div onclick="toggleHistExpand('${sid}')" class="min-w-0 flex-1 cursor-pointer">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <p class="text-[11px] font-bold tx4">${esc(fmtDate(item.date))}</p>
-                  ${durTxt ? `<button type="button" onclick="event.stopPropagation();editHistDuration('${sid}')" title="터치하여 총 운동시간 수정" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-sky-500/15 c-sky border border-sky-500/30 active:scale-95">⏱ ${esc(durTxt)}</button>` : ''}
+                  ${durTxt ? `<button type="button" onclick="event.stopPropagation();editHistDuration('${sid}')" title="터치하여 총 운동시간 수정" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-sky-500/15 c-sky border border-sky-500/30 active:scale-95 whitespace-nowrap">⏱ ${esc(durTxt)}</button>` : ''}
                 </div>
                 <h3 class="text-sm font-black tx mt-0.5 truncate">${esc(item.routineName || '운동 기록')}</h3>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="openHistDateEdit('${sid}')" class="min-h-[32px] px-2.5 rounded-lg text-[11px] bg-sky-500/15 c-sky border border-sky-500/30 font-extrabold active:scale-95">날짜수정</button>
-                <button type="button" onclick="confirmDeleteHist('${sid}')" class="min-h-[32px] px-2.5 rounded-lg inset tx4 hover:text-rose-500 text-[11px] font-bold">삭제</button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="syncToSamsungHealth('${sid}')" title="운동 요약 복사 후 삼성 헬스 열기" class="min-h-[32px] px-2 rounded-lg text-[11px] bg-emerald-500/15 c-em border border-emerald-500/30 font-extrabold active:scale-95 whitespace-nowrap">S헬스</button>
+                <button type="button" onclick="openHistDateEdit('${sid}')" class="min-h-[32px] px-2 rounded-lg text-[11px] bg-sky-500/15 c-sky border border-sky-500/30 font-extrabold active:scale-95 whitespace-nowrap">날짜수정</button>
+                <button type="button" onclick="confirmDeleteHist('${sid}')" class="min-h-[32px] px-2 rounded-lg inset tx4 hover:text-rose-500 text-[11px] font-bold whitespace-nowrap">삭제</button>
               </div>`}
           </div>
           <div onclick="toggleHistExpand('${sid}')" class="flex items-center justify-between gap-2 mt-2.5 cursor-pointer">
@@ -2340,148 +2408,314 @@
           confirmImportModal('JSON 백업 복원 방식 선택', '백업 파일의 루틴, 운동 기록 및 인바디 기록을 어떻게 적용할까요?',
             () => {
               const ids = new Set(appState.history.map(h => h.id)), inc = (p.history || []).filter(h => !ids.has(h.id));
+              const rIds = new Set(appState.routines.map(r => r.id)), rInc = (p.routines || []).filter(r => !rIds.has(r.id));
+              const ibMap = new Map(appState.inbody.map(x => [x.date, x]));
+              (p.inbody || []).forEach(x => { if (x?.date && !ibMap.has(x.date)) ibMap.set(x.date, x); });
+              appState.routines = [...appState.routines, ...rInc];
               appState.history = [...inc, ...appState.history].sort((a, b) => b.date.localeCompare(a.date));
-              if (Array.isArray(p.inbody)) { const ibIds = new Set(appState.inbody.map(x => x.id)); appState.inbody = [...p.inbody.filter(x => !ibIds.has(x.id)), ...appState.inbody].sort((a, b) => b.date.localeCompare(a.date)); }
-              saveState(); renderWorkout(); renderInbody(); renderHistory(); showToast(`${inc.length}건의 기록이 병합되었습니다.`);
+              appState.inbody = [...ibMap.values()].sort((a, b) => b.date.localeCompare(a.date));
+              saveState(); renderWorkout(); renderRoutines(); renderInbody(); renderStats(); renderHistory();
+              showToast(`운동 ${inc.length}건, 루틴 ${rInc.length}개 병합 완료!`);
             },
             () => {
-              if (p.routines?.length) appState.routines = p.routines;
-              appState.history = Array.isArray(p.history) ? p.history : [];
-              appState.inbody = Array.isArray(p.inbody) ? p.inbody : [];
-              if (p.settings) Object.assign(appState.settings, p.settings);
-              initSession(appState.routines[0].id); saveState(); syncSettingsUI(); renderWorkout(); renderRoutines(); renderInbody(); renderHistory();
-              showToast('백업 파일로 전체 복원되었습니다.');
+              if (Array.isArray(p.routines) && p.routines.length) appState.routines = p.routines;
+              if (Array.isArray(p.history)) appState.history = p.history.sort((a, b) => b.date.localeCompare(a.date));
+              if (Array.isArray(p.inbody)) appState.inbody = p.inbody.sort((a, b) => b.date.localeCompare(a.date));
+              if (p.settings) appState.settings = { ...appState.settings, ...p.settings, defaultSeededV2: true };
+              if (p.activeSession?.exercises?.length) appState.activeSession = p.activeSession;
+              else if (appState.routines.length) initSession(appState.routines[0].id);
+              saveState(); syncSettingsUI(); renderWorkout(); renderRoutines(); renderInbody(); renderStats(); renderHistory();
+              showToast('JSON 백업 파일로 전체 복원되었습니다!');
             });
-        } catch (err) { console.error(err); showToast('JSON 파일을 읽을 수 없습니다.', 'error'); }
+        } catch (err) { console.error(err); showToast('JSON 파일을 읽는 중 오류가 발생했습니다.', 'error'); }
         finally { ev.target.value = ''; }
       };
       fr.readAsText(file, 'utf-8');
     }
+
     function saveGeminiApiKey() {
-      const val = ($('geminiApiKeyInput')?.value || '').trim();
-      appState.settings.geminiApiKey = val; saveState();
-      showToast(val ? 'Gemini API 키가 저장되었습니다.' : 'API 키가 초기화되었습니다.', 'info');
+      appState.settings.geminiApiKey = String($('geminiApiKeyInput')?.value || '').trim();
+      saveState();
+      showToast(appState.settings.geminiApiKey ? 'Gemini API 키가 저장되었습니다.' : 'API 키가 비워졌습니다. 기본 OCR을 사용합니다.', 'info');
     }
 
-    /* ================= 11. 타임스탬프 기반 휴식 타이머 & 알림 ================= */
-    const fmtMMSS = sec => `${String(Math.floor(Math.max(0, sec) / 60)).padStart(2,'0')}:${String(Math.max(0, sec) % 60).padStart(2,'0')}`;
-    function updateTimerUI() {
-      const d = $('timerDisplay'), b = $('timerStartPauseBtn'), run = ui.timer.running;
-      d.textContent = fmtMMSS(ui.timer.sec);
-      d.classList.toggle('c-em', run); d.classList.toggle('tx', !run); d.classList.toggle('border-emerald-500/40', run);
-      b.textContent = run ? '일시정지' : '시작';
-      b.className = `min-h-[42px] px-3.5 rounded-xl active:scale-95 font-black text-xs transition shadow-sm ${run ? 'bg-amber-400 hover:bg-amber-300 text-slate-950' : 'btn-em'}`;
-    }
+    /* ================= 11. 타이머 ================= */
     function persistTimerState() {
       appState.settings.timerEndAt = ui.timer.running ? ui.timer.endAt : 0;
-      appState.settings.timerPausedSec = !ui.timer.running && ui.timer.sec !== (appState.settings.defaultRestSeconds || 90) ? ui.timer.sec : 0;
+      appState.settings.timerPausedSec = ui.timer.running ? 0 : ui.timer.sec;
       saveState();
     }
-    function syncRunningTimer(allowAlarm = true) {
-      if (!ui.timer.running || !ui.timer.endAt) return;
-      const diffMs = ui.timer.endAt - Date.now();
-      if (diffMs <= 0) {
-        clearInterval(ui.timer.id); ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0; ui.timer.sec = 0;
-        persistTimerState(); updateTimerUI();
-        if (allowAlarm) triggerTimerAlarmEffects();
-        setTimeout(() => { if (!ui.timer.running && ui.timer.sec === 0) { ui.timer.sec = appState.settings.defaultRestSeconds || 90; updateTimerUI(); } }, 1500);
-      } else {
-        const nextSec = Math.ceil(diffMs / 1000);
-        if (ui.timer.sec !== nextSec) { ui.timer.sec = nextSec; updateTimerUI(); }
+    function updateTimerUI() {
+      const sec = Math.max(0, Math.round(ui.timer.sec));
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(sec % 60).padStart(2, '0');
+      const disp = $('timerDisplay'), btn = $('timerStartPauseBtn');
+      if (disp) {
+        disp.textContent = `${mm}:${ss}`;
+        disp.classList.toggle('c-em', ui.timer.running);
+        disp.classList.toggle('tx', !ui.timer.running);
+      }
+      if (btn) {
+        btn.textContent = ui.timer.running ? '일시정지' : '시작';
+        btn.className = ui.timer.running
+          ? 'min-h-[42px] px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 active:scale-95 font-black text-xs transition shadow-sm'
+          : 'min-h-[42px] px-3.5 rounded-xl btn-em active:scale-95 font-black text-xs transition shadow-sm';
       }
     }
     function startEditingTimer() {
-      if (ui.timer.running) { clearInterval(ui.timer.id); ui.timer.running = false; ui.timer.endAt = 0; persistTimerState(); updateTimerUI(); }
-      $('timerDisplay').classList.add('hidden'); $('timerEditWrapper').classList.remove('hidden');
-      const inp = $('timerInlineInput'); inp.value = ui.timer.sec; inp.focus(); inp.select();
+      if (ui.timer.running) toggleTimer();
+      $('timerDisplay')?.classList.add('hidden');
+      $('timerEditWrapper')?.classList.remove('hidden');
+      const inp = $('timerInlineInput');
+      if (inp) { inp.value = String(ui.timer.sec || 90); inp.focus(); inp.select(); }
     }
     function finishEditingTimer() {
-      const v = parseInt($('timerInlineInput').value, 10);
-      if (v >= 5 && v <= 3599) { ui.timer.sec = appState.settings.defaultRestSeconds = v; persistTimerState(); }
-      $('timerEditWrapper').classList.add('hidden'); $('timerDisplay').classList.remove('hidden'); updateTimerUI();
-    }
-    function startTimer(sec, existingEndAt = 0) {
-      clearInterval(ui.timer.id);
-      ui.timer.endAt = existingEndAt > Date.now() ? existingEndAt : (Date.now() + sec * 1000);
-      ui.timer.sec = Math.max(1, Math.ceil((ui.timer.endAt - Date.now()) / 1000));
-      ui.timer.running = true;
-      if (ui.lastCompletedSetRef && !existingEndAt) ui.lastCompletedSetRef.restAfterSec = sec;
+      const inp = $('timerInlineInput');
+      const val = Math.max(5, Math.min(3599, parseInt(inp?.value, 10) || ui.timer.sec || 90));
+      ui.timer.sec = val;
+      $('timerEditWrapper')?.classList.add('hidden');
+      $('timerDisplay')?.classList.remove('hidden');
       persistTimerState(); updateTimerUI();
-      ui.timer.id = setInterval(() => syncRunningTimer(true), 250);
     }
-    function recordActualRestIfStopped() {
-      if (ui.lastCompletedSetRef?.completedAt) {
-        const actual = Math.max(0, Math.round((Date.now() - ui.lastCompletedSetRef.completedAt) / 1000));
-        if (actual < (ui.lastCompletedSetRef.restAfterSec || 0)) ui.lastCompletedSetRef.restAfterSec = actual;
+    function syncRunningTimer(triggerAlarm = true) {
+      if (!ui.timer.running || !ui.timer.endAt) return;
+      const left = Math.ceil((ui.timer.endAt - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(ui.timer.id); ui.timer.id = null;
+        ui.timer.running = false; ui.timer.endAt = 0;
+        ui.timer.sec = appState.settings.defaultRestSeconds || 90;
+        persistTimerState(); updateTimerUI();
+        if (triggerAlarm) triggerTimerAlarmEffects();
+      } else if (left !== ui.timer.sec) {
+        ui.timer.sec = left;
+        updateTimerUI();
       }
     }
+    const showBgNotifHelp = () => showModal({
+      title: '백그라운드 알림 · 배터리 설정 안내',
+      message: "다른 앱을 실행 중이거나 화면이 잠긴 상태에서도 휴식 종료 시 상단 푸시 알림과 진동으로 알려드립니다.\n\n(참고: 스마트폰 배터리 절전 모드에서는 백그라운드 탭 주기가 수 초 늦어질 수 있으니, 크롬/삼성 인터넷의 배터리 사용량 설정을 '제한 없음'으로 두시면 가장 정확하게 울립니다.)",
+      buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }]
+    });
+
+    function requestBgNotificationPermission(silent = false) {
+      if (!('Notification' in window)) {
+        if (!silent) showToast('이 브라우저는 시스템 푸시 알림을 지원하지 않습니다.', 'info');
+        updateBgNotifUI();
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        if (!silent) showToast('백그라운드 푸시 알림이 이미 허용되어 있습니다.', 'success');
+        updateBgNotifUI();
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        if (!silent) showToast('브라우저 사이트 설정에서 알림 권한을 허용해 주세요.', 'error');
+        updateBgNotifUI();
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        updateBgNotifUI();
+        if (!silent) {
+          showToast(perm === 'granted' ? '백그라운드 알림이 허용되었습니다!' : '알림 권한이 거부되었습니다.', perm === 'granted' ? 'success' : 'info');
+        }
+      }).catch(() => updateBgNotifUI());
+    }
+
+    function updateBgNotifUI() {
+      const btn = $('bgNotifPermBtn'), txt = $('bgNotifStatusText');
+      if (!btn || !txt) return;
+      if (!('Notification' in window)) {
+        btn.textContent = '미지원';
+        txt.textContent = '현재 브라우저에서 푸시 알림을 지원하지 않습니다';
+        return;
+      }
+      const perm = Notification.permission;
+      if (perm === 'granted') {
+        btn.textContent = '허용됨 ✓';
+        btn.className = 'min-h-[42px] px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-extrabold c-em shrink-0';
+        txt.textContent = '다른 앱 사용 중에도 휴식 종료 시 알림·진동이 울립니다';
+      } else if (perm === 'denied') {
+        btn.textContent = '차단됨';
+        btn.className = 'min-h-[42px] px-4 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs font-extrabold c-rose shrink-0';
+        txt.textContent = '브라우저 주소창 자물쇠 메뉴에서 알림을 허용해 주세요';
+      } else {
+        btn.textContent = '알림 허용';
+        btn.className = 'min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0';
+        txt.textContent = '휴식 종료 시 상단 푸시 알림 및 진동 발송';
+      }
+    }
+
+    function startTimer(seconds) {
+      const sec = Math.max(5, Math.round(Number(seconds) || appState.settings.defaultRestSeconds || 90));
+      if (ui.lastCompletedSetRef) ui.lastCompletedSetRef.restAfterSec = sec;
+      if ('Notification' in window && Notification.permission === 'default') {
+        requestBgNotificationPermission(true);
+      }
+      clearInterval(ui.timer.id);
+      ui.timer.sec = sec;
+      ui.timer.endAt = Date.now() + sec * 1000;
+      ui.timer.running = true;
+      ui.timer.id = setInterval(() => syncRunningTimer(true), 250);
+      persistTimerState();
+      updateTimerUI();
+    }
+
     function toggleTimer() {
       if (ui.timer.running) {
         syncRunningTimer(false);
-        if (ui.timer.running) { recordActualRestIfStopped(); clearInterval(ui.timer.id); ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0; persistTimerState(); updateTimerUI(); }
-      } else startTimer(ui.timer.sec > 0 ? ui.timer.sec : (appState.settings.defaultRestSeconds || 90));
+        clearInterval(ui.timer.id);
+        ui.timer.id = null;
+        ui.timer.running = false;
+        ui.timer.endAt = 0;
+        persistTimerState();
+        updateTimerUI();
+      } else {
+        startTimer(ui.timer.sec > 0 ? ui.timer.sec : (appState.settings.defaultRestSeconds || 90));
+      }
     }
+
     function resetTimer() {
-      if (ui.timer.running) recordActualRestIfStopped();
-      clearInterval(ui.timer.id); ui.timer.id = null; ui.timer.running = false; ui.timer.endAt = 0;
-      ui.timer.sec = appState.settings.defaultRestSeconds || 90; persistTimerState(); updateTimerUI();
+      clearInterval(ui.timer.id);
+      ui.timer.id = null;
+      ui.timer.running = false;
+      ui.timer.endAt = 0;
+      ui.timer.sec = appState.settings.defaultRestSeconds || 90;
+      persistTimerState();
+      updateTimerUI();
     }
+
     function triggerTimerAlarmEffects() {
+      try { navigator.vibrate?.([300, 120, 300, 120, 450]); } catch {}
+      const flash = $('screenFlashOverlay');
+      if (flash) {
+        flash.classList.remove('animate-border-flash');
+        void flash.offsetWidth;
+        flash.classList.add('animate-border-flash');
+      }
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) {
-          const ctx = new Ctx(), now = ctx.currentTime;
-          [880, 1174.66].forEach((freq, i) => {
-            const osc = ctx.createOscillator(), g = ctx.createGain();
-            osc.frequency.setValueAtTime(freq, now + i * 0.22);
-            g.gain.setValueAtTime(0.25, now + i * 0.22); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.22 + 0.18);
-            osc.connect(g); g.connect(ctx.destination); osc.start(now + i * 0.22); osc.stop(now + i * 0.22 + 0.19);
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          const ctx = new AC();
+          [0, 0.22, 0.44].forEach((offset, idx) => {
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(idx === 2 ? 1046.5 : 880, ctx.currentTime + offset);
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.28, ctx.currentTime + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + offset);
+            osc.stop(ctx.currentTime + offset + 0.19);
           });
+          setTimeout(() => ctx.close?.().catch?.(() => {}), 900);
         }
       } catch {}
-      navigator.vibrate?.([200, 100, 250]);
-      const ov = $('screenFlashOverlay'); ov.classList.remove('animate-border-flash'); void ov.offsetWidth; ov.classList.add('animate-border-flash');
-      showToast('휴식 종료! 다음 세트를 시작하세요.', 'info');
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          const n = new Notification('⏱ 휴식 시간 종료! (WORKOUT)', {
+            body: '휴식이 끝났습니다. 다음 세트를 시작하세요!',
+            tag: 'workout-rest-timer',
+            renotify: true,
+            vibrate: [300, 120, 300]
+          });
+          n.onclick = () => { try { window.focus(); n.close(); } catch {} };
+        } catch {}
+      }
+      showToast('⏱ 휴식 시간이 종료되었습니다! 다음 세트를 진행하세요.', 'success');
     }
-    function toggleAutoStartSetting(on) { appState.settings.autoStartTimer = !!on; saveState(); showToast(on ? '세트 완료 시 타이머 자동 시작 ON' : '타이머 자동 시작 OFF', 'info'); }
-    function updateDefaultRestSetting(v) { const s = parseInt(v, 10) || 90; appState.settings.defaultRestSeconds = s; if (!ui.timer.running) { ui.timer.sec = s; persistTimerState(); updateTimerUI(); } else saveState(); showToast(`기본 휴식 시간이 ${s}초로 설정되었습니다.`, 'info'); }
+
+    function toggleAutoStartSetting(checked) {
+      appState.settings.autoStartTimer = !!checked;
+      saveState();
+      showToast(checked ? '세트 완료 시 휴식 타이머가 자동 시작됩니다.' : '휴식 타이머 자동 시작이 해제되었습니다.', 'info');
+    }
+
+    function updateDefaultRestSetting(val) {
+      const sec = Math.max(10, parseInt(val, 10) || 90);
+      appState.settings.defaultRestSeconds = sec;
+      if (!ui.timer.running) {
+        ui.timer.sec = sec;
+        persistTimerState();
+        updateTimerUI();
+      } else {
+        saveState();
+      }
+      showToast(`기본 휴식 시간이 ${sec}초로 설정되었습니다.`, 'info');
+    }
+
+    /* ================= 12. 탭 전환 및 앱 초기화 ================= */
+    function switchTab(tab) {
+      const allTabs = ['workout', 'routines', 'inbody', 'stats', 'history', 'settings'];
+      const navTabs = ['workout', 'routines', 'inbody', 'stats', 'history'];
+      allTabs.forEach(t => $(`view-${t}`)?.classList.toggle('hidden', t !== tab));
+      navTabs.forEach(t => setChoice($(`tab-btn-${t}`), t === tab));
+      const setBtn = $('header-settings-btn');
+      if (setBtn) {
+        setBtn.classList.toggle('border-emerald-500', tab === 'settings');
+        setBtn.classList.toggle('c-em', tab === 'settings');
+      }
+      if (tab === 'workout') renderWorkout();
+      else if (tab === 'routines') renderRoutines();
+      else if (tab === 'inbody') renderInbody();
+      else if (tab === 'stats') renderStats();
+      else if (tab === 'history') renderHistory();
+      else if (tab === 'settings') syncSettingsUI();
+    }
+
     function syncSettingsUI() {
       applyTheme(appState.settings.theme || 'light');
-      $('autoStartTimerToggle').checked = !!appState.settings.autoStartTimer;
-      $('defaultRestSelect').value = String(appState.settings.defaultRestSeconds || 90);
-      if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = appState.settings.geminiApiKey || '';
-      const savedEnd = Number(appState.settings.timerEndAt) || 0, savedPaused = Number(appState.settings.timerPausedSec) || 0;
-      if (savedEnd > Date.now()) startTimer(0, savedEnd);
-      else { if (savedEnd > 0) { appState.settings.timerEndAt = 0; saveState(); } ui.timer.sec = savedPaused > 0 ? savedPaused : (appState.settings.defaultRestSeconds || 90); updateTimerUI(); }
-    }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRunningTimer(true); });
-    window.addEventListener('focus', () => syncRunningTimer(true));
-
-    /* ================= 12. 네비게이션 및 초기화 ================= */
-    function switchTab(tab) {
-      ['workout', 'routines', 'inbody', 'stats', 'history', 'settings'].forEach(v => $(`view-${v}`)?.classList.toggle('hidden', v !== tab));
-      ['workout', 'routines', 'inbody', 'stats', 'history'].forEach(t => setChoice($(`tab-btn-${t}`), t === tab));
-      $('header-settings-btn').className = `min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center transition active:scale-95 ${tab === 'settings' ? 'btn-em border border-emerald-400' : 'surf tx3 hover:text-emerald-500'}`;
-      ({ workout: renderWorkout, routines: () => { renderRoutines(); renderWeakPoints(); }, inbody: renderInbody, stats: renderStats, history: renderHistory }[tab])?.();
+      const autoEl = $('autoStartTimerToggle');
+      if (autoEl) autoEl.checked = !!appState.settings.autoStartTimer;
+      const restEl = $('defaultRestSelect');
+      if (restEl) restEl.value = String(appState.settings.defaultRestSeconds || 90);
+      const keyEl = $('geminiApiKeyInput');
+      if (keyEl) keyEl.value = appState.settings.geminiApiKey || '';
+      updateBgNotifUI();
     }
 
-    function initStaticTemplates() {
-      $('modalMuscleSelect').innerHTML = MUSCLE_GROUPS.map(m => `<option value="${m}">${m}</option>`).join('');
-      const ordered = [...VOLUME_LANDMARKS].reverse();
-      $('volumeLandmarksBody').innerHTML = `
-        <div class="inset rounded-xl p-3 space-y-2">
-          <div class="grid grid-cols-4 gap-1 text-center text-[10px] font-black">${ordered.map(v => `<div class="py-1.5 rounded-lg border ${v.bg} ${v.c2} ${v.bd}">${v.short}<br/><span class="font-semibold">${v.range}</span></div>`).join('')}</div>
-          <p class="text-[11px] tx4 text-center">주 2회 분할 기준, <strong class="c-em">1회 운동 시 부위당 6~9세트</strong>를 수행하면 주간 최적 구간(MAV)에 도달합니다.</p>
+    function renderVolumeLandmarksModal() {
+      const box = $('volumeLandmarksBody');
+      if (!box) return;
+      box.innerHTML = [...VOLUME_LANDMARKS].reverse().map(v => `
+        <div class="rounded-xl p-3.5 border ${v.bd} ${v.bg} space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black ${v.c2}">${esc(v.title)}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded border ${v.badge} shrink-0">${esc(v.range)}</span>
+          </div>
+          <p class="text-xs tx3 leading-relaxed">${esc(v.desc)}</p>
         </div>
-        <div class="space-y-2.5 text-xs">${ordered.map(v => `<div class="inset rounded-xl p-3.5 space-y-1 border ${v.bd}"><div class="flex items-center justify-between gap-2"><span class="font-extrabold ${v.c}">${v.title}</span><span class="text-[11px] font-black ${v.c2} ${v.bg} px-2 py-0.5 rounded shrink-0">주 ${v.range}</span></div><p class="tx3 leading-relaxed">${v.desc}</p></div>`).join('')}</div>`;
+      `).join('');
     }
 
     function initApp() {
+      loadState();
       $('headerDateText').textContent = fmtDate(todayStr());
-      initStaticTemplates(); loadState(); syncSettingsUI();
-      renderWorkout(); renderRoutines(); renderInbody(); renderStats(); renderHistory();
+      $('modalMuscleSelect').innerHTML = MUSCLE_GROUPS.map(g => `<option value="${g}">${g}</option>`).join('');
+      renderVolumeLandmarksModal();
+      syncSettingsUI();
+
+      if (appState.settings.timerEndAt > Date.now()) {
+        ui.timer.endAt = appState.settings.timerEndAt;
+        ui.timer.running = true;
+        ui.timer.sec = Math.ceil((ui.timer.endAt - Date.now()) / 1000);
+        ui.timer.id = setInterval(() => syncRunningTimer(true), 250);
+      } else {
+        ui.timer.running = false;
+        ui.timer.endAt = 0;
+        ui.timer.sec = appState.settings.timerPausedSec > 0 ? appState.settings.timerPausedSec : (appState.settings.defaultRestSeconds || 90);
+      }
+      updateTimerUI();
+      renderWorkout();
     }
-    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', initApp) : initApp();
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && ui.timer.running) syncRunningTimer(true);
+    });
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
