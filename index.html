@@ -1337,10 +1337,12 @@
         // 판정은 transform(애니메이션·들린 카드)을 무시한 레이아웃 좌표로 한다 -> 카드가 서로 번갈아 바뀌며 떨리는 현상 방지
         const list = items(), br = box.getBoundingClientRect(), minT = Math.min(...list.map(o => o.offsetTop)), minL = Math.min(...list.map(o => o.offsetLeft));
         const lay = o => { const left = br.left + o.offsetLeft - minL, top = br.top + o.offsetTop - minT; return { left, top, right: left + o.offsetWidth, bottom: top + o.offsetHeight, width: o.offsetWidth, height: o.offsetHeight }; };
-        const over = list.find(o => { if (o === item) return false; const r = lay(o); return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; });
+        // 기준점 = 손가락 위치가 아니라 '들고 있는 카드 자체의 중앙'
+        const ds = sc ? sc.scrollTop - s0 : 0, cx = br.left - minL + iLeft + (px - sx) + item.offsetWidth / 2, cy = br.top - minT + iTop + (py - sy) + ds + item.offsetHeight / 2;
+        const over = list.find(o => { if (o === item) return false; const r = lay(o); return cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom; });
         if (!over) return;
         const r = lay(over), sameRow = Math.abs(over.offsetTop - item.offsetTop) < 8, after = !!(item.compareDocumentPosition(over) & Node.DOCUMENT_POSITION_FOLLOWING);
-        const past = sameRow ? (after ? px > r.left + r.width / 2 : px < r.left + r.width / 2) : (after ? py > r.top + r.height / 2 : py < r.top + r.height / 2);
+        const past = sameRow ? (after ? cx > r.left + r.width / 2 : cx < r.left + r.width / 2) : (after ? cy > r.top + r.height / 2 : cy < r.top + r.height / 2);
         if (!past) return;
         const others = items().filter(o => o !== item), before = new Map(others.map(o => [o, o.getBoundingClientRect()]));
         after ? over.after(item) : over.before(item);
