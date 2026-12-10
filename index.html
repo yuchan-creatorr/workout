@@ -385,16 +385,19 @@
               </span>
             </label>
 
-            <label class="flex items-center justify-between gap-3 border-t bd pt-3.5 cursor-pointer">
+            <div class="flex items-center justify-between gap-3 border-t bd pt-3.5">
               <div class="min-w-0">
-                <p class="text-sm font-bold tx2">진동 알림</p>
+                <div class="flex items-center gap-1.5">
+                  <p class="text-sm font-bold tx2">진동 알림</p>
+                  <button type="button" onclick="showVibrateHelp()" aria-label="진동 알림 안내" title="진동 알림 작동 안내" class="w-5 h-5 rounded-full ctrl text-[11px] font-black flex items-center justify-center active:scale-90 shrink-0">i</button>
+                </div>
                 <p class="text-xs tx4 mt-0.5">휴식 시간 종료 시 스마트폰 진동 울림</p>
               </div>
-              <span class="relative inline-flex items-center shrink-0">
+              <label class="relative inline-flex items-center shrink-0 cursor-pointer">
                 <input type="checkbox" id="alarmVibrateToggle" class="sr-only peer" onchange="toggleAlarmOption('alarmVibrate', this.checked)" />
                 <span class="toggle-track w-11 h-6 rounded-full peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:rounded-full after:h-5 after:w-5 after:transition-all"></span>
-              </span>
-            </label>
+              </label>
+            </div>
 
             <div class="flex items-center justify-between gap-2 border-t bd pt-3.5">
               <div>
@@ -2502,7 +2505,21 @@
     }
 
     /* ================= 11. 타이머 ================= */
-    let _sharedAudioCtx = null, _alarmAudioEl = null, _alarmWavUrl = '';
+    let _sharedAudioCtx = null, _alarmAudioEl = null, _alarmWavUrl = '', _keepAliveAudioEl = null, _silentWavUrl = '';
+
+    function getSilentLoopWavUrl() {
+      if (_silentWavUrl) return _silentWavUrl;
+      const sampleRate = 8000, numSamples = sampleRate;
+      const dataBytes = numSamples * 2, buf = new ArrayBuffer(44 + dataBytes), view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataBytes, true); writeStr(8, 'WAVE');
+      writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+      writeStr(36, 'data'); view.setUint32(40, dataBytes, true);
+      _silentWavUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      return _silentWavUrl;
+    }
 
     function getAlarmWavUrl() {
       if (_alarmWavUrl) return _alarmWavUrl;
@@ -2531,6 +2548,27 @@
       }
       _alarmWavUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
       return _alarmWavUrl;
+    }
+
+    function startSilentKeepAlive() {
+      if (appState.settings.alarmSound === false) return;
+      try {
+        if (!_keepAliveAudioEl) {
+          _keepAliveAudioEl = new Audio(getSilentLoopWavUrl());
+          _keepAliveAudioEl.loop = true;
+          _keepAliveAudioEl.volume = 0.01;
+        }
+        _keepAliveAudioEl.play().catch(() => {});
+        if ('mediaSession' in navigator && window.MediaMetadata) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: 'WORKOUT 휴식 타이머 진행 중', artist: 'WORKOUT' });
+        }
+      } catch {}
+    }
+
+    function stopSilentKeepAlive() {
+      if (_keepAliveAudioEl) {
+        try { _keepAliveAudioEl.pause(); _keepAliveAudioEl.currentTime = 0; } catch {}
+      }
     }
 
     function unlockTimerMedia() {
@@ -2619,6 +2657,7 @@
       if (left <= 0) {
         clearInterval(ui.timer.id); ui.timer.id = null;
         stopTimerWorker();
+        stopSilentKeepAlive();
         ui.timer.running = false; ui.timer.endAt = 0;
         ui.timer.sec = appState.settings.defaultRestSeconds || 90;
         persistTimerState(); updateTimerUI();
@@ -2630,7 +2669,13 @@
     }
     const showBgNotifHelp = () => showModal({
       title: '백그라운드 알림 · 사운드 · 배터리 안내',
-      message: "휴식 타이머가 시작되면 오디오 채널이 활성화되어 다른 앱을 보거나 화면이 꺼진 상태에서도 종료 시 알람음이 울립니다.\n\n• 스마트폰 미디어 음량이 켜져 있어야 알람 소리가 들립니다.\n• 무음/진동 모드에서도 진동을 받으려면 상단 [알림 허용]을 켜 주세요.\n• (참고: 스마트폰 배터리 절전 모드에서는 백그라운드 탭 주기가 수 초 늦어질 수 있으니, 크롬/삼성 인터넷의 배터리 사용량 설정을 '제한 없음'으로 두시면 가장 정확하게 울립니다.)",
+      message: "휴식 타이머가 시작되면 오디오 채널이 활성화되어 다른 앱을 보거나 화면이 꺼진 상태에서도 종료 시 동일한 알람음이 울립니다.\n\n• 스마트폰 미디어 음량이 켜져 있어야 알람 소리가 들립니다.\n• 다른 앱 사용 중 진동·배너 알림을 받으려면 상단 [알림 허용]을 켜 주세요.\n• (참고: 스마트폰 배터리 절전 모드에서는 백그라운드 탭 주기가 수 초 늦어질 수 있으니, 크롬/삼성 인터넷의 배터리 사용량 설정을 '제한 없음'으로 두시면 가장 정확하게 울립니다.)",
+      buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }]
+    });
+
+    const showVibrateHelp = () => showModal({
+      title: '진동 알림 작동 안내',
+      message: '• 스마트폰이 음소거 모드로 설정되어 있으면 기기 정책상 진동이 울리지 않을 수 있으니, 진동 알림을 받으려면 스마트폰을 진동모드로 변경해 주세요.\n• 다른 앱을 실행 중(백그라운드)일 때는 브라우저 보안 정책상 웹페이지 직접 진동이 제한되므로, [알림 허용]을 켜 두시면 상단 푸시 알림을 통해 기기 알림 진동이 울립니다.',
       buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }]
     });
 
@@ -2717,6 +2762,7 @@
       const sec = Math.max(5, Math.round(Number(seconds) || appState.settings.defaultRestSeconds || 90));
       if (ui.lastCompletedSetRef) ui.lastCompletedSetRef.restAfterSec = sec;
       unlockTimerMedia();
+      startSilentKeepAlive();
       if ('Notification' in window && Notification.permission === 'default') {
         requestBgNotificationPermission(true);
       }
@@ -2737,6 +2783,7 @@
         clearInterval(ui.timer.id);
         ui.timer.id = null;
         stopTimerWorker();
+        stopSilentKeepAlive();
         ui.timer.running = false;
         ui.timer.endAt = 0;
         persistTimerState();
@@ -2750,6 +2797,7 @@
       clearInterval(ui.timer.id);
       ui.timer.id = null;
       stopTimerWorker();
+      stopSilentKeepAlive();
       ui.timer.running = false;
       ui.timer.endAt = 0;
       ui.timer.sec = appState.settings.defaultRestSeconds || 90;
@@ -2761,24 +2809,29 @@
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       const soundOn = appState.settings.alarmSound !== false;
       const vibrateOn = appState.settings.alarmVibrate !== false;
+      if (!soundOn && !vibrateOn) return;
       const title = '⏱ 휴식 시간 종료! (WORKOUT)';
-      const opts = {
-        body: '휴식이 끝났습니다. 다음 세트를 시작하세요!',
-        tag: 'workout-rest-timer',
-        renotify: true,
-        requireInteraction: true,
-        silent: !soundOn,
-        ...(vibrateOn ? { vibrate: [450, 150, 450, 150, 700] } : {})
-      };
+      const body = '휴식이 끝났습니다. 다음 세트를 시작하세요!';
       try {
         const reg = await navigator.serviceWorker?.getRegistration?.();
         if (reg?.showNotification) {
-          await reg.showNotification(title, opts);
+          await reg.showNotification(title, {
+            body,
+            tag: 'workout-rest-timer',
+            renotify: true,
+            silent: soundOn,
+            ...(vibrateOn ? { vibrate: [450, 150, 450, 150, 700] } : {})
+          });
           return;
         }
       } catch {}
       try {
-        const n = new Notification(title, opts);
+        // 일반 Notification 생성자는 vibrate/renotify 옵션을 넣으면 브라우저가 차단하므로 표준 속성만 전달
+        const n = new Notification(title, {
+          body,
+          tag: 'workout-rest-timer',
+          silent: soundOn
+        });
         n.onclick = () => { try { window.focus(); n.close(); } catch {} };
       } catch {}
     }
@@ -2824,11 +2877,15 @@
           _alarmAudioEl.muted = false;
           _alarmAudioEl.volume = 1.0;
           _alarmAudioEl.currentTime = 0;
-          _alarmAudioEl.play().catch(() => {});
-        } catch {}
-        playWebAudioChime();
+          const p = _alarmAudioEl.play();
+          if (p?.catch) p.catch(() => playWebAudioChime());
+        } catch {
+          playWebAudioChime();
+        }
       }
-      sendSystemRestNotification();
+      if (document.hidden) {
+        sendSystemRestNotification();
+      }
       if (fromUserGesture && !soundOn && !vibrateOn) {
         showToast('소리와 진동이 모두 꺼져 있어 화면 알림만 표시됩니다.', 'info');
       } else {
