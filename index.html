@@ -272,89 +272,150 @@
 
       <!-- TAB 6: 설정 / 백업 -->
       <section id="view-settings" class="hidden space-y-4">
-        <div>
-          <h2 class="text-lg font-extrabold tx">데이터 백업 및 설정</h2>
-          <p class="text-xs tx4">모든 기록은 기기 내부(localStorage)에 자동 저장됩니다.</p>
-        </div>
-
-        <div class="card rounded-2xl p-4 space-y-3">
+        <div id="settings-panel-main" class="space-y-4">
           <div>
-            <h3 class="text-sm font-extrabold tx">화면 테마 설정</h3>
-            <p class="text-xs tx4 mt-0.5">밝은 화이트(라이트) 또는 어두운(다크) 화면을 선택할 수 있습니다.</p>
+            <h2 class="text-lg font-extrabold tx">데이터 백업 및 설정</h2>
+            <p class="text-xs tx4">모든 기록은 기기 내부(localStorage)에 자동 저장됩니다.</p>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="theme-btn-light" onclick="setThemeSetting('light')" class="min-h-[48px] px-3 rounded-xl border text-xs flex items-center justify-center gap-1.5 transition active:scale-95 btn-on">☀️ 라이트 모드 (기본)</button>
-            <button type="button" id="theme-btn-dark" onclick="setThemeSetting('dark')" class="min-h-[48px] px-3 rounded-xl border text-xs flex items-center justify-center gap-1.5 transition active:scale-95 btn-off">🌙 다크 모드</button>
-          </div>
-        </div>
 
-        <div class="card rounded-2xl p-4 space-y-2.5">
-          <div>
-            <h3 class="text-sm font-extrabold tx">인바디 AI 정밀 분석 키 (선택사항)</h3>
-            <p class="text-xs tx4 mt-0.5">Gemini API 키를 입력하면 인바디 결과지 사진의 모든 수치와 하단 신체변화 그래프까지 한 번에 자동 추출합니다.</p>
-          </div>
-          <div class="flex gap-2">
-            <input type="password" id="geminiApiKeyInput" placeholder="AIza... (미입력 시 기본 내장 OCR 사용)" class="flex-1 min-h-[42px] px-3 rounded-xl inset text-xs tx2 focus:outline-none focus:border-emerald-500 select-text" />
-            <button type="button" onclick="saveGeminiApiKey()" class="min-h-[42px] px-3.5 rounded-xl btn-em text-xs font-extrabold shrink-0">저장</button>
-          </div>
-        </div>
-
-        <div class="card rounded-2xl p-4 space-y-2.5">
-          <div class="mb-1">
-            <h3 class="text-sm font-extrabold tx">데이터 백업 / 불러오기</h3>
-            <p class="text-xs tx4">기기 변경이나 브라우저 데이터 삭제에 대비해 파일로 보관하세요.</p>
-          </div>
-          <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3 space-y-1.5 text-[11px] leading-relaxed">
-            <p class="font-extrabold c-amb2">⚠️ 데이터 보관 및 삭제 주의 안내</p>
-            <p class="tx3">• 홈 화면에 추가해 앱처럼 사용하더라도 모든 기록(운동·루틴·인바디)은 <strong>앱을 설치한 인터넷 브라우저(Chrome · Safari)의 내부 저장소</strong>에 저장됩니다.</p>
-            <p class="tx3">• 단순 <strong>‘캐시된 이미지 및 파일’</strong>만 삭제할 때는 기록이 유지되지만, 브라우저 설정에서 <strong class="c-rose">‘쿠키 및 사이트 데이터’를 삭제</strong>하거나 <strong class="c-rose">홈 화면의 앱을 삭제</strong>하면 저장 공간이 초기화되어 모든 데이터가 함께 지워집니다.</p>
-            <p class="tx3">• 별도 외부 서버에 저장되지 않으므로 브라우저 정리나 기기 교체 전에는 반드시 아래 <strong>[💾 JSON 백업 내보내기]</strong>로 백업 파일을 받아 두세요.</p>
-          </div>
-          <button type="button" onclick="exportHistoryCSV()" class="w-full min-h-[46px] rounded-xl btn-em font-extrabold text-sm transition shadow-sm">📊 히스토리 CSV 내보내기 (엑셀용)</button>
-          <label class="w-full min-h-[46px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 c-em2 border border-emerald-500/40 font-extrabold text-sm flex items-center justify-center cursor-pointer transition">
-            <span>📥 히스토리 CSV 불러오기 (엑셀용)</span>
-            <input type="file" accept=".csv,text/csv" class="hidden" onchange="handleCsvFileSelect(event)" />
-          </label>
-          <button type="button" onclick="exportBackupJSON()" class="w-full min-h-[46px] rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition shadow-sm">💾 JSON 백업 내보내기</button>
-          <label class="w-full min-h-[46px] rounded-xl border font-bold text-sm flex items-center justify-center cursor-pointer transition btn-off">
-            <span>📂 JSON 백업 불러오기</span>
-            <input type="file" accept=".json,application/json" class="hidden" onchange="handleBackupFileSelect(event)" />
-          </label>
-        </div>
-
-        <div class="card rounded-2xl p-4 space-y-3.5">
-          <h3 class="text-sm font-extrabold tx">운동 및 타이머 환경 설정</h3>
-          <div class="flex items-center justify-between gap-2">
-            <div><p class="text-sm font-bold tx2">기본 휴식 시간 설정</p><p class="text-xs tx4">자동 시작 및 초기화 시 적용</p></div>
-            <select id="defaultRestSelect" onchange="updateDefaultRestSetting(this.value)" class="min-h-[42px] px-3.5 rounded-xl inset text-sm font-bold c-em focus:outline-none focus:border-emerald-500">
-              <option value="60">60초 (1분)</option><option value="90">90초 (1분 30초)</option><option value="120">120초 (2분)</option><option value="180">180초 (3분)</option>
-            </select>
-          </div>
-          <div class="flex items-center justify-between gap-2 border-t bd pt-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <p class="text-sm font-bold tx2">다른 앱 사용 중 백그라운드 알림</p>
-                <button type="button" onclick="showBgNotifHelp()" aria-label="백그라운드 알림 안내" title="백그라운드 알림 및 배터리 설정 안내" class="w-5 h-5 rounded-full ctrl text-[11px] font-black flex items-center justify-center active:scale-90 shrink-0">i</button>
-              </div>
-              <p id="bgNotifStatusText" class="text-xs tx4 mt-0.5">휴식 종료 시 상단 푸시 알림 및 진동 발송</p>
+          <div class="card rounded-2xl p-4 space-y-3">
+            <div>
+              <h3 class="text-sm font-extrabold tx">화면 테마 설정</h3>
+              <p class="text-xs tx4 mt-0.5">밝은 화이트(라이트) 또는 어두운(다크) 화면을 선택할 수 있습니다.</p>
             </div>
-            <button type="button" id="bgNotifPermBtn" onclick="requestBgNotificationPermission()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0">알림 허용</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="theme-btn-light" onclick="setThemeSetting('light')" class="min-h-[48px] px-3 rounded-xl border text-xs flex items-center justify-center gap-1.5 transition active:scale-95 btn-on">☀️ 라이트 모드 (기본)</button>
+              <button type="button" id="theme-btn-dark" onclick="setThemeSetting('dark')" class="min-h-[48px] px-3 rounded-xl border text-xs flex items-center justify-center gap-1.5 transition active:scale-95 btn-off">🌙 다크 모드</button>
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-2 border-t bd pt-3">
-            <div><p class="text-sm font-bold tx2">알림음 및 진동 테스트</p><p class="text-xs tx4">타이머 종료 시 비프음과 화면 알림 확인</p></div>
-            <button type="button" onclick="triggerTimerAlarmEffects()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-em active:scale-95 transition">알림 테스트</button>
+
+          <div class="card rounded-2xl p-4 space-y-2.5">
+            <div>
+              <h3 class="text-sm font-extrabold tx">인바디 AI 정밀 분석 키 (선택사항)</h3>
+              <p class="text-xs tx4 mt-0.5">Gemini API 키를 입력하면 인바디 결과지 사진의 모든 수치와 하단 신체변화 그래프까지 한 번에 자동 추출합니다.</p>
+            </div>
+            <div class="flex gap-2">
+              <input type="password" id="geminiApiKeyInput" placeholder="AIza... (미입력 시 기본 내장 OCR 사용)" class="flex-1 min-h-[42px] px-3 rounded-xl inset text-xs tx2 focus:outline-none focus:border-emerald-500 select-text" />
+              <button type="button" onclick="saveGeminiApiKey()" class="min-h-[42px] px-3.5 rounded-xl btn-em text-xs font-extrabold shrink-0">저장</button>
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-2 border-t bd pt-3">
-            <div><p class="text-sm font-bold tx2">4대 핵심 볼륨 지표 (MV · MRV)</p><p class="text-xs tx4">마이크 이즈라텔 박사 근비대 세트 기준표</p></div>
-            <button type="button" onclick="toggleModal('volumeLandmarksModal',true)" class="min-h-[42px] px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-xs font-bold c-sky border border-sky-500/30 active:scale-95 transition">지표 보기</button>
+
+          <div class="card rounded-2xl p-4 space-y-2.5">
+            <div class="mb-1">
+              <h3 class="text-sm font-extrabold tx">데이터 백업 / 불러오기</h3>
+              <p class="text-xs tx4">기기 변경이나 브라우저 데이터 삭제에 대비해 파일로 보관하세요.</p>
+            </div>
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3 space-y-1.5 text-[11px] leading-relaxed">
+              <p class="font-extrabold c-amb2">⚠️ 데이터 보관 및 삭제 주의 안내</p>
+              <p class="tx3">• 홈 화면에 추가해 앱처럼 사용하더라도 모든 기록(운동·루틴·인바디)은 <strong>앱을 설치한 인터넷 브라우저(Chrome · Safari)의 내부 저장소</strong>에 저장됩니다.</p>
+              <p class="tx3">• 단순 <strong>‘캐시된 이미지 및 파일’</strong>만 삭제할 때는 기록이 유지되지만, 브라우저 설정에서 <strong class="c-rose">‘쿠키 및 사이트 데이터’를 삭제</strong>하거나 <strong class="c-rose">홈 화면의 앱을 삭제</strong>하면 저장 공간이 초기화되어 모든 데이터가 함께 지워집니다.</p>
+              <p class="tx3">• 별도 외부 서버에 저장되지 않으므로 브라우저 정리나 기기 교체 전에는 반드시 아래 <strong>[💾 JSON 백업 내보내기]</strong>로 백업 파일을 받아 두세요.</p>
+            </div>
+            <button type="button" onclick="exportHistoryCSV()" class="w-full min-h-[46px] rounded-xl btn-em font-extrabold text-sm transition shadow-sm">📊 히스토리 CSV 내보내기 (엑셀용)</button>
+            <label class="w-full min-h-[46px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 c-em2 border border-emerald-500/40 font-extrabold text-sm flex items-center justify-center cursor-pointer transition">
+              <span>📥 히스토리 CSV 불러오기 (엑셀용)</span>
+              <input type="file" accept=".csv,text/csv" class="hidden" onchange="handleCsvFileSelect(event)" />
+            </label>
+            <button type="button" onclick="exportBackupJSON()" class="w-full min-h-[46px] rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition shadow-sm">💾 JSON 백업 내보내기</button>
+            <label class="w-full min-h-[46px] rounded-xl border font-bold text-sm flex items-center justify-center cursor-pointer transition btn-off">
+              <span>📂 JSON 백업 불러오기</span>
+              <input type="file" accept=".json,application/json" class="hidden" onchange="handleBackupFileSelect(event)" />
+            </label>
           </div>
-          <div class="flex items-center justify-between gap-2 border-t bd pt-3">
-            <div><p class="text-sm font-bold tx2">기본 예시 데이터로 초기화</p><p class="text-xs tx4">루틴·히스토리·인바디를 초기 기본 데이터로 되돌립니다</p></div>
-            <button type="button" onclick="confirmRestoreDefaultSample()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-extrabold c-sky active:scale-95 transition shrink-0">기본 복원</button>
+
+          <div class="card rounded-2xl p-4 space-y-3.5">
+            <h3 class="text-sm font-extrabold tx">운동 및 타이머 환경 설정</h3>
+            <div class="flex items-center justify-between gap-2">
+              <div><p class="text-sm font-bold tx2">기본 휴식 시간 설정</p><p class="text-xs tx4">자동 시작 및 초기화 시 적용</p></div>
+              <select id="defaultRestSelect" onchange="updateDefaultRestSetting(this.value)" class="min-h-[42px] px-3.5 rounded-xl inset text-sm font-bold c-em focus:outline-none focus:border-emerald-500">
+                <option value="60">60초 (1분)</option><option value="90">90초 (1분 30초)</option><option value="120">120초 (2분)</option><option value="180">180초 (3분)</option>
+              </select>
+            </div>
+            <button type="button" onclick="openSettingsSubPage('notif')" class="w-full flex items-center justify-between gap-2 border-t bd pt-3 text-left group active:scale-[0.99] transition">
+              <div class="min-w-0">
+                <p class="text-sm font-bold tx2 group-hover:text-emerald-500 transition">알림 설정 (소리 · 진동 · 백그라운드)</p>
+                <p id="settingsNotifSummaryText" class="text-xs tx4 mt-0.5 truncate">소리 켜짐 · 진동 켜짐</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="settingsNotifStateBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 c-em border border-emerald-500/30">ON</span>
+                <span class="text-lg font-black tx4 group-hover:text-emerald-500 transition">›</span>
+              </div>
+            </button>
+            <div class="flex items-center justify-between gap-2 border-t bd pt-3">
+              <div><p class="text-sm font-bold tx2">4대 핵심 볼륨 지표 (MV · MRV)</p><p class="text-xs tx4">마이크 이즈라텔 박사 근비대 세트 기준표</p></div>
+              <button type="button" onclick="toggleModal('volumeLandmarksModal',true)" class="min-h-[42px] px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-xs font-bold c-sky border border-sky-500/30 active:scale-95 transition">지표 보기</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 border-t bd pt-3">
+              <div><p class="text-sm font-bold tx2">기본 예시 데이터로 초기화</p><p class="text-xs tx4">루틴·히스토리·인바디를 초기 기본 데이터로 되돌립니다</p></div>
+              <button type="button" onclick="confirmRestoreDefaultSample()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-extrabold c-sky active:scale-95 transition shrink-0">기본 복원</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 border-t bd pt-3">
+              <div><p class="text-sm font-bold c-rose">운동 기록 히스토리 전체 삭제</p><p class="text-xs tx4">저장된 모든 과거 운동 기록을 초기화합니다</p></div>
+              <button type="button" onclick="confirmDeleteAllHistory()" class="min-h-[42px] px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-extrabold c-rose border border-rose-500/35 active:scale-95 transition shrink-0">전체 삭제</button>
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-2 border-t bd pt-3">
-            <div><p class="text-sm font-bold c-rose">운동 기록 히스토리 전체 삭제</p><p class="text-xs tx4">저장된 모든 과거 운동 기록을 초기화합니다</p></div>
-            <button type="button" onclick="confirmDeleteAllHistory()" class="min-h-[42px] px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-extrabold c-rose border border-rose-500/35 active:scale-95 transition shrink-0">전체 삭제</button>
+        </div>
+
+        <!-- 알림 전용 설정 서브 화면 -->
+        <div id="settings-panel-notif" class="hidden space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" onclick="openSettingsSubPage('main')" aria-label="환경설정으로 돌아가기"
+                class="min-h-[40px] min-w-[40px] rounded-xl surf tx2 hover:text-emerald-500 flex items-center justify-center font-black text-base active:scale-95 transition shrink-0">←</button>
+              <div class="min-w-0">
+                <h2 class="text-lg font-extrabold tx leading-tight">알림 설정</h2>
+                <p class="text-xs tx4 mt-0.5 truncate">휴식 타이머 종료 시 소리·진동 및 백그라운드 알림</p>
+              </div>
+            </div>
+            <button type="button" onclick="showBgNotifHelp()" aria-label="백그라운드 알림 안내" title="백그라운드 알림 및 배터리 설정 안내"
+              class="w-7 h-7 rounded-full ctrl text-xs font-black flex items-center justify-center active:scale-90 shrink-0">i</button>
+          </div>
+
+          <div class="card rounded-2xl p-4 space-y-4">
+            <h3 class="text-sm font-extrabold tx">휴식 종료 알림 방식</h3>
+
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div class="min-w-0">
+                <p class="text-sm font-bold tx2">알림 소리</p>
+                <p class="text-xs tx4 mt-0.5">휴식 시간 종료 시 비프 알람음 재생</p>
+              </div>
+              <span class="relative inline-flex items-center shrink-0">
+                <input type="checkbox" id="alarmSoundToggle" class="sr-only peer" onchange="toggleAlarmOption('alarmSound', this.checked)" />
+                <span class="toggle-track w-11 h-6 rounded-full peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:rounded-full after:h-5 after:w-5 after:transition-all"></span>
+              </span>
+            </label>
+
+            <label class="flex items-center justify-between gap-3 border-t bd pt-3.5 cursor-pointer">
+              <div class="min-w-0">
+                <p class="text-sm font-bold tx2">진동 알림</p>
+                <p class="text-xs tx4 mt-0.5">휴식 시간 종료 시 스마트폰 진동 울림</p>
+              </div>
+              <span class="relative inline-flex items-center shrink-0">
+                <input type="checkbox" id="alarmVibrateToggle" class="sr-only peer" onchange="toggleAlarmOption('alarmVibrate', this.checked)" />
+                <span class="toggle-track w-11 h-6 rounded-full peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:rounded-full after:h-5 after:w-5 after:transition-all"></span>
+              </span>
+            </label>
+
+            <div class="flex items-center justify-between gap-2 border-t bd pt-3.5">
+              <div>
+                <p class="text-sm font-bold tx2">현재 설정으로 알림 테스트</p>
+                <p class="text-xs tx4 mt-0.5">켜져 있는 소리와 진동이 정상 작동하는지 확인</p>
+              </div>
+              <button type="button" onclick="triggerTimerAlarmEffects(true)" class="min-h-[42px] px-4 rounded-xl btn-em text-xs font-extrabold active:scale-95 transition shrink-0">알림 테스트</button>
+            </div>
+          </div>
+
+          <div class="card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <p class="text-sm font-extrabold tx">다른 앱 사용 중 백그라운드 알림</p>
+                  <button type="button" onclick="showBgNotifHelp()" aria-label="백그라운드 알림 안내" class="w-5 h-5 rounded-full ctrl text-[11px] font-black flex items-center justify-center active:scale-90 shrink-0">i</button>
+                </div>
+                <p id="bgNotifStatusText" class="text-xs tx4 mt-1">휴식 종료 시 상단 푸시 알림 및 진동 발송</p>
+              </div>
+              <button type="button" id="bgNotifPermBtn" onclick="requestBgNotificationPermission()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0">알림 허용</button>
+            </div>
           </div>
         </div>
       </section>
@@ -561,7 +622,7 @@
         { id: 'ib-1796744196888-f5k1f', date: '2023-11-09', weight: 61.8, smm: 31.8, bfm: 5.7, pbf: 9.3, bmi: 21.4, bmr: 1581, score: 80 },
         { id: 'ib-1796748346808-kuug8', date: '2023-11-02', weight: 60.8, smm: 30.8, pbf: 11, bfm: 6.7, bmi: 21, bmr: 1539, score: 77 }
       ],
-      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', defaultSeededV2: true }
+      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmSound: true, alarmVibrate: true, defaultSeededV2: true }
     };
     const DEFAULT_ROUTINES = DEFAULT_BACKUP_DATA.routines;
 
@@ -595,7 +656,7 @@
       activeSession: { routineId: 'day-1', routineName: '', exercises: [] },
       history: [],
       inbody: [],
-      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '' }
+      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmSound: true, alarmVibrate: true }
     };
     const ui = {
       weakId: 'upper-chest', expAct: {}, expHist: {}, editDateHist: {}, editEx: {}, editMemo: {}, editActMemo: {},
@@ -603,7 +664,7 @@
       calY: new Date().getFullYear(), calM: new Date().getMonth(), calDate: '',
       inbodyMetric: 'all', inbodyDraft: null, inbodyEditId: null,
       statsMuscle: 'ALL', statsExercise: '', statsChartMode: 'maxWeight',
-      timer: { sec: 90, endAt: 0, running: false, id: null }
+      timer: { sec: 90, endAt: 0, running: false, id: null, worker: null, pendingReturnVibrateAt: 0 }
     };
 
     const $ = id => document.getElementById(id);
@@ -745,6 +806,8 @@
             timerEndAt: Number(p.settings?.timerEndAt) || 0,
             timerPausedSec: Number(p.settings?.timerPausedSec) || 0,
             geminiApiKey: p.settings?.geminiApiKey || '',
+            alarmSound: p.settings?.alarmSound ?? true,
+            alarmVibrate: p.settings?.alarmVibrate ?? true,
             defaultSeededV2: p.settings?.defaultSeededV2 ?? true
           };
           if (p.activeSession?.exercises?.length) {
@@ -1005,9 +1068,8 @@
         return `
           <div onclick="event.stopPropagation()" class="${isAct ? 'pt-1' : 'mt-2.5 pt-2 border-t bd'} space-y-1.5">
             <label class="block text-[10px] font-bold c-amb2">${isAct ? '메모' : '종목 메모'}</label>
-            <textarea id="${inpId}" rows="2" placeholder="자극 포인트, 머신 세팅, 컨디션·통증 등 메모 입력"
+            <textarea id="${inpId}" rows="3" enterkeyhint="enter" placeholder="자극 포인트, 머신 세팅, 컨디션·통증 등 메모 입력"
               oninput="syncMemoBox('${scope}',${extraArgs},this.value)"
-              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();closeMemoBox('${scope}',${extraArgs},this);}"
               class="w-full p-2.5 rounded-xl ${isAct ? 'inset' : 'surf'} border border-amber-500/60 text-xs tx2 leading-relaxed focus:outline-none select-text">${esc(memo || '')}</textarea>
             <div class="flex justify-end">
               <button type="button" onclick="event.stopPropagation();closeMemoBox('${scope}',${extraArgs},this)" class="min-h-[32px] px-3 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black">${isAct ? '완료' : '저장'}</button>
@@ -1015,7 +1077,7 @@
           </div>`;
       }
       if (memo) {
-        return `<button type="button" onclick="event.stopPropagation();openMemoBox('${scope}',${extraArgs})" class="w-full ${isAct ? '' : 'mt-2'} px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/30 text-left flex items-start justify-between gap-2 transition"><span class="text-[11px] c-amb2 leading-relaxed">📝 ${esc(memo)}</span><span class="text-[10px] font-bold c-amb shrink-0">메모 수정</span></button>`;
+        return `<button type="button" onclick="event.stopPropagation();openMemoBox('${scope}',${extraArgs})" class="w-full ${isAct ? '' : 'mt-2'} px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/30 text-left flex items-start justify-between gap-2 transition"><span class="flex items-start gap-1.5 min-w-0 flex-1"><span class="text-[11px] leading-relaxed shrink-0" aria-hidden="true">📝</span><span class="text-[11px] c-amb2 leading-relaxed whitespace-pre-line break-words min-w-0 flex-1">${esc(memo)}</span></span><span class="text-[10px] font-bold c-amb shrink-0">메모 수정</span></button>`;
       }
       return `<button type="button" onclick="event.stopPropagation();openMemoBox('${scope}',${extraArgs})" class="${isAct ? 'py-0.5' : 'mt-1.5'} text-[11px] font-bold tx4 hover:text-amber-500">+ 메모 추가</button>`;
     }
@@ -1036,7 +1098,7 @@
         if (ex) { ex.memo = String(val || ''); saveState(); }
       } else {
         const ex = appState.history.find(h => h.id === a)?.exercises[b];
-        if (ex) { ex.memo = String(val || '').trim(); saveState(); }
+        if (ex) { ex.memo = String(val || ''); saveState(); }
       }
     }
     function closeMemoBox(scope, a, b, el) {
@@ -2044,7 +2106,7 @@
             <button type="button" onclick="toggleHistExEdit('${sid}',${ei})" class="min-h-[36px] px-2.5 rounded-lg btn-em text-[11px] font-black shrink-0">완료</button>
           </div>
           <div class="space-y-1.5">${(ex.sets || []).map((s, si) => `<div class="flex items-center gap-1 surf rounded-xl p-1"><span class="text-[10px] font-black w-7 text-center shrink-0 ${cardio ? 'c-sky' : 'tx4'}">${cardio ? `${si+1}구간` : `${si+1}S`}</span>${buildSetSteppersHtml('hist', sid, ei, si, s, cardio, curUnit, 'inset')}<button type="button" onclick="mutateSets('hist','${sid}',${ei},${si})" class="min-h-[34px] min-w-[22px] tx4 hover:text-rose-500 text-xs font-bold shrink-0">✕</button></div>`).join('')}</div>
-          <div><label class="block text-[10px] font-bold c-amb2 mb-1">종목 메모</label><input type="text" value="${esc(ex.memo || '')}" placeholder="자극 포인트, 의자 높이, 통증 여부 등 메모 입력" onchange="updateHistEx('${sid}',${ei},'memo',this.value)" class="w-full min-h-[38px] px-3 rounded-lg surf text-xs tx2 focus:outline-none focus:border-amber-400 select-text" /></div>
+          <div><label class="block text-[10px] font-bold c-amb2 mb-1">종목 메모</label><textarea rows="2" enterkeyhint="enter" placeholder="자극 포인트, 의자 높이, 통증 여부 등 메모 입력" onchange="updateHistEx('${sid}',${ei},'memo',this.value)" class="w-full p-2.5 rounded-lg surf text-xs tx2 leading-relaxed focus:outline-none focus:border-amber-400 select-text">${esc(ex.memo || '')}</textarea></div>
         </div>`;
     }
 
@@ -2440,6 +2502,81 @@
     }
 
     /* ================= 11. 타이머 ================= */
+    let _sharedAudioCtx = null, _alarmAudioEl = null, _alarmWavUrl = '';
+
+    function getAlarmWavUrl() {
+      if (_alarmWavUrl) return _alarmWavUrl;
+      const sampleRate = 22050, durationSec = 1.05, numSamples = Math.floor(sampleRate * durationSec);
+      const dataBytes = numSamples * 2, buf = new ArrayBuffer(44 + dataBytes), view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataBytes, true); writeStr(8, 'WAVE');
+      writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+      writeStr(36, 'data'); view.setUint32(40, dataBytes, true);
+
+      const beeps = [[0.00, 0.22, 880], [0.28, 0.50, 880], [0.56, 1.00, 1174.66]];
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        let sample = 0;
+        for (const [st, en, freq] of beeps) {
+          if (t >= st && t <= en) {
+            const rel = t - st, rem = en - t;
+            const env = Math.min(1, rel / 0.012) * Math.min(1, rem / 0.045);
+            sample = env * 0.85 * (0.72 * Math.sin(2 * Math.PI * freq * t) + 0.28 * Math.sin(2 * Math.PI * freq * 2 * t));
+            break;
+          }
+        }
+        view.setInt16(44 + i * 2, Math.max(-32767, Math.min(32767, Math.round(sample * 32767))), true);
+      }
+      _alarmWavUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      return _alarmWavUrl;
+    }
+
+    function unlockTimerMedia() {
+      try {
+        if (!_alarmAudioEl) {
+          _alarmAudioEl = new Audio(getAlarmWavUrl());
+          _alarmAudioEl.preload = 'auto';
+        }
+        _alarmAudioEl.muted = true;
+        const p = _alarmAudioEl.play();
+        if (p?.then) {
+          p.then(() => { _alarmAudioEl.pause(); _alarmAudioEl.currentTime = 0; _alarmAudioEl.muted = false; })
+           .catch(() => { _alarmAudioEl.muted = false; });
+        } else {
+          _alarmAudioEl.pause(); _alarmAudioEl.currentTime = 0; _alarmAudioEl.muted = false;
+        }
+      } catch {}
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          if (!_sharedAudioCtx || _sharedAudioCtx.state === 'closed') _sharedAudioCtx = new AC();
+          if (_sharedAudioCtx.state === 'suspended') _sharedAudioCtx.resume().catch(() => {});
+        }
+      } catch {}
+    }
+
+    function startTimerWorker() {
+      stopTimerWorker();
+      try {
+        const code = 'const id=setInterval(()=>postMessage(1),250);self.onmessage=e=>{if(e.data==="stop"){clearInterval(id);self.close();}};';
+        const url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+        const w = new Worker(url);
+        w._url = url;
+        w.onmessage = () => syncRunningTimer(true);
+        ui.timer.worker = w;
+      } catch {}
+    }
+
+    function stopTimerWorker() {
+      if (ui.timer.worker) {
+        try { ui.timer.worker.postMessage('stop'); ui.timer.worker.terminate(); } catch {}
+        if (ui.timer.worker._url) try { URL.revokeObjectURL(ui.timer.worker._url); } catch {}
+        ui.timer.worker = null;
+      }
+    }
+
     function persistTimerState() {
       appState.settings.timerEndAt = ui.timer.running ? ui.timer.endAt : 0;
       appState.settings.timerPausedSec = ui.timer.running ? 0 : ui.timer.sec;
@@ -2481,18 +2618,19 @@
       const left = Math.ceil((ui.timer.endAt - Date.now()) / 1000);
       if (left <= 0) {
         clearInterval(ui.timer.id); ui.timer.id = null;
+        stopTimerWorker();
         ui.timer.running = false; ui.timer.endAt = 0;
         ui.timer.sec = appState.settings.defaultRestSeconds || 90;
         persistTimerState(); updateTimerUI();
-        if (triggerAlarm) triggerTimerAlarmEffects();
+        if (triggerAlarm) triggerTimerAlarmEffects(false);
       } else if (left !== ui.timer.sec) {
         ui.timer.sec = left;
         updateTimerUI();
       }
     }
     const showBgNotifHelp = () => showModal({
-      title: '백그라운드 알림 · 배터리 설정 안내',
-      message: "다른 앱을 실행 중이거나 화면이 잠긴 상태에서도 휴식 종료 시 상단 푸시 알림과 진동으로 알려드립니다.\n\n(참고: 스마트폰 배터리 절전 모드에서는 백그라운드 탭 주기가 수 초 늦어질 수 있으니, 크롬/삼성 인터넷의 배터리 사용량 설정을 '제한 없음'으로 두시면 가장 정확하게 울립니다.)",
+      title: '백그라운드 알림 · 사운드 · 배터리 안내',
+      message: "휴식 타이머가 시작되면 오디오 채널이 활성화되어 다른 앱을 보거나 화면이 꺼진 상태에서도 종료 시 알람음이 울립니다.\n\n• 스마트폰 미디어 음량이 켜져 있어야 알람 소리가 들립니다.\n• 무음/진동 모드에서도 진동을 받으려면 상단 [알림 허용]을 켜 주세요.\n• (참고: 스마트폰 배터리 절전 모드에서는 백그라운드 탭 주기가 수 초 늦어질 수 있으니, 크롬/삼성 인터넷의 배터리 사용량 설정을 '제한 없음'으로 두시면 가장 정확하게 울립니다.)",
       buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }]
     });
 
@@ -2522,39 +2660,73 @@
 
     function updateBgNotifUI() {
       const btn = $('bgNotifPermBtn'), txt = $('bgNotifStatusText');
-      if (!btn || !txt) return;
-      if (!('Notification' in window)) {
-        btn.textContent = '미지원';
-        txt.textContent = '현재 브라우저에서 푸시 알림을 지원하지 않습니다';
-        return;
+      if (btn && txt) {
+        if (!('Notification' in window)) {
+          btn.textContent = '미지원';
+          txt.textContent = '현재 브라우저에서 푸시 알림을 지원하지 않습니다';
+        } else {
+          const perm = Notification.permission;
+          if (perm === 'granted') {
+            btn.textContent = '허용됨 ✓';
+            btn.className = 'min-h-[42px] px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-extrabold c-em shrink-0';
+            txt.textContent = '다른 앱 사용 중에도 휴식 종료 시 알림·진동이 울립니다';
+          } else if (perm === 'denied') {
+            btn.textContent = '차단됨';
+            btn.className = 'min-h-[42px] px-4 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs font-extrabold c-rose shrink-0';
+            txt.textContent = '브라우저 주소창 자물쇠 메뉴에서 알림을 허용해 주세요';
+          } else {
+            btn.textContent = '알림 허용';
+            btn.className = 'min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0';
+            txt.textContent = '휴식 종료 시 상단 푸시 알림 및 진동 발송';
+          }
+        }
       }
-      const perm = Notification.permission;
-      if (perm === 'granted') {
-        btn.textContent = '허용됨 ✓';
-        btn.className = 'min-h-[42px] px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-extrabold c-em shrink-0';
-        txt.textContent = '다른 앱 사용 중에도 휴식 종료 시 알림·진동이 울립니다';
-      } else if (perm === 'denied') {
-        btn.textContent = '차단됨';
-        btn.className = 'min-h-[42px] px-4 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs font-extrabold c-rose shrink-0';
-        txt.textContent = '브라우저 주소창 자물쇠 메뉴에서 알림을 허용해 주세요';
-      } else {
-        btn.textContent = '알림 허용';
-        btn.className = 'min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0';
-        txt.textContent = '휴식 종료 시 상단 푸시 알림 및 진동 발송';
+      const soundOn = appState.settings.alarmSound !== false;
+      const vibrateOn = appState.settings.alarmVibrate !== false;
+      const sumEl = $('settingsNotifSummaryText'), badgeEl = $('settingsNotifStateBadge');
+      if (sumEl) {
+        const parts = [`소리 ${soundOn ? '켜짐' : '꺼짐'}`, `진동 ${vibrateOn ? '켜짐' : '꺼짐'}`];
+        if ('Notification' in window && Notification.permission === 'granted') parts.push('백그라운드 허용됨');
+        sumEl.textContent = parts.join(' · ');
       }
+      if (badgeEl) {
+        const anyOn = soundOn || vibrateOn;
+        badgeEl.textContent = anyOn ? 'ON' : 'OFF';
+        badgeEl.className = anyOn
+          ? 'text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 c-em border border-emerald-500/30'
+          : 'text-[11px] font-extrabold px-2 py-0.5 rounded-md inset tx4 border bd';
+      }
+    }
+
+    function openSettingsSubPage(page) {
+      const isNotif = page === 'notif';
+      $('settings-panel-main')?.classList.toggle('hidden', isNotif);
+      $('settings-panel-notif')?.classList.toggle('hidden', !isNotif);
+      document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAlarmOption(key, checked) {
+      appState.settings[key] = !!checked;
+      saveState();
+      updateBgNotifUI();
+      const label = key === 'alarmSound' ? '알림 소리' : '진동 알림';
+      showToast(`${label}가 ${checked ? '켜졌습니다.' : '꺼졌습니다.'}`, 'info');
     }
 
     function startTimer(seconds) {
       const sec = Math.max(5, Math.round(Number(seconds) || appState.settings.defaultRestSeconds || 90));
       if (ui.lastCompletedSetRef) ui.lastCompletedSetRef.restAfterSec = sec;
+      unlockTimerMedia();
       if ('Notification' in window && Notification.permission === 'default') {
         requestBgNotificationPermission(true);
       }
       clearInterval(ui.timer.id);
+      stopTimerWorker();
       ui.timer.sec = sec;
       ui.timer.endAt = Date.now() + sec * 1000;
       ui.timer.running = true;
       ui.timer.id = setInterval(() => syncRunningTimer(true), 250);
+      startTimerWorker();
       persistTimerState();
       updateTimerUI();
     }
@@ -2564,6 +2736,7 @@
         syncRunningTimer(false);
         clearInterval(ui.timer.id);
         ui.timer.id = null;
+        stopTimerWorker();
         ui.timer.running = false;
         ui.timer.endAt = 0;
         persistTimerState();
@@ -2576,6 +2749,7 @@
     function resetTimer() {
       clearInterval(ui.timer.id);
       ui.timer.id = null;
+      stopTimerWorker();
       ui.timer.running = false;
       ui.timer.endAt = 0;
       ui.timer.sec = appState.settings.defaultRestSeconds || 90;
@@ -2583,44 +2757,83 @@
       updateTimerUI();
     }
 
-    function triggerTimerAlarmEffects() {
-      try { navigator.vibrate?.([300, 120, 300, 120, 450]); } catch {}
+    async function sendSystemRestNotification() {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const soundOn = appState.settings.alarmSound !== false;
+      const vibrateOn = appState.settings.alarmVibrate !== false;
+      const title = '⏱ 휴식 시간 종료! (WORKOUT)';
+      const opts = {
+        body: '휴식이 끝났습니다. 다음 세트를 시작하세요!',
+        tag: 'workout-rest-timer',
+        renotify: true,
+        requireInteraction: true,
+        silent: !soundOn,
+        ...(vibrateOn ? { vibrate: [450, 150, 450, 150, 700] } : {})
+      };
+      try {
+        const reg = await navigator.serviceWorker?.getRegistration?.();
+        if (reg?.showNotification) {
+          await reg.showNotification(title, opts);
+          return;
+        }
+      } catch {}
+      try {
+        const n = new Notification(title, opts);
+        n.onclick = () => { try { window.focus(); n.close(); } catch {} };
+      } catch {}
+    }
+
+    function playWebAudioChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!_sharedAudioCtx || _sharedAudioCtx.state === 'closed') _sharedAudioCtx = new AC();
+        const ctx = _sharedAudioCtx;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        [0, 0.28, 0.56].forEach((offset, idx) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(idx === 2 ? 1174.66 : 880, ctx.currentTime + offset);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + offset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + (idx === 2 ? 0.42 : 0.22));
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + (idx === 2 ? 0.44 : 0.24));
+        });
+      } catch {}
+    }
+
+    function triggerTimerAlarmEffects(fromUserGesture = false) {
+      const soundOn = appState.settings.alarmSound !== false;
+      const vibrateOn = appState.settings.alarmVibrate !== false;
+      if (fromUserGesture && soundOn) unlockTimerMedia();
+      if (vibrateOn) {
+        try { navigator.vibrate?.([450, 150, 450, 150, 700]); } catch {}
+        if (document.hidden) ui.timer.pendingReturnVibrateAt = Date.now();
+      }
       const flash = $('screenFlashOverlay');
       if (flash) {
         flash.classList.remove('animate-border-flash');
         void flash.offsetWidth;
         flash.classList.add('animate-border-flash');
       }
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) {
-          const ctx = new AC();
-          [0, 0.22, 0.44].forEach((offset, idx) => {
-            const osc = ctx.createOscillator(), gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(idx === 2 ? 1046.5 : 880, ctx.currentTime + offset);
-            gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
-            gain.gain.exponentialRampToValueAtTime(0.28, ctx.currentTime + offset + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(ctx.currentTime + offset);
-            osc.stop(ctx.currentTime + offset + 0.19);
-          });
-          setTimeout(() => ctx.close?.().catch?.(() => {}), 900);
-        }
-      } catch {}
-      if ('Notification' in window && Notification.permission === 'granted') {
+      if (soundOn) {
         try {
-          const n = new Notification('⏱ 휴식 시간 종료! (WORKOUT)', {
-            body: '휴식이 끝났습니다. 다음 세트를 시작하세요!',
-            tag: 'workout-rest-timer',
-            renotify: true,
-            vibrate: [300, 120, 300]
-          });
-          n.onclick = () => { try { window.focus(); n.close(); } catch {} };
+          if (!_alarmAudioEl) _alarmAudioEl = new Audio(getAlarmWavUrl());
+          _alarmAudioEl.muted = false;
+          _alarmAudioEl.volume = 1.0;
+          _alarmAudioEl.currentTime = 0;
+          _alarmAudioEl.play().catch(() => {});
         } catch {}
+        playWebAudioChime();
       }
-      showToast('⏱ 휴식 시간이 종료되었습니다! 다음 세트를 진행하세요.', 'success');
+      sendSystemRestNotification();
+      if (fromUserGesture && !soundOn && !vibrateOn) {
+        showToast('소리와 진동이 모두 꺼져 있어 화면 알림만 표시됩니다.', 'info');
+      } else {
+        showToast('⏱ 휴식 시간이 종료되었습니다! 다음 세트를 진행하세요.', 'success');
+      }
     }
 
     function toggleAutoStartSetting(checked) {
@@ -2658,7 +2871,7 @@
       else if (tab === 'inbody') renderInbody();
       else if (tab === 'stats') renderStats();
       else if (tab === 'history') renderHistory();
-      else if (tab === 'settings') syncSettingsUI();
+      else if (tab === 'settings') { openSettingsSubPage('main'); syncSettingsUI(); }
     }
 
     function syncSettingsUI() {
@@ -2669,6 +2882,10 @@
       if (restEl) restEl.value = String(appState.settings.defaultRestSeconds || 90);
       const keyEl = $('geminiApiKeyInput');
       if (keyEl) keyEl.value = appState.settings.geminiApiKey || '';
+      const soundEl = $('alarmSoundToggle');
+      if (soundEl) soundEl.checked = appState.settings.alarmSound !== false;
+      const vibEl = $('alarmVibrateToggle');
+      if (vibEl) vibEl.checked = appState.settings.alarmVibrate !== false;
       updateBgNotifUI();
     }
 
@@ -2698,6 +2915,7 @@
         ui.timer.running = true;
         ui.timer.sec = Math.ceil((ui.timer.endAt - Date.now()) / 1000);
         ui.timer.id = setInterval(() => syncRunningTimer(true), 250);
+        startTimerWorker();
       } else {
         ui.timer.running = false;
         ui.timer.endAt = 0;
@@ -2708,7 +2926,13 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && ui.timer.running) syncRunningTimer(true);
+      if (!document.hidden) {
+        if (ui.timer.running) syncRunningTimer(true);
+        if (appState.settings.alarmVibrate !== false && ui.timer.pendingReturnVibrateAt && Date.now() - ui.timer.pendingReturnVibrateAt < 20000) {
+          ui.timer.pendingReturnVibrateAt = 0;
+          try { navigator.vibrate?.([350, 120, 450]); } catch {}
+        }
+      }
     });
 
     if (document.readyState === 'loading') {
