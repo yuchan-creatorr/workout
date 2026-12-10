@@ -1323,6 +1323,7 @@
     }
     function enableWidgetDrag(box, scope) {
       if (!box || box._wd) return; box._wd = true;
+      let lastSwap = 0;
       let timer = null, item = null, drag = false, sx = 0, sy = 0, px = 0, py = 0, s0 = 0, iTop = 0, iLeft = 0, raf = 0;
       let sc = null; // 실제로 스크롤되는 요소 (이 앱은 페이지 전체가 스크롤됨)
       const findScroller = () => { for (let el = box.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) { const oy = getComputedStyle(el).overflowY; if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el; } return document.scrollingElement || document.documentElement; };
@@ -1339,11 +1340,20 @@
         const lay = o => { const left = br.left + o.offsetLeft - minL, top = br.top + o.offsetTop - minT; return { left, top, right: left + o.offsetWidth, bottom: top + o.offsetHeight, width: o.offsetWidth, height: o.offsetHeight }; };
         // 기준점 = 손가락 위치가 아니라 '들고 있는 카드 자체의 중앙'
         const ds = sc ? sc.scrollTop - s0 : 0, cx = br.left - minL + iLeft + (px - sx) + item.offsetWidth / 2, cy = br.top - minT + iTop + (py - sy) + ds + item.offsetHeight / 2;
-        const over = list.find(o => { if (o === item) return false; const r = lay(o); return cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom; });
-        if (!over) return;
-        const r = lay(over), sameRow = Math.abs(over.offsetTop - item.offsetTop) < 8, after = !!(item.compareDocumentPosition(over) & Node.DOCUMENT_POSITION_FOLLOWING);
-        const past = sameRow ? (after ? cx > r.left + r.width / 2 : cx < r.left + r.width / 2) : (after ? cy > r.top + r.height / 2 : cy < r.top + r.height / 2);
-        if (!past) return;
+        // 가로(같은 줄)와 세로(다른 줄)를 따로 판정해서, 중앙 근처에서 사방으로 번갈아 움직이는 일이 없게 한다
+        const ctr = o => { const r = lay(o); return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; }, own = lay(item), ic = ctr(item);
+        let over = null;
+        const mate = list.find(o => o !== item && Math.abs(o.offsetTop - item.offsetTop) < 8);
+        if (mate && cy >= own.top && cy <= own.bottom) { // 가로: 같은 줄 안에서 움직일 때만. 두 칸의 중앙선(= 한 줄 전체의 가운데)을 넘으면 교체
+          const oc = ctr(mate), mid = (ic.x + oc.x) / 2;
+          if (oc.x > ic.x ? cx > mid + 8 : cx < mid - 8) over = mate;
+        }
+        if (!over) { // 세로: 다른 줄의 카드 위로 들어가 그 카드의 중앙선을 넘으면 교체 (기존 방식)
+          const cand = list.find(o => { if (o === item || Math.abs(o.offsetTop - item.offsetTop) < 8) return false; const r = lay(o); return cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom; });
+          if (cand) { const r = lay(cand), fol = !!(item.compareDocumentPosition(cand) & Node.DOCUMENT_POSITION_FOLLOWING); if (fol ? cy > r.top + r.height / 2 : cy < r.top + r.height / 2) over = cand; }
+        }
+        if (!over || Date.now() - lastSwap < 120) return;
+        const after = !!(item.compareDocumentPosition(over) & Node.DOCUMENT_POSITION_FOLLOWING); lastSwap = Date.now();
         const others = items().filter(o => o !== item), before = new Map(others.map(o => [o, o.getBoundingClientRect()]));
         after ? over.after(item) : over.before(item);
         if (scope === 'workout') layoutWorkoutGrid();
