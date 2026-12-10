@@ -96,6 +96,24 @@
 
   <div id="screenFlashOverlay" class="pointer-events-none fixed inset-0 z-50 border-[10px] border-emerald-400 opacity-0 shadow-[inset_0_0_40px_rgba(52,211,153,0.6)]"></div>
 
+  <!-- 상단 헤드업 알림 배너 -->
+  <div id="topAlertBanner" onclick="hideTopAlertBanner()"
+    class="fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 -translate-y-28 opacity-0 pointer-events-none z-50 w-[calc(100%-1.5rem)] max-w-[448px] card border-2 border-emerald-500 rounded-2xl p-3.5 shadow-2xl transition-all duration-300 cursor-pointer">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 c-em flex items-center justify-center text-lg font-black shrink-0">⏱</div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-extrabold c-em uppercase tracking-wider">WORKOUT 알림</span>
+          <span class="text-[10px] font-bold tx4">지금</span>
+        </div>
+        <p id="topAlertTitle" class="text-xs font-black tx mt-0.5 truncate">휴식 시간 종료!</p>
+        <p id="topAlertBody" class="text-[11px] tx3 truncate">휴식이 끝났습니다. 다음 세트를 시작하세요!</p>
+      </div>
+      <button type="button" onclick="event.stopPropagation();hideTopAlertBanner()" aria-label="알림 닫기"
+        class="min-h-[32px] min-w-[32px] rounded-lg ctrl text-xs font-bold flex items-center justify-center shrink-0">✕</button>
+    </div>
+  </div>
+
   <div id="appShell" class="app-shell w-full max-w-[480px] min-h-screen min-h-[100dvh] border-x flex flex-col relative shadow-2xl">
     <!-- 상단 헤더 & 5단 네비게이션 -->
     <header class="glass-bar sticky top-0 z-30 backdrop-blur-md border-b px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-2">
@@ -333,8 +351,8 @@
             </div>
             <button type="button" onclick="openSettingsSubPage('notif')" class="w-full flex items-center justify-between gap-2 border-t bd pt-3 text-left group active:scale-[0.99] transition">
               <div class="min-w-0">
-                <p class="text-sm font-bold tx2 group-hover:text-emerald-500 transition">알림 설정 (소리 · 진동 · 백그라운드)</p>
-                <p id="settingsNotifSummaryText" class="text-xs tx4 mt-0.5 truncate">소리 켜짐 · 진동 켜짐</p>
+                <p class="text-sm font-bold tx2 group-hover:text-emerald-500 transition">알림 설정 (알림 배너 · 진동)</p>
+                <p id="settingsNotifSummaryText" class="text-xs tx4 mt-0.5 truncate">알림 배너 켜짐 · 진동 켜짐</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span id="settingsNotifStateBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 c-em border border-emerald-500/30">ON</span>
@@ -364,7 +382,7 @@
                 class="min-h-[40px] min-w-[40px] rounded-xl surf tx2 hover:text-emerald-500 flex items-center justify-center font-black text-base active:scale-95 transition shrink-0">←</button>
               <div class="min-w-0">
                 <h2 class="text-lg font-extrabold tx leading-tight">알림 설정</h2>
-                <p class="text-xs tx4 mt-0.5 truncate">휴식 타이머 종료 시 소리·진동 및 백그라운드 알림</p>
+                <p class="text-xs tx4 mt-0.5 truncate">휴식 타이머 종료 시 알림 배너 및 진동 설정</p>
               </div>
             </div>
             <button type="button" onclick="showBgNotifHelp()" aria-label="백그라운드 알림 안내" title="백그라운드 알림 및 배터리 설정 안내"
@@ -376,11 +394,11 @@
 
             <label class="flex items-center justify-between gap-3 cursor-pointer">
               <div class="min-w-0">
-                <p class="text-sm font-bold tx2">알림 소리</p>
-                <p class="text-xs tx4 mt-0.5">휴식 시간 종료 시 비프 알람음 재생</p>
+                <p class="text-sm font-bold tx2">알림 배너</p>
+                <p class="text-xs tx4 mt-0.5">휴식 시간 종료 시 상단 알림 배너 표시</p>
               </div>
               <span class="relative inline-flex items-center shrink-0">
-                <input type="checkbox" id="alarmSoundToggle" class="sr-only peer" onchange="toggleAlarmOption('alarmSound', this.checked)" />
+                <input type="checkbox" id="alarmBannerToggle" class="sr-only peer" onchange="toggleAlarmOption('alarmBanner', this.checked)" />
                 <span class="toggle-track w-11 h-6 rounded-full peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:rounded-full after:h-5 after:w-5 after:transition-all"></span>
               </span>
             </label>
@@ -402,7 +420,7 @@
             <div class="flex items-center justify-between gap-2 border-t bd pt-3.5">
               <div>
                 <p class="text-sm font-bold tx2">현재 설정으로 알림 테스트</p>
-                <p class="text-xs tx4 mt-0.5">켜져 있는 소리와 진동이 정상 작동하는지 확인</p>
+                <p class="text-xs tx4 mt-0.5">상단 알림 배너와 진동이 정상 작동하는지 확인</p>
               </div>
               <button type="button" onclick="triggerTimerAlarmEffects(true)" class="min-h-[42px] px-4 rounded-xl btn-em text-xs font-extrabold active:scale-95 transition shrink-0">알림 테스트</button>
             </div>
@@ -412,10 +430,10 @@
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <p class="text-sm font-extrabold tx">다른 앱 사용 중 백그라운드 알림</p>
+                  <p class="text-sm font-extrabold tx">다른 앱 사용 중 상단 푸시 배너</p>
                   <button type="button" onclick="showBgNotifHelp()" aria-label="백그라운드 알림 안내" class="w-5 h-5 rounded-full ctrl text-[11px] font-black flex items-center justify-center active:scale-90 shrink-0">i</button>
                 </div>
-                <p id="bgNotifStatusText" class="text-xs tx4 mt-1">휴식 종료 시 상단 푸시 알림 및 진동 발송</p>
+                <p id="bgNotifStatusText" class="text-xs tx4 mt-1">휴식 종료 시 스마트폰 상단 푸시 배너 및 진동 발송</p>
               </div>
               <button type="button" id="bgNotifPermBtn" onclick="requestBgNotificationPermission()" class="min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0">알림 허용</button>
             </div>
@@ -625,7 +643,7 @@
         { id: 'ib-1796744196888-f5k1f', date: '2023-11-09', weight: 61.8, smm: 31.8, bfm: 5.7, pbf: 9.3, bmi: 21.4, bmr: 1581, score: 80 },
         { id: 'ib-1796748346808-kuug8', date: '2023-11-02', weight: 60.8, smm: 30.8, pbf: 11, bfm: 6.7, bmi: 21, bmr: 1539, score: 77 }
       ],
-      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmSound: true, alarmVibrate: true, defaultSeededV2: true }
+      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmBanner: true, alarmVibrate: true, defaultSeededV2: true }
     };
     const DEFAULT_ROUTINES = DEFAULT_BACKUP_DATA.routines;
 
@@ -659,7 +677,7 @@
       activeSession: { routineId: 'day-1', routineName: '', exercises: [] },
       history: [],
       inbody: [],
-      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmSound: true, alarmVibrate: true }
+      settings: { autoStartTimer: true, defaultRestSeconds: 90, theme: 'light', timerEndAt: 0, timerPausedSec: 0, geminiApiKey: '', alarmBanner: true, alarmVibrate: true }
     };
     const ui = {
       weakId: 'upper-chest', expAct: {}, expHist: {}, editDateHist: {}, editEx: {}, editMemo: {}, editActMemo: {},
@@ -809,7 +827,7 @@
             timerEndAt: Number(p.settings?.timerEndAt) || 0,
             timerPausedSec: Number(p.settings?.timerPausedSec) || 0,
             geminiApiKey: p.settings?.geminiApiKey || '',
-            alarmSound: p.settings?.alarmSound ?? true,
+            alarmBanner: p.settings?.alarmBanner ?? true,
             alarmVibrate: p.settings?.alarmVibrate ?? true,
             defaultSeededV2: p.settings?.defaultSeededV2 ?? true
           };
@@ -2505,94 +2523,24 @@
     }
 
     /* ================= 11. 타이머 ================= */
-    let _sharedAudioCtx = null, _alarmAudioEl = null, _alarmWavUrl = '', _keepAliveAudioEl = null, _silentWavUrl = '';
+    let _topBannerTimer = null;
 
-    function getSilentLoopWavUrl() {
-      if (_silentWavUrl) return _silentWavUrl;
-      const sampleRate = 8000, numSamples = sampleRate;
-      const dataBytes = numSamples * 2, buf = new ArrayBuffer(44 + dataBytes), view = new DataView(buf);
-      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-      writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataBytes, true); writeStr(8, 'WAVE');
-      writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true); view.setUint16(34, 16, true);
-      writeStr(36, 'data'); view.setUint32(40, dataBytes, true);
-      _silentWavUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
-      return _silentWavUrl;
+    function showTopAlertBanner(title = '휴식 시간 종료!', body = '휴식이 끝났습니다. 다음 세트를 시작하세요!') {
+      const el = $('topAlertBanner');
+      if (!el) return;
+      $('topAlertTitle').textContent = title;
+      $('topAlertBody').textContent = body;
+      el.classList.remove('-translate-y-28', 'opacity-0', 'pointer-events-none');
+      el.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      if (_topBannerTimer) clearTimeout(_topBannerTimer);
+      _topBannerTimer = setTimeout(hideTopAlertBanner, 5000);
     }
 
-    function getAlarmWavUrl() {
-      if (_alarmWavUrl) return _alarmWavUrl;
-      const sampleRate = 22050, durationSec = 1.05, numSamples = Math.floor(sampleRate * durationSec);
-      const dataBytes = numSamples * 2, buf = new ArrayBuffer(44 + dataBytes), view = new DataView(buf);
-      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-      writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataBytes, true); writeStr(8, 'WAVE');
-      writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true); view.setUint16(34, 16, true);
-      writeStr(36, 'data'); view.setUint32(40, dataBytes, true);
-
-      const beeps = [[0.00, 0.22, 880], [0.28, 0.50, 880], [0.56, 1.00, 1174.66]];
-      for (let i = 0; i < numSamples; i++) {
-        const t = i / sampleRate;
-        let sample = 0;
-        for (const [st, en, freq] of beeps) {
-          if (t >= st && t <= en) {
-            const rel = t - st, rem = en - t;
-            const env = Math.min(1, rel / 0.012) * Math.min(1, rem / 0.045);
-            sample = env * 0.85 * (0.72 * Math.sin(2 * Math.PI * freq * t) + 0.28 * Math.sin(2 * Math.PI * freq * 2 * t));
-            break;
-          }
-        }
-        view.setInt16(44 + i * 2, Math.max(-32767, Math.min(32767, Math.round(sample * 32767))), true);
-      }
-      _alarmWavUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
-      return _alarmWavUrl;
-    }
-
-    function startSilentKeepAlive() {
-      if (appState.settings.alarmSound === false) return;
-      try {
-        if (!_keepAliveAudioEl) {
-          _keepAliveAudioEl = new Audio(getSilentLoopWavUrl());
-          _keepAliveAudioEl.loop = true;
-          _keepAliveAudioEl.volume = 0.01;
-        }
-        _keepAliveAudioEl.play().catch(() => {});
-        if ('mediaSession' in navigator && window.MediaMetadata) {
-          navigator.mediaSession.metadata = new MediaMetadata({ title: 'WORKOUT 휴식 타이머 진행 중', artist: 'WORKOUT' });
-        }
-      } catch {}
-    }
-
-    function stopSilentKeepAlive() {
-      if (_keepAliveAudioEl) {
-        try { _keepAliveAudioEl.pause(); _keepAliveAudioEl.currentTime = 0; } catch {}
-      }
-    }
-
-    function unlockTimerMedia() {
-      try {
-        if (!_alarmAudioEl) {
-          _alarmAudioEl = new Audio(getAlarmWavUrl());
-          _alarmAudioEl.preload = 'auto';
-        }
-        _alarmAudioEl.muted = true;
-        const p = _alarmAudioEl.play();
-        if (p?.then) {
-          p.then(() => { _alarmAudioEl.pause(); _alarmAudioEl.currentTime = 0; _alarmAudioEl.muted = false; })
-           .catch(() => { _alarmAudioEl.muted = false; });
-        } else {
-          _alarmAudioEl.pause(); _alarmAudioEl.currentTime = 0; _alarmAudioEl.muted = false;
-        }
-      } catch {}
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) {
-          if (!_sharedAudioCtx || _sharedAudioCtx.state === 'closed') _sharedAudioCtx = new AC();
-          if (_sharedAudioCtx.state === 'suspended') _sharedAudioCtx.resume().catch(() => {});
-        }
-      } catch {}
+    function hideTopAlertBanner() {
+      const el = $('topAlertBanner');
+      if (!el) return;
+      el.classList.add('-translate-y-28', 'opacity-0', 'pointer-events-none');
+      el.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
     }
 
     function startTimerWorker() {
@@ -2657,7 +2605,6 @@
       if (left <= 0) {
         clearInterval(ui.timer.id); ui.timer.id = null;
         stopTimerWorker();
-        stopSilentKeepAlive();
         ui.timer.running = false; ui.timer.endAt = 0;
         ui.timer.sec = appState.settings.defaultRestSeconds || 90;
         persistTimerState(); updateTimerUI();
@@ -2668,14 +2615,14 @@
       }
     }
     const showBgNotifHelp = () => showModal({
-      title: '백그라운드 알림 · 사운드 · 배터리 안내',
-      message: "휴식 타이머가 시작되면 오디오 채널이 활성화되어 다른 앱을 보거나 화면이 꺼진 상태에서도 종료 시 동일한 알람음이 울립니다.\n\n• 스마트폰 미디어 음량이 켜져 있어야 알람 소리가 들립니다.\n• 다른 앱 사용 중 진동·배너 알림을 받으려면 상단 [알림 허용]을 켜 주세요.\n• (참고: 스마트폰 배터리 절전 모드에서는 백그라운드 탭 주기가 수 초 늦어질 수 있으니, 크롬/삼성 인터넷의 배터리 사용량 설정을 '제한 없음'으로 두시면 가장 정확하게 울립니다.)",
+      title: '백그라운드 알림 · 배터리 설정 안내',
+      message: "• 다른 앱을 실행 중일 때도 상단 푸시 알림 배너를 받으려면 [알림 허용]을 켜 주세요.\n• (참고: 스마트폰 배터리 절전 모드에서는 백그라운드 탭 주기가 수 초 늦어질 수 있으니, 크롬/삼성 인터넷의 배터리 사용량 설정을 '제한 없음'으로 두시면 가장 정확하게 울립니다.)",
       buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }]
     });
 
     const showVibrateHelp = () => showModal({
       title: '진동 알림 작동 안내',
-      message: '• 스마트폰이 음소거 모드로 설정되어 있으면 기기 정책상 진동이 울리지 않을 수 있으니, 진동 알림을 받으려면 스마트폰을 진동모드로 변경해 주세요.\n• 다른 앱을 실행 중(백그라운드)일 때는 브라우저 보안 정책상 웹페이지 직접 진동이 제한되므로, [알림 허용]을 켜 두시면 상단 푸시 알림을 통해 기기 알림 진동이 울립니다.',
+      message: '• 스마트폰이 음소거 모드로 설정되어 있으면 기기 정책상 진동이 울리지 않을 수 있으니, 진동 알림을 받으려면 스마트폰을 진동모드로 변경해 주세요.\n• 다른 앱을 실행 중(백그라운드)일 때는 브라우저 보안 정책상 웹페이지 직접 진동이 제한되므로, [알림 허용]을 켜 두시면 상단 푸시 알림 배너를 통해 기기 알림 진동이 울립니다.',
       buttons: [{ text: '확인', cls: 'btn-em font-extrabold' }]
     });
 
@@ -2686,7 +2633,7 @@
         return;
       }
       if (Notification.permission === 'granted') {
-        if (!silent) showToast('백그라운드 푸시 알림이 이미 허용되어 있습니다.', 'success');
+        if (!silent) showToast('상단 푸시 알림 배너가 이미 허용되어 있습니다.', 'success');
         updateBgNotifUI();
         return;
       }
@@ -2698,7 +2645,7 @@
       Notification.requestPermission().then(perm => {
         updateBgNotifUI();
         if (!silent) {
-          showToast(perm === 'granted' ? '백그라운드 알림이 허용되었습니다!' : '알림 권한이 거부되었습니다.', perm === 'granted' ? 'success' : 'info');
+          showToast(perm === 'granted' ? '상단 푸시 알림 배너가 허용되었습니다!' : '알림 권한이 거부되었습니다.', perm === 'granted' ? 'success' : 'info');
         }
       }).catch(() => updateBgNotifUI());
     }
@@ -2708,13 +2655,13 @@
       if (btn && txt) {
         if (!('Notification' in window)) {
           btn.textContent = '미지원';
-          txt.textContent = '현재 브라우저에서 푸시 알림을 지원하지 않습니다';
+          txt.textContent = '현재 브라우저에서 푸시 알림 배너를 지원하지 않습니다';
         } else {
           const perm = Notification.permission;
           if (perm === 'granted') {
             btn.textContent = '허용됨 ✓';
             btn.className = 'min-h-[42px] px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-extrabold c-em shrink-0';
-            txt.textContent = '다른 앱 사용 중에도 휴식 종료 시 알림·진동이 울립니다';
+            txt.textContent = '다른 앱 사용 중에도 휴식 종료 시 상단 푸시 배너가 뜹니다';
           } else if (perm === 'denied') {
             btn.textContent = '차단됨';
             btn.className = 'min-h-[42px] px-4 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs font-extrabold c-rose shrink-0';
@@ -2722,20 +2669,20 @@
           } else {
             btn.textContent = '알림 허용';
             btn.className = 'min-h-[42px] px-4 rounded-xl ctrl text-xs font-bold c-sky active:scale-95 transition shrink-0';
-            txt.textContent = '휴식 종료 시 상단 푸시 알림 및 진동 발송';
+            txt.textContent = '휴식 종료 시 스마트폰 상단 푸시 배너 및 진동 발송';
           }
         }
       }
-      const soundOn = appState.settings.alarmSound !== false;
+      const bannerOn = appState.settings.alarmBanner !== false;
       const vibrateOn = appState.settings.alarmVibrate !== false;
       const sumEl = $('settingsNotifSummaryText'), badgeEl = $('settingsNotifStateBadge');
       if (sumEl) {
-        const parts = [`소리 ${soundOn ? '켜짐' : '꺼짐'}`, `진동 ${vibrateOn ? '켜짐' : '꺼짐'}`];
-        if ('Notification' in window && Notification.permission === 'granted') parts.push('백그라운드 허용됨');
+        const parts = [`알림 배너 ${bannerOn ? '켜짐' : '꺼짐'}`, `진동 ${vibrateOn ? '켜짐' : '꺼짐'}`];
+        if ('Notification' in window && Notification.permission === 'granted') parts.push('푸시 허용됨');
         sumEl.textContent = parts.join(' · ');
       }
       if (badgeEl) {
-        const anyOn = soundOn || vibrateOn;
+        const anyOn = bannerOn || vibrateOn;
         badgeEl.textContent = anyOn ? 'ON' : 'OFF';
         badgeEl.className = anyOn
           ? 'text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 c-em border border-emerald-500/30'
@@ -2754,16 +2701,17 @@
       appState.settings[key] = !!checked;
       saveState();
       updateBgNotifUI();
-      const label = key === 'alarmSound' ? '알림 소리' : '진동 알림';
+      if (key === 'alarmBanner' && checked && 'Notification' in window && Notification.permission === 'default') {
+        requestBgNotificationPermission(true);
+      }
+      const label = key === 'alarmBanner' ? '알림 배너' : '진동 알림';
       showToast(`${label}가 ${checked ? '켜졌습니다.' : '꺼졌습니다.'}`, 'info');
     }
 
     function startTimer(seconds) {
       const sec = Math.max(5, Math.round(Number(seconds) || appState.settings.defaultRestSeconds || 90));
       if (ui.lastCompletedSetRef) ui.lastCompletedSetRef.restAfterSec = sec;
-      unlockTimerMedia();
-      startSilentKeepAlive();
-      if ('Notification' in window && Notification.permission === 'default') {
+      if (appState.settings.alarmBanner !== false && 'Notification' in window && Notification.permission === 'default') {
         requestBgNotificationPermission(true);
       }
       clearInterval(ui.timer.id);
@@ -2783,7 +2731,6 @@
         clearInterval(ui.timer.id);
         ui.timer.id = null;
         stopTimerWorker();
-        stopSilentKeepAlive();
         ui.timer.running = false;
         ui.timer.endAt = 0;
         persistTimerState();
@@ -2797,7 +2744,6 @@
       clearInterval(ui.timer.id);
       ui.timer.id = null;
       stopTimerWorker();
-      stopSilentKeepAlive();
       ui.timer.running = false;
       ui.timer.endAt = 0;
       ui.timer.sec = appState.settings.defaultRestSeconds || 90;
@@ -2805,11 +2751,19 @@
       updateTimerUI();
     }
 
-    async function sendSystemRestNotification() {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const soundOn = appState.settings.alarmSound !== false;
+    async function sendSystemRestNotification(fromUserGesture = false) {
+      if (appState.settings.alarmBanner === false) return false;
+      if (!('Notification' in window)) return false;
+      if (Notification.permission === 'default' && fromUserGesture) {
+        try {
+          const perm = await Notification.requestPermission();
+          updateBgNotifUI();
+          if (perm !== 'granted') return false;
+        } catch { return false; }
+      }
+      if (Notification.permission !== 'granted') return false;
+
       const vibrateOn = appState.settings.alarmVibrate !== false;
-      if (!soundOn && !vibrateOn) return;
       const title = '⏱ 휴식 시간 종료! (WORKOUT)';
       const body = '휴식이 끝났습니다. 다음 세트를 시작하세요!';
       try {
@@ -2817,50 +2771,30 @@
         if (reg?.showNotification) {
           await reg.showNotification(title, {
             body,
-            tag: 'workout-rest-timer',
+            tag: `workout-rest-timer-${Date.now()}`,
             renotify: true,
-            silent: soundOn,
+            silent: false,
             ...(vibrateOn ? { vibrate: [450, 150, 450, 150, 700] } : {})
           });
-          return;
+          return true;
         }
       } catch {}
       try {
-        // 일반 Notification 생성자는 vibrate/renotify 옵션을 넣으면 브라우저가 차단하므로 표준 속성만 전달
         const n = new Notification(title, {
           body,
-          tag: 'workout-rest-timer',
-          silent: soundOn
+          tag: `workout-rest-timer-${Date.now()}`,
+          silent: false
         });
         n.onclick = () => { try { window.focus(); n.close(); } catch {} };
-      } catch {}
+        return true;
+      } catch {
+        return false;
+      }
     }
 
-    function playWebAudioChime() {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!_sharedAudioCtx || _sharedAudioCtx.state === 'closed') _sharedAudioCtx = new AC();
-        const ctx = _sharedAudioCtx;
-        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        [0, 0.28, 0.56].forEach((offset, idx) => {
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(idx === 2 ? 1174.66 : 880, ctx.currentTime + offset);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
-          gain.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + offset + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + (idx === 2 ? 0.42 : 0.22));
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + offset);
-          osc.stop(ctx.currentTime + offset + (idx === 2 ? 0.44 : 0.24));
-        });
-      } catch {}
-    }
-
-    function triggerTimerAlarmEffects(fromUserGesture = false) {
-      const soundOn = appState.settings.alarmSound !== false;
+    async function triggerTimerAlarmEffects(fromUserGesture = false) {
+      const bannerOn = appState.settings.alarmBanner !== false;
       const vibrateOn = appState.settings.alarmVibrate !== false;
-      if (fromUserGesture && soundOn) unlockTimerMedia();
       if (vibrateOn) {
         try { navigator.vibrate?.([450, 150, 450, 150, 700]); } catch {}
         if (document.hidden) ui.timer.pendingReturnVibrateAt = Date.now();
@@ -2871,25 +2805,13 @@
         void flash.offsetWidth;
         flash.classList.add('animate-border-flash');
       }
-      if (soundOn) {
-        try {
-          if (!_alarmAudioEl) _alarmAudioEl = new Audio(getAlarmWavUrl());
-          _alarmAudioEl.muted = false;
-          _alarmAudioEl.volume = 1.0;
-          _alarmAudioEl.currentTime = 0;
-          const p = _alarmAudioEl.play();
-          if (p?.catch) p.catch(() => playWebAudioChime());
-        } catch {
-          playWebAudioChime();
-        }
-      }
-      if (document.hidden) {
-        sendSystemRestNotification();
-      }
-      if (fromUserGesture && !soundOn && !vibrateOn) {
-        showToast('소리와 진동이 모두 꺼져 있어 화면 알림만 표시됩니다.', 'info');
-      } else {
+      if (bannerOn) {
+        showTopAlertBanner('⏱ 휴식 시간 종료!', '휴식이 끝났습니다. 다음 세트를 시작하세요!');
+        await sendSystemRestNotification(fromUserGesture);
+      } else if (vibrateOn) {
         showToast('⏱ 휴식 시간이 종료되었습니다! 다음 세트를 진행하세요.', 'success');
+      } else if (fromUserGesture) {
+        showToast('알림 배너와 진동이 모두 꺼져 있습니다.', 'info');
       }
     }
 
@@ -2939,8 +2861,8 @@
       if (restEl) restEl.value = String(appState.settings.defaultRestSeconds || 90);
       const keyEl = $('geminiApiKeyInput');
       if (keyEl) keyEl.value = appState.settings.geminiApiKey || '';
-      const soundEl = $('alarmSoundToggle');
-      if (soundEl) soundEl.checked = appState.settings.alarmSound !== false;
+      const bannerEl = $('alarmBannerToggle');
+      if (bannerEl) bannerEl.checked = appState.settings.alarmBanner !== false;
       const vibEl = $('alarmVibrateToggle');
       if (vibEl) vibEl.checked = appState.settings.alarmVibrate !== false;
       updateBgNotifUI();
